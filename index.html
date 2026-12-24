@@ -259,6 +259,29 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 .music-volume input{width:70%!important}
 .music-caption{font-size:12px;color:#9f7280;line-height:1.5;margin:12px 0 0}
 @media(max-height:600px){.mini-paper{padding-top:13px;padding-bottom:13px}.record-art{width:65px}.wish-body{font-size:15px;line-height:1.55}.mini-paper h2{margin:6px 0}}
+#music-box{max-height:calc(100dvh - 60px);overflow:visible}
+#music-box .mini-paper{max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;padding:17px clamp(12px,4vw,25px) 17px}
+#music-box .mini-close{top:5px;right:5px;width:31px;height:31px;font-size:25px;z-index:3}
+#music-box .record-art{width:clamp(56px,17vw,85px)}
+#music-box .music-caption{margin-top:7px;font-size:11px}
+#music-box .music-transport{margin:9px 0}
+#music-box .music-volume{margin:5px auto}
+.playlist-line{display:flex;align-items:center;gap:8px;justify-content:space-between;color:#926177;font-size:13px;font-weight:700;margin:0 0 10px}
+.playlist-line select{width:72%;font:inherit;min-width:0;color:#714556;padding:7px;border:2px solid #c591a0;border-radius:4px;background:#fff9ed;text-overflow:ellipsis}
+.library-tools{margin:10px 0 0;padding-top:9px;border-top:1px dashed #d3a7ac;text-align:left}
+.import-song{display:block;text-align:center;cursor:pointer;padding:7px 9px;background:#f7d7dd;color:#a35773;font-weight:750;font-size:13px;border:1px solid #cc8da3;border-radius:5px}
+#music-import{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#music-import:focus-visible + p{outline:2px solid #9e526f}
+#library-note,.search-disclaimer,#song-results p{font-size:11px;line-height:1.4;color:#8f6771;margin:6px 0}
+.song-search{display:grid;gap:5px}
+.song-search label{font-size:13px;font-weight:750;color:#a35773}
+.search-row{display:flex;gap:7px;align-items:center}
+#song-keyword{width:0;flex:1;font:inherit;padding:7px 8px;color:#67434f;min-width:0;border:2px solid #c895a4;background:#fffdf3;border-radius:4px;font-size:14px}
+#song-keyword:focus{outline:2px solid #d589a4}
+.search-row .room-pill{font-size:12px}
+.provider-links{display:flex;flex-wrap:wrap;gap:5px}
+.provider-links a{display:block;text-decoration:none;color:#925a75;border:1px solid #d2a0b1;border-radius:4px;background:#fff2e5;padding:7px 9px;font-size:12px;font-weight:700}
+#song-results[hidden]{display:none}
 </style>
   
 </head>
@@ -353,9 +376,24 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
     </svg>
     <h2 id="music-title">小雯的冬日音乐盒</h2>
     <p id="track-name">冬日旋律 · 圣诞农场</p>
+    <label class="playlist-line"><span>我的歌单</span><select id="music-playlist" aria-label="选择歌曲"><option value="0">冬日旋律 · 圣诞农场</option></select></label>
     <label class="music-progress"><span id="audio-time">0:00 / 0:32</span><input id="music-seek" aria-label="调整播放进度" type="range" min="0" max="32" value="0" step=".1"></label>
     <div class="music-transport"><button class="room-pill" id="music-restart" type="button" aria-label="从头播放">↺ 从头</button><button class="room-pill music-play" id="music-toggle" type="button">▶ 播放</button><button class="room-pill" id="music-loop" type="button" aria-pressed="true">循环 ✓</button></div>
     <label class="music-volume">音量 <input id="music-volume" aria-label="音乐音量" type="range" min="0" max="1" value="1" step=".05"></label>
+    <div class="library-tools">
+      <label class="import-song" for="music-import">＋ 从手机或电脑选歌</label>
+      <input id="music-import" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple aria-label="选择自己的音乐文件">
+      <p id="library-note" role="status">自己选的歌只在当前设备播放，不会上传。</p>
+      <form id="music-search" class="song-search">
+        <label for="song-keyword">找一首喜欢的歌</label>
+        <div class="search-row"><input id="song-keyword" type="search" placeholder="歌名 / 歌手" maxlength="100" required><button class="room-pill" type="submit">搜歌</button></div>
+      </form>
+      <div id="song-results" hidden>
+        <p>到音乐平台搜索或查看歌曲信息：</p>
+        <div class="provider-links"><a id="netease-search" target="_blank" rel="noopener noreferrer">网易云音乐</a><a id="qq-search" target="_blank" rel="noopener noreferrer">QQ音乐</a><a id="mb-search" target="_blank" rel="noopener noreferrer">MusicBrainz</a></div>
+        <p class="search-disclaimer">在线曲目到官方平台播放；本站不抓取付费音源。</p>
+      </div>
+    </div>
     <p class="music-caption">在宝宝屋里听，也可以带着音乐回到雪地。</p>
   </article>
 </dialog>
@@ -588,7 +626,7 @@ function updateMusicBox(){
   musicBox.classList.toggle('playing',!tune.paused);
   mtoggle.textContent=tune.paused?'▶ 播放':'Ⅱ 暂停';
   mloop.textContent=tune.loop?'循环 ✓':'循环 ×';mloop.setAttribute('aria-pressed',String(tune.loop));
-  const d=Number.isFinite(tune.duration)?tune.duration:32;
+  const d=Number.isFinite(tune.duration)?tune.duration:(el('music-playlist').value==='0'?32:0);
   audioSeek.max=d;audioSeek.value=tune.currentTime||0;
   audioTime.textContent=seconds(tune.currentTime)+' / '+seconds(d);audioVol.value=tune.volume;
 }
@@ -601,5 +639,36 @@ mloop.onclick=()=>{tune.loop=!tune.loop;updateMusicBox()};
 el('box-close').onclick=()=>hideRoomDialog(musicBox);
 for(const d of [musicBox,wishLetter])d.addEventListener('click',e=>{if(e.target===d)hideRoomDialog(d)});
 updateMusicBox();
+
+// Search goes only to official providers (and the open MusicBrainz metadata catalog).
+const keyword=el('song-keyword'), searchForm=el('music-search'), searchResults=el('song-results');
+searchForm.addEventListener('submit',e=>{
+  e.preventDefault();const q=keyword.value.trim();if(!q)return;const k=encodeURIComponent(q);
+  el('netease-search').href='https://music.163.com/#/search/m/?s='+k+'&type=1';
+  el('qq-search').href='https://y.qq.com/n/ryqq/search?w='+k;
+  el('mb-search').href='https://musicbrainz.org/search?query='+k+'&type=recording&method=indexed';
+  searchResults.hidden=false;
+});
+keyword.addEventListener('input',()=>{searchResults.hidden=true});
+for(const id of ['netease-search','qq-search','mb-search'])el(id).addEventListener('click',()=>{if(!tune.paused)tune.pause()});
+// Optional local playlist: all files are chosen by the visitor and stay on-device.
+const playlist=el('music-playlist'), importer=el('music-import'), libraryNote=el('library-note');
+const originalTrack={name:'冬日旋律 · 圣诞农场',url:tune.getAttribute('src')};
+const tracks=[originalTrack];
+function selectSong(index, autoplay=false){
+  const song=tracks[index];if(!song)return;tune.pause();tune.src=song.url;tune.load();
+  playlist.value=String(index);el('track-name').textContent=song.name;updateMusicBox();
+  if(autoplay)tune.play().catch(()=>{libraryNote.textContent='这首歌暂时无法播放，可尝试 MP3 或 M4A 格式。'});
+}
+playlist.addEventListener('change',()=>selectSong(Number(playlist.value),true));
+importer.addEventListener('change',()=>{
+  const files=[...importer.files].filter(f=>/^audio\//i.test(f.type)||/\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name)).slice(0,30);
+  const first=tracks.length;
+  for(const file of files){const song={name:file.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(file)};tracks.push(song);const o=document.createElement('option');o.textContent=song.name;o.value=String(tracks.length-1);playlist.appendChild(o)}
+  importer.value='';
+  if(files.length){libraryNote.textContent='已加入 '+files.length+' 首本地歌曲，仅本次打开网页可用。';selectSong(first,true)}
+  else libraryNote.textContent='没有找到受支持的音乐文件。';
+});
+tune.addEventListener('error',()=>{if(playlist.value!=='0')libraryNote.textContent='这首歌无法播放，可以换成 MP3 或 M4A 试试。'});
 </script></body>
 </html>
