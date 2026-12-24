@@ -655,10 +655,43 @@ for(const id of ['netease-search','qq-search','mb-search'])el(id).addEventListen
 const playlist=el('music-playlist'), importer=el('music-import'), libraryNote=el('library-note');
 const originalTrack={name:'冬日旋律 · 圣诞农场',url:tune.getAttribute('src')};
 const tracks=[originalTrack];
-function selectSong(index, autoplay=false){
-  const song=tracks[index];if(!song)return;tune.pause();tune.src=song.url;tune.load();
-  playlist.value=String(index);el('track-name').textContent=song.name;updateMusicBox();
-  if(autoplay)tune.play().catch(()=>{libraryNote.textContent='这首歌暂时无法播放，可尝试 MP3 或 M4A 格式。'});
+
+const roomKey = new URLSearchParams(location.hash.slice(1)).get('collection');
+if(roomKey && /^[A-Za-z0-9_-]{43}$/.test(roomKey) && globalThis.crypto?.subtle){
+  tracks.push({name:'鱼仔 · 卢广仲 ♡', encrypted:true});
+  const o=document.createElement('option');o.value=String(tracks.length-1);o.textContent=tracks.at(-1).name;playlist.appendChild(o);
+  libraryNote.textContent='小雯的冬日唱片已解锁，选择《鱼仔》即可听歌。';
+}
+let musicSelectVersion=0;
+async function unlockPrivateSong(song){
+  if(song.url)return song.url;
+  if(!song.loading)song.loading=(async()=>{
+    const bytes=Uint8Array.from(atob(roomKey.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+    const response=await fetch('winter-collection.bin',{cache:'force-cache',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error('歌曲载入失败');
+    const sealed=new Uint8Array(await response.arrayBuffer());
+    const audio=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:new TextEncoder().encode('xiaowen-song-1')},key,sealed.slice(12));
+    song.url=URL.createObjectURL(new Blob([audio],{type:'audio/mpeg'}));return song.url;
+  })().catch(e=>{song.loading=null;throw e});
+  return song.loading;
+}
+
+async function selectSong(index, autoplay=false){
+  const song=tracks[index];if(!song)return;
+  const request=++musicSelectVersion;tune.pause();
+  playlist.value=String(index);el('track-name').textContent=song.name;
+  if(song.encrypted&&!song.url){
+    libraryNote.textContent='正在加载《鱼仔》原音质，请稍等…';
+    try{await unlockPrivateSong(song)}catch(e){
+      if(request===musicSelectVersion){libraryNote.textContent='无法解锁歌曲，请确认使用完整的专属链接，再试一次。';selectSong(0,false)}
+      return;
+    }
+  }
+  if(request!==musicSelectVersion)return;
+  tune.src=song.url;tune.load();updateMusicBox();
+  if(autoplay)tune.play().catch(()=>{libraryNote.textContent='歌曲已准备好，点击播放按钮即可听。'});
+  if(song.encrypted)libraryNote.textContent='《鱼仔》原音质，属于你们的冬日唱片 ♡';
 }
 playlist.addEventListener('change',()=>selectSong(Number(playlist.value),true));
 importer.addEventListener('change',()=>{
