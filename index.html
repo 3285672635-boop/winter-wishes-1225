@@ -3216,15 +3216,28 @@ for(const [id,bit] of [['tk-a',1],['tk-b',2]])el(id).addEventListener('click',()
 /* BabyHouse staged rendering adapter. DOM is still the source of game interactions. */
 (function(){
  'use strict';
- const OPT_IN = new URLSearchParams(location.search).get('renderer')==='phaser4';
+ const mode = new URLSearchParams(location.search).get('renderer');
+ const DEBUG = mode==='phaser4';
+ const FORCE_ORIGINAL = mode==='legacy'||mode==='original'||mode==='off'||location.protocol==='file:';
  const stage = document.getElementById('room-stage');
  const room = document.getElementById('babyroom');
  const image = stage?.querySelector(':scope > img.room-art');
- if(!OPT_IN || !stage || !room || !image) return;
+ if(FORCE_ORIGINAL || !stage || !room || !image) return;
  let state='idle', controller=null, host=null, resize=null, epoch=0, hiddenSaved=false, previousOpacity='', active=false;
  let timeout=null,frameId=0,diag=null,frameCount=0,slowCount=0,lastFrame=0,sampleStart=0;
- if(document.createElement && room.append){diag=document.createElement('output');diag.id='engine-v4-status';diag.setAttribute('aria-live','polite');diag.style.cssText='position:fixed;bottom:3px;right:5px;z-index:80;text-align:center;font-size:10px;color:#ead7b6;background:#302735bb;padding:3px 6px;border-radius:4px;max-width:92%;pointer-events:none';diag.textContent='Phaser 4.3 · 等待进入房间';room.append(diag)}
+ if(DEBUG && document.createElement && room.append){diag=document.createElement('output');diag.id='engine-v4-status';diag.setAttribute('aria-live','polite');diag.style.cssText='position:fixed;bottom:3px;right:5px;z-index:80;text-align:center;font-size:10px;color:#ead7b6;background:#302735bb;padding:3px 6px;border-radius:4px;max-width:92%;pointer-events:none';diag.textContent='Phaser 4.3 · 等待进入房间';room.append(diag)}
  const previous = {opacity:image.style.opacity};
+ function supportsGPU(){
+  let probe,gl;
+  try{
+   probe=document.createElement('canvas');probe.width=1;probe.height=1;
+   gl=probe.getContext('webgl',{alpha:false,antialias:false,failIfMajorPerformanceCaveat:true});
+   if(!gl)return false;
+   return !gl.isContextLost() && gl.getParameter(gl.MAX_TEXTURE_SIZE)>=1024;
+  }catch(_){return false}
+  finally{try{gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}}
+ }
+
  const exposed={get state(){return state}, get renderer(){return stage.dataset.experimentalRenderer||'original'}, get active(){return active},disable:()=>restore('manual fallback')};
  window.BabyHouseMigration=exposed;
  function report(next,reason=''){
@@ -3272,10 +3285,11 @@ for(const [id,bit] of [['tk-a',1],['tk-b',2]])el(id).addEventListener('click',()
   if(!active)return;
   if(!visible()){controller?.pause?.();if(frameId&&window.cancelAnimationFrame){window.cancelAnimationFrame(frameId);frameId=0}sampleStart=0;return}
   geometry();controller?.resume?.();
-  controller?.setTimeOfDay?.(stage.dataset.outdoorTime||'night');if(!frameId&&window.requestAnimationFrame)frameId=window.requestAnimationFrame(sampleFrame)
+  controller?.setTimeOfDay?.(stage.dataset.outdoorTime||'night');if(DEBUG&&!frameId&&window.requestAnimationFrame)frameId=window.requestAnimationFrame(sampleFrame)
  }
  async function mount(){
   if(state!=='idle'||!visible())return;
+  if(!DEBUG&&!supportsGPU()){report('original','WebGL unavailable; original renderer retained');return}
   const token=++epoch;report('loading');
   timeout=setTimeout(()=>{if(token===epoch)restore('renderer timeout')},12000);
   try{
@@ -3295,6 +3309,7 @@ for(const [id,bit] of [['tk-a',1],['tk-b',2]])el(id).addEventListener('click',()
    if(token!==epoch){controller?.destroy?.();controller=null;return}
    // A detached or unpainted canvas must never replace working room art.
    if(!gotReady||!host.querySelector('canvas'))throw Error('renderer did not initialize canvas');
+   if(!DEBUG&&(readyInfo?.renderer!=='webgl'||!readyInfo.shaderEnabled)){restore('GPU material unavailable; original renderer retained');return}
    const canvas=host.querySelector('canvas');Object.assign(canvas.style,{width:'100%',height:'100%',display:'block',imageRendering:'pixelated',pointerEvents:'none'});
    canvas.addEventListener('webglcontextlost',()=>restore('WebGL context lost'),{once:true});
    clearTimeout(timeout);timeout=null;
