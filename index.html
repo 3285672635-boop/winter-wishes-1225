@@ -939,6 +939,20 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 #triple-game .triple-tile:not(.covered){border:2px solid #946640!important;border-image:none!important;border-radius:3px;background:linear-gradient(#fff6d4,#ffe2a6)!important;box-shadow:0 3px #a57248,0 5px #66705070,inset 0 0 0 2px #efc986!important}
 #triple-game .triple-tile:not(.covered).hinted{outline:3px solid #eff6a4!important;box-shadow:0 0 10px #fbe37f,0 3px #9c6b3f!important}
 #triple-game .triple-tile:not(.covered):active{transform:translateY(3px) scale(.89)!important;box-shadow:0 1px #9c6b3f,inset 0 0 0 2px #f5d485!important}
+/* CAROUSEL_MUSIC_V1 */
+.carousel-showcase{position:relative;display:grid;justify-items:center;align-items:center;justify-content:center;min-height:0;margin:1px auto 4px;isolation:isolate}
+.carousel-showcase::before{content:"";position:absolute;z-index:-1;width:82%;height:76%;left:9%;top:10%;background:radial-gradient(ellipse,#fff7e5 15%,#f9e1d3 52%,transparent 72%);pointer-events:none}
+#music-box #carousel-large{display:block;width:clamp(126px,38vw,168px);height:auto;aspect-ratio:116 / 124;image-rendering:pixelated;margin:auto;filter:drop-shadow(0 2px #d599a46b);pointer-events:none}
+.carousel-caption{font-size:10px;font-weight:700;letter-spacing:.08em;color:#a56b79;border:1px dashed #dca7ab;background:#fff4e8;margin-top:-2px;padding:3px 9px;border-radius:2px;text-align:center}
+#music-box.carousel-running .carousel-caption{border-color:#dc9aab;color:#9d4f6d;background:#ffe2e8}
+#music-box .music-paper{padding-top:12px}
+#music-box #music-title{margin:5px 0}
+#room-radio{overflow:visible;isolation:isolate}
+#room-radio #carousel-room{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);height:145%;width:auto;max-width:125%;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 #80584d5e)}
+#room-radio span{position:absolute;left:50%;bottom:0;transform:translate(-50%,23%);white-space:nowrap;font-size:clamp(8px,2vw,10px);z-index:3}
+#room-radio:active #carousel-room{filter:brightness(1.09)}
+@media(max-height:600px){#music-box #carousel-large{width:102px}.carousel-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#carousel-room,#carousel-large{transition:none!important}}
 </style>
   
 </head>
@@ -1008,7 +1022,7 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 <button class="hidden-star" data-star="2" style="--x:43.96%;--y:39.57%" type="button" aria-label="收集第3颗星星"><span aria-hidden="true">✦</span></button>
 <button class="hidden-star" data-star="3" style="--x:83.12%;--y:37.14%" type="button" aria-label="收集第4颗星星"><span aria-hidden="true">✦</span></button>
 <button class="hidden-star" data-star="4" style="--x:83.96%;--y:80.00%" type="button" aria-label="收集第5颗星星"><span aria-hidden="true">✦</span></button>
-    <button class="room-hotspot" id="room-radio" type="button" aria-label="打开房间里的唱片机"><span>唱片机 ♪</span></button><button id="room-cat" class="living-actor" type="button" aria-label="摸摸小猫"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEMAAAApCAYAAABupZRPAAACeklEQVR4nO2av0vDQBTHn6JDEfS/sIuIk6LgP9DdODqJuDk4uAQRF4cObiKdHFv3/AOCRScRl/S/aKE4WKiDnL5c3uV+vUsi5DPFmHt3+fi99h0I0NAQhGhvf171GrhYdB0Y7e3PhYiQQsqUvWA7oGhxg+cn63o2c3HXl3FOBgXnX5GqhdMYAi8Z/eQudy/EYql5QuCdjF7czd3zFYLHlyUCgGmb9OJubtGuQigRk+GUpbaOJa5Ck+EU+skdHHZOf+/5LFoWIdcOAesHqBDiG21qvJyOELAlQzAZTmF1d4Vlr5chAMMiY3V3haNMBkpEL+7C8fU5APxsQZ++g+phvGWEEKGqGzopVp8ZVZ9DZEHcTZixDHnSMr//dfO6CpFrGcmoiwg8P9XX+KZEK0NugqoWgXFNieoZ421SJwkYVUpsxosxrE3Xf4e16aLaZdtEudagjgK2fQh7B1oniraLEIwFas1VdZx2xeQwh98DP19JMpKL5Pe6c9MpdW6VCJZ2nGqRuVp0l9o+6a0kGWWngUJOBYBGhsn3daiDWujaFMo+I8ShLL3/gPT+I3ddNlQqABTJoETgvTh6SWF9p221APzi8nX7ZMOqlo7RS5q7Z7LenAxKxPXlWW4CFyGhoSQAZEWoUgGg6DNUQlSYSqG2BVcqdCLk/oPqTpVNl60QU+ZvX3+Tby1719OxvtMuTAOG/MXR9uYBAMDn0toA3+eQAfAjpAwR8dVt5ufWbByJ64fX90f5+YwMIUEGS+ESEhohAgugwFKMmi5cML66HRQ9Wwdas3HUchhXuE2KkLdQ1egSIKPdJipM5NQd6uVlWP/5owppJi/Z0NDAxje5jz1qd7BxJgAAAABJRU5ErkJggg==" alt="奶油色小猫"/></button><button class="room-hotspot cozy-extra" id="room-plant" type="button" aria-label="给小花浇水"><span>浇水</span></button><button class="room-hotspot cozy-extra" id="room-clock" type="button" aria-label="切换宝宝屋光线"><span>时光</span></button><div id="plant-bloom" aria-hidden="true"></div>
+    <button class="room-hotspot" id="room-radio" type="button" aria-label="打开房间里的旋转木马音乐盒"><canvas id="carousel-room" width="116" height="124" aria-hidden="true"></canvas><span>音乐木马 ♫</span></button><button id="room-cat" class="living-actor" type="button" aria-label="摸摸小猫"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEMAAAApCAYAAABupZRPAAACeklEQVR4nO2av0vDQBTHn6JDEfS/sIuIk6LgP9DdODqJuDk4uAQRF4cObiKdHFv3/AOCRScRl/S/aKE4WKiDnL5c3uV+vUsi5DPFmHt3+fi99h0I0NAQhGhvf171GrhYdB0Y7e3PhYiQQsqUvWA7oGhxg+cn63o2c3HXl3FOBgXnX5GqhdMYAi8Z/eQudy/EYql5QuCdjF7czd3zFYLHlyUCgGmb9OJubtGuQigRk+GUpbaOJa5Ck+EU+skdHHZOf+/5LFoWIdcOAesHqBDiG21qvJyOELAlQzAZTmF1d4Vlr5chAMMiY3V3haNMBkpEL+7C8fU5APxsQZ++g+phvGWEEKGqGzopVp8ZVZ9DZEHcTZixDHnSMr//dfO6CpFrGcmoiwg8P9XX+KZEK0NugqoWgXFNieoZ421SJwkYVUpsxosxrE3Xf4e16aLaZdtEudagjgK2fQh7B1oniraLEIwFas1VdZx2xeQwh98DP19JMpKL5Pe6c9MpdW6VCJZ2nGqRuVp0l9o+6a0kGWWngUJOBYBGhsn3daiDWujaFMo+I8ShLL3/gPT+I3ddNlQqABTJoETgvTh6SWF9p221APzi8nX7ZMOqlo7RS5q7Z7LenAxKxPXlWW4CFyGhoSQAZEWoUgGg6DNUQlSYSqG2BVcqdCLk/oPqTpVNl60QU+ZvX3+Tby1719OxvtMuTAOG/MXR9uYBAMDn0toA3+eQAfAjpAwR8dVt5ufWbByJ64fX90f5+YwMIUEGS+ESEhohAgugwFKMmi5cML66HRQ9Wwdas3HUchhXuE2KkLdQ1egSIKPdJipM5NQd6uVlWP/5owppJi/Z0NDAxje5jz1qd7BxJgAAAABJRU5ErkJggg==" alt="奶油色小猫"/></button><button class="room-hotspot cozy-extra" id="room-plant" type="button" aria-label="给小花浇水"><span>浇水</span></button><button class="room-hotspot cozy-extra" id="room-clock" type="button" aria-label="切换宝宝屋光线"><span>时光</span></button><div id="plant-bloom" aria-hidden="true"></div>
 <button id="pantry-open" type="button" class="room-hotspot" aria-label="打开甜品柜和生活小物"><img src="data:image/png;base64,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" alt="" ><span>甜品柜 ♡</span></button>
 <button id="cloud-lamp" type="button" aria-label="云朵星星灯" aria-pressed="false"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAmCAYAAABdw2IeAAABwklEQVR4nO2YsWrDMBCGr6EldO6clyj4EbIEuvQFSuzJoMcRaEpDXqCLoUv7BoG8RKYOnUvooA7BxpZO8p0k2w3kB4MTn06fpV8nJQAXpJuQRuVypSlx6uM9KL9Lt9wG5XKlMylpwULolMBs2LbWi7nz2fZ4gkzKpMCsJOao+mABzsAAAHshLEuYVqK8kDMA8yUHtA0LcAZ25aqf9wFbD2vIPl9SYAG6wFgO7IVc0NbUcEcvlUxoDHhW30wJavaXSYnacGZ+YTYcU+vF3Nu3BTsVqMmAja4F61sQAADF7gDF7hAMEtMetUEf8BjCRte5g22PJ9QSm5dHNP53/935fJc9oHGu9mbfmLylC2B8D/tKWPCmMLSwWmvZoAkQgn66GknevZh6bh1CwSe1XFUs6KHjr5pE/8UGvSZuJ3otn5L+AOTmR7fbi1SuKq2/PpuLOl2cOE5+a9jNBpvn++a+ePvpxIbYIia/tYPVAb63jPFuTH5vp1hCCmiuKk2N4+S/VoNJt09O57mqdH2lzk8a2SGmPyR/1B9zpnJV6XYpAqAtNKqiYfumMOUCjYYdui63ldSLoXWZqqSlywRLvTAv6tT1BzRFHGH3ibBxAAAAAElFTkSuQmCC" alt="" ></button>
 <button id="room-aquarium" type="button" aria-label="打开小鱼缸" title="打开小鱼缸"><canvas width="112" height="96" id="aquarium-small" aria-hidden="true"></canvas></button>
@@ -1055,12 +1069,10 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 <dialog class="room-dialog" id="music-box" aria-labelledby="music-title">
   <article class="mini-paper music-paper">
     <button type="button" class="mini-close" id="box-close" aria-label="收起音乐盒">×</button>
-    <svg class="record-art" viewBox="0 0 100 75" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="8" y="34" width="84" height="34" fill="#653c50"/><rect x="12" y="37" width="76" height="26" fill="#e5aeba"/><rect x="16" y="41" width="68" height="5" fill="#ffdfce"/><rect x="17" y="60" width="66" height="3" fill="#a96886"/><rect x="7" y="30" width="86" height="7" fill="#f2c7a6" stroke="#6f4561" stroke-width="2"/>
-      <g class="record-disc"><path fill="#5c526b" d="M32 7h36v5h8v7h5v15H19V19h5v-7h8z"/><path fill="#8e839e" d="M34 9h32v5h8v6h5v10H21V20h5v-6h8z"/><path fill="#ec9abe" d="M43 15h14v4h5v10H38V19h5z"/><rect x="48" y="20" width="4" height="5" fill="#fff0c4"/></g>
-      <rect x="75" y="5" width="5" height="20" fill="#784f5c"/><rect x="48" y="25" width="31" height="4" fill="#f9e5ad"/><path fill="#e88fac" d="M43 49h6v3h3v-3h6v6h-3v3h-3v3h-3v-3h-3v-3h-3z"/>
-      <rect x="16" y="68" width="10" height="4" fill="#714757"/><rect x="74" y="68" width="10" height="4" fill="#714757"/>
-    </svg>
+    <div class="carousel-showcase" aria-label="粉奶油花花旋转木马音乐盒">
+      <canvas id="carousel-large" width="116" height="124" role="img" aria-label="粉色金边旋转木马，音乐播放时小马缓缓旋转，翅膀音符漂浮。"></canvas>
+      <div class="carousel-caption" id="carousel-caption">♬ 小小旋转木马 · 珍藏唱片 ♡</div>
+    </div>
     <h2 id="music-title">小雯的冬日音乐盒</h2>
     <p id="track-name">冬日旋律 · 圣诞农场</p>
     <label class="playlist-line"><span>我的歌单</span><select id="music-playlist" aria-label="选择歌曲"><option value="0">冬日旋律 · 圣诞农场</option></select></label>
@@ -1896,5 +1908,119 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  window.renderHomeAchievements();save();
 })();
 
+</script><script>/* CAROUSEL_MUSIC_V1 — original pixel illustration, motion follows existing media playback */
+(() => {
+ const media=document.getElementById('tune'), box=document.getElementById('music-box');
+ const panels=[document.getElementById('carousel-large'),document.getElementById('carousel-room')].filter(Boolean);
+ if(!media||!panels.length)return;
+ const W=116,H=124;
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const c=canvas.getContext('2d',{alpha:true});c.imageSmoothingEnabled=false;
+ const P={line:'#67444e',line2:'#915969',shadow:'#a96f76',rose:'#cd8490',pink:'#eeb1b2',pale:'#ffddd0',milk:'#fff6e9',ivory:'#f5e7d4',gold:'#d69662',lightgold:'#f9ce86',warm:'#fff0b6',red:'#b85d7e',night:'#6a435f',leaf:'#89a98e'};
+ const TAU=2*Math.PI;
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ function poly(pts,color){c.fillStyle=color;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(Math.round(x),Math.round(y)):c.moveTo(Math.round(x),Math.round(y)));c.closePath();c.fill()}
+ function outline(pts,color=P.line,width=1){c.strokeStyle=color;c.lineWidth=width;c.lineJoin='miter';c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(Math.round(x)+.5,Math.round(y)+.5):c.moveTo(Math.round(x)+.5,Math.round(y)+.5));c.closePath();c.stroke()}
+ // Thick stepped pixel silhouettes, not emoji or fonts.
+ function star(x,y,s=1,col=P.lightgold){rect(x-s,y-3*s,2*s,6*s,col);rect(x-3*s,y-s,6*s,2*s,col);rect(x,y-s,s,2*s,P.milk)}
+ function heart(x,y,s=1,col=P.rose){rect(x-3*s,y-2*s,2*s,3*s,col);rect(x+s,y-2*s,2*s,3*s,col);rect(x-2*s,y,4*s,2*s,col);rect(x-s,y+2*s,2*s,s,col)}
+ function bulb(x,y,bright){rect(x-2,y-3,4,1,P.line);rect(x-3,y-2,6,4,P.line);rect(x-2,y-2,4,3,bright?P.warm:P.lightgold);rect(x-1,y-2,2,1,P.milk);rect(x-2,y+2,4,1,P.rose)}
+ function ellipseRows(cx,cy,rx,ry,fill){for(let y=-ry;y<=ry;y++){const x=Math.round(rx*Math.sqrt(Math.max(0,1-y*y/(ry*ry))));rect(cx-x,cy+y,2*x+1,1,fill)}}
+ function band(cx,cy,rx,ry,depth,fill){for(let k=0;k<=depth;k++)ellipseRows(cx,cy+k,rx,ry,fill)}
+ function horse(x,y,scale,dir,variant){
+   c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir*scale,scale);
+   const O=P.line,L=variant===2?'#f8cbcc':'#fff4dd',D=variant===2?'#e6a4aa':'#ead7c1',M=variant===1?'#c9869c':'#eab172';
+   // Tail hangs behind; mane, head and body are distinct pixel planes.
+   poly([[-14,-1],[-19,-3],[-22,1],[-22,8],[-19,11],[-16,9],[-18,5],[-17,3],[-13,4]],O);
+   poly([[-15,0],[-19,0],[-20,3],[-20,7],[-18,8],[-18,4],[-14,3]],M);
+   const body=[[-15,-5],[-11,-8],[-3,-8],[4,-6],[7,-10],[7,-18],[10,-23],[13,-23],[15,-19],[19,-19],[19,-11],[15,-9],[13,-4],[13,1],[8,5],[2,5],[-1,9],[-4,9],[-6,5],[-10,5],[-13,10],[-17,10],[-18,6],[-15,2]];
+   poly(body,O);poly([[-14,-4],[-10,-6],[-3,-6],[4,-4],[8,-9],[9,-18],[11,-20],[13,-20],[15,-17],[17,-17],[17,-12],[14,-11],[11,-5],[11,0],[7,3],[1,3],[-2,7],[-4,7],[-5,3],[-10,3],[-14,8],[-16,8],[-16,6],[-13,1]],L);
+   poly([[-14,-3],[-12,1],[-10,2],[-5,2],[-4,4],[-2,4],[0,2],[7,2],[10,0],[10,-3],[8,-1],[3,0],[-3,-2],[-11,-2]],D);
+   // Forelock and scalloped mane under the ear
+   poly([[9,-20],[10,-24],[13,-24],[15,-21],[14,-19],[12,-19],[12,-16],[9,-16],[9,-12],[6,-10],[5,-7],[3,-8],[5,-12],[5,-16],[7,-19]],M);
+   rect(10,-22,2,2,P.warm);rect(15,-15,2,2,O);rect(16,-12,2,1,'#e59ba4');rect(14,-17,1,1,P.milk);
+   // Front hoof and rear hoof
+   rect(-17,8,3,2,P.shadow);rect(-4,7,3,2,P.shadow);rect(7,3,4,2,O);
+   // Plush saddle with stitched edging, gilded clasp and tiny heart.
+   poly([[-8,-8],[0,-8],[4,-6],[4,-2],[1,0],[-6,0],[-9,-3]],O);
+   poly([[-7,-7],[0,-7],[2,-5],[2,-2],[-5,-1],[-7,-3]],variant===1?'#86b9ba':P.rose);
+   rect(-5,-6,6,1,P.pale);rect(-2,-3,2,2,P.lightgold);
+   rect(11,-10,3,1,P.rose);rect(12,-9,1,4,P.rose);
+   c.restore()
+ }
+ // Winged musical signs are pure visual pixel particles.
+ function note(x,y,k,flap){
+   c.save();c.translate(Math.round(x),Math.round(y));c.scale(k,k);
+   let ww=flap?5:7;
+   poly([[-2,-4],[-5,-7],[-5-ww,-7],[-5-ww,-3],[-6-ww,-1],[-5-ww,1],[-7,2],[-4,1],[-2,-1]],'#d77caa');
+   poly([[-3,-4],[-6,-6],[-4-ww,-6],[-4-ww,-3],[-5-ww,-2],[-4-ww,0],[-7,0],[-4,-1]],'#f9c5db');
+   rect(-5-ww,-5,3,1,P.milk);
+   rect(-2,-7,3,11,P.night);rect(1,-7,3,2,P.night);rect(3,-5,2,3,P.night);rect(4,-3,1,3,P.night);
+   rect(-6,2,5,4,P.night);rect(-5,1,4,6,P.night);rect(-4,2,1,1,'#f6a8ca');rect(-2,-5,1,1,'#f6a8ca');
+   c.restore()
+ }
+ let phase=.45,elapsed=0,particles=[],lastFrame=0,nextNote=0,raf=0,playing=false,visible=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function draw(){
+  c.clearRect(0,0,W,H);
+  // A small oval floor shadow, then a gilt two-tier base.
+  ellipseRows(58,113,40,5,'#86576130');
+  band(58,103,42,9,7,P.line);band(58,102,40,9,6,P.shadow);
+  band(58,97,40,10,8,P.milk);band(58,96,40,10,2,P.rose);
+  band(58,91,41,10,5,P.line);band(58,90,39,9,4,P.rose);
+  ellipseRows(58,90,39,9,P.pink);ellipseRows(58,89,35,7,'#eab3aa');
+  // Base panel trim and star inlays with slight apparent rotation.
+  rect(28,103,60,2,P.pale);rect(39,109,38,2,P.gold);
+  for(let i=0;i<5;i++){const a=phase+i*TAU/7;const z=Math.sin(a);if(z>.04){const x=58+35*Math.cos(a),y=102+Math.round(z*5);star(Math.round(x),y,1,P.gold)}}
+  // Pegs orbit in perspective. Draw back then central shaft, then front.
+  let horses=Array.from({length:4},(_,i)=>{const a=phase+i*TAU/4,z=Math.sin(a);return {a,z,i,x:58+30*Math.cos(a),y:74+7*z+2.8*Math.sin(phase*2+i*1.7),scale:.61+.19*(z+1)/2,dir:Math.sin(a)>0?-1:1}}).sort((a,b)=>a.z-b.z);
+  function rider(h){const x=Math.round(h.x),y=Math.round(h.y);rect(x-1,43,3,Math.max(1,y+12-43),P.line2);rect(x,43,1,Math.max(1,y+11-43),P.lightgold);horse(x,y,h.scale,h.dir,h.i)}
+  for(const h of horses.filter(h=>h.z<=0))rider(h);
+  // Center post: gold turntable column with ornamental heart.
+  rect(51,43,14,43,P.line);rect(53,44,10,40,P.rose);rect(54,45,3,38,P.pink);rect(61,45,2,38,P.shadow);
+  rect(49,45,18,3,P.gold);rect(49,81,18,4,P.gold);rect(51,82,14,1,P.lightgold);heart(58,62,1,P.lightgold);
+  for(const h of horses.filter(h=>h.z>0))rider(h);
+  // Canopy arch-shaped roof. Fixed geometry; decorative seams rotate on surface.
+  const silhouette=[[13,38],[17,30],[24,27],[34,22],[42,16],[49,8],[55,5],[61,5],[67,8],[74,16],[82,22],[92,27],[99,31],[103,38],[101,44],[95,49],[82,53],[68,55],[48,55],[34,53],[21,49],[15,44]];
+  poly(silhouette,P.line);poly([[15,38],[19,32],[34,24],[44,17],[51,9],[57,7],[60,7],[65,10],[73,17],[84,24],[97,32],[101,38],[99,43],[94,47],[80,51],[67,53],[49,53],[35,51],[22,47],[17,43]],P.rose);
+  // Front striped tent panels terminate in a softly scalloped gold-lit hem.
+  const bottom=(x)=>42+Math.round(9*Math.sqrt(Math.max(0,1-((x-58)/44)**2)));
+  for(let i=0;i<8;i++){let x0=14+i*11,x1=x0+11;const shade=((i+Math.floor(phase*3/Math.PI))%2)?P.milk:P.pink;
+    poly([[57,7],[59,7],[x1, bottom(x1)-3],[x1-3,bottom(x1)],[x0+3,bottom(x0)],[x0,bottom(x0)-3]],shade);
+    if(i>0)poly([[58,8],[x0+1,bottom(x0)-2],[x0,bottom(x0)-2]],P.line2);
+  }
+  // Dark contour restores silhouette, then hem and tiny gold bulbs.
+  outline(silhouette,P.line,2);
+  for(let i=0;i<9;i++){const x=15+i*10.75;const y=bottom(x);rect(x-2,y+1,4,2,P.rose);bulb(x,y-1,playing&&Math.sin(phase*3+i)>.05)}
+  rect(52,48,12,3,P.pale);star(58,50,1,P.milk);
+  // Crown finial with two highlights.
+  poly([[53,2],[63,2],[66,5],[66,11],[63,14],[53,14],[50,11],[50,5]],P.line);
+  poly([[54,3],[62,3],[64,6],[64,10],[61,12],[55,12],[52,9],[52,6]],P.lightgold);
+  rect(54,4,4,2,P.milk);rect(53,6,2,2,P.milk);rect(58,10,4,2,P.gold);
+  // Gentle companion glints and notes. No note is an audio event.
+  for(const p of particles){const progress=p.age/p.life;const x=p.x+p.vx*progress+Math.sin(progress*7+p.seed)*3;const y=p.y-48*progress;c.globalAlpha=Math.min(1,progress*7,(1-progress)*4);if(p.kind==='note')note(x,y,p.k,Math.floor(p.age*8)%2===0);else star(x,y,1,p.color);c.globalAlpha=1}
+  panels.forEach(panel=>{const ctx=panel.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,panel.width,panel.height);ctx.drawImage(canvas,0,0)})
+ }
+ function emit(){const side=Math.random()<.5?-1:1;particles.push({kind:'note',x:58+side*(33+Math.random()*5),y:42+Math.random()*12,vx:side*(6+Math.random()*9),seed:Math.random()*TAU,k:Math.random()<.37?.9:1,age:0,life:2.4+Math.random()*.5});if(Math.random()<.7)particles.push({kind:'star',x:58+side*(28+Math.random()*9),y:42,vx:side*7,seed:Math.random()*TAU,k:1,color:Math.random()<.5?P.gold:'#df9abf',age:0,life:1.9});particles=particles.slice(-12)}
+ function tick(now){
+  raf=0;
+  if(!playing||media.paused||media.ended||document.hidden){lastFrame=0;return}
+  const dt=lastFrame?Math.min(.06,(now-lastFrame)/1000):0;lastFrame=now;elapsed+=dt;phase=(phase+dt*TAU/12)%TAU;
+  if(!reduce.matches){for(const p of particles)p.age+=dt;particles=particles.filter(p=>p.age<p.life);if(elapsed>=nextNote){emit();nextNote=elapsed+.42+Math.random()*.13}}
+  draw();raf=requestAnimationFrame(tick)
+ }
+ function sync(){
+  const on=!media.paused&&!media.ended&&media.readyState>=2&&!document.hidden;
+  playing=on;panels.forEach(p=>p.dataset.playing=String(on));box?.classList.toggle('carousel-running',on);
+  if(!on){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0;particles=[];draw();return}
+  if(!raf){nextNote=elapsed;lastFrame=0;if(!reduce.matches)raf=requestAnimationFrame(tick);else draw()}
+ }
+ function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0;particles=[];panels.forEach(p=>p.dataset.playing='false');box?.classList.remove('carousel-running');draw()}
+ media.addEventListener('playing',sync);
+ ['pause','ended','waiting','stalled','error','emptied'].forEach(ev=>media.addEventListener(ev,stop));
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():sync());
+ if(reduce.addEventListener)reduce.addEventListener('change',()=>{stop();sync()});
+ draw();sync();
+})();
 </script></body>
 </html>
