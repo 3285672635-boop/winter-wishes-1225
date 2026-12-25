@@ -6,7 +6,20 @@
   <script>/* Compatibility shim: feature detected only; no external library or network call. */
 (function(){
  var root=document.documentElement;
- function fitViewport(){var v=window.visualViewport;var h=window.innerHeight||root.clientHeight;if(v&&Math.abs((v.scale||1)-1)<.04)h=Math.min(h,v.height||h);root.style.setProperty('--bh-height',Math.round(h)+'px')}
+ /* V82_CHAT_VIEWPORT: do not shrink the entire Baby House when its chat keyboard appears. */
+ var chatHeldH=0,chatHeldW=0,chatBlurAt=0;
+ function holdChatViewport(){chatBlurAt=0;chatHeldH=parseFloat(root.style.getPropertyValue('--bh-height'))||window.innerHeight||root.clientHeight;chatHeldW=window.innerWidth||root.clientWidth}
+ function fitViewport(){var v=window.visualViewport;var h=window.innerHeight||root.clientHeight,w=window.innerWidth||root.clientWidth;
+  if(v&&Math.abs((v.scale||1)-1)<.04)h=Math.min(h,v.height||h);
+  var editing=document.activeElement&&document.activeElement.id==='world-chat-input';
+  if(editing&&!chatHeldH)holdChatViewport();
+  if(chatHeldH&&Math.abs(w-chatHeldW)>70){chatHeldH=0;chatHeldW=0}
+  if(chatHeldH&&(editing||(h<chatHeldH-55&&(!chatBlurAt||Date.now()-chatBlurAt<1200))))h=chatHeldH;
+  else if(chatHeldH){chatHeldH=0;chatHeldW=0}
+  root.style.setProperty('--bh-height',Math.round(h)+'px')
+ }
+ document.addEventListener('focusin',function(e){if(e.target&&e.target.id==='world-chat-input')holdChatViewport()});
+ document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='world-chat-input'){chatBlurAt=Date.now();setTimeout(fitViewport,250);setTimeout(fitViewport,1250)}});
  fitViewport();window.addEventListener('resize',fitViewport,{passive:true});window.addEventListener('orientationchange',fitViewport,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',fitViewport,{passive:true});
  var ipad=/iPad/i.test(navigator.userAgent)||(/MacIntel|Macintosh/i.test(navigator.platform+' '+navigator.userAgent)&&navigator.maxTouchPoints>1);
  if(ipad){root.classList.add('bh-ipad');function fitRoom(){var stage=document.getElementById('room-stage'),nav=document.querySelector('.home-nav');if(!stage)return;var h=parseFloat(root.style.getPropertyValue('--bh-height'))||window.innerHeight,w=Math.max(120,Math.floor(Math.min(window.innerWidth,(h-82)*480/700)));stage.style.width=w+'px';stage.style.height=Math.round(w*700/480)+'px';if(nav)nav.style.width=w+'px'}document.addEventListener('DOMContentLoaded',fitRoom);window.addEventListener('resize',fitRoom,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',fitRoom,{passive:true})}
@@ -2097,7 +2110,32 @@ html.bh-no-webp #triple-game .game-field[data-level="3"][data-skin="classic"]{ba
 @keyframes v81-pop{0%{opacity:0;transform:translateY(20px) scale(.5,.65)}55%{opacity:1;transform:translateY(-7px) scale(1.09,.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#triple-game .v81-opening-rays,#triple-game .v81-halo,#triple-game .v81-glint,#triple-game .v81-reward-display .v78-creature-action{animation:none!important}}
 @media(max-height:690px){#triple-game #triple-result-symbol.v81-gift-show{min-height:108px}#triple-game .v81-reward-display{width:96px;height:96px}#triple-game .v81-reward-display .v78-creature-action,#triple-game .v81-final-portrait{width:90px!important;height:90px!important}}
-</style></head>
+</style><style id="v82-chat-overlay-css">
+/* V82_CHAT_OVERLAY: small composer outside the scene's flow, optional transcript. */
+#babyroom > #world-chat{position:fixed;left:8px;right:auto;top:auto;bottom:8px;z-index:650;
+ width:242px;max-width:calc(100vw - 16px);box-sizing:border-box;max-height:calc(100vh - 16px);
+ padding:5px 6px;background:rgba(255,246,231,.96);border:2px solid #ac846f;border-radius:8px;box-shadow:0 3px 9px #38202c55;color:#624b49;
+ isolation:isolate;pointer-events:auto;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#babyroom > #world-chat[hidden]{display:none!important}
+#babyroom > #world-chat > header{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;
+ display:flex!important;align-items:center;justify-content:space-between;gap:4px;margin:0 0 4px;padding:0;background:none;overflow:visible;z-index:auto;pointer-events:auto!important}
+#babyroom > #world-chat > header > strong{font-size:12px;line-height:1.3;white-space:nowrap}
+#babyroom > #world-chat .world-chat-tools{display:flex;align-items:center;gap:4px;margin:0;flex:none}
+#babyroom > #world-chat .world-chat-tools button{position:static!important;inset:auto!important;transform:none!important;
+ pointer-events:auto!important;min-width:36px;height:27px;min-height:27px;padding:1px 7px;font-size:12px;border-radius:4px}
+#babyroom > #world-chat #world-chat-close{font-size:16px}
+#babyroom > #world-chat #world-chat-messages{height:auto;max-height:var(--v82-log-h,112px);min-height:36px;font-size:12px;margin:0 0 4px;
+ border:1px solid #e5cdb4;border-radius:4px;overflow-y:auto;overscroll-behavior:contain;padding:4px}
+#babyroom > #world-chat[data-history="false"] #world-chat-messages,
+#babyroom > #world-chat[data-history="false"] #world-chat-privacy{display:none!important}
+#babyroom > #world-chat .world-chat-line{max-width:90%;border-radius:4px}
+#babyroom > #world-chat #world-chat-form{display:flex;gap:4px;margin:0;align-items:center;width:100%;min-width:0}
+#babyroom > #world-chat #world-chat-input{pointer-events:auto!important;min-width:0;max-width:100%;width:0;flex:1 1 0;height:34px;font-size:16px;border-radius:4px;padding:4px 6px;box-sizing:border-box}
+#babyroom > #world-chat #world-chat-send{pointer-events:auto!important;flex:0 0 45px;min-height:34px;padding:2px 6px;border-radius:4px;font-size:13px}
+#babyroom > #world-chat #world-chat-privacy{margin-top:3px;font-size:10px;color:#84695b}
+#babyroom > #world-chat button:focus-visible,#babyroom > #world-chat input:focus-visible{outline:2px solid #827fb9;outline-offset:1px}
+</style>
+</head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
     <div class="world">
@@ -2156,13 +2194,13 @@ html.bh-no-webp #triple-game .game-field[data-level="3"][data-skin="classic"]{ba
 </div>
 <div id="duet-world-toolbar" hidden>
  <span id="world-online" role="status" aria-live="polite">等待对方</span>
- <button type="button" id="world-heart" aria-label="给对方送爱心" disabled>♡</button><button type="button" id="world-chat-toggle" aria-label="打开游戏内聊天" disabled>聊天<span id="world-unread" hidden>1</span></button><button type="button" id="world-feed-toggle" aria-label="互相投喂甜品" disabled>投喂<span id="world-feed-unread" hidden>1</span></button><button type="button" id="world-pair-toggle" aria-label="双人亲密互动" disabled>互动</button><button type="button" id="world-leave" aria-label="退出宝宝屋联机">退出</button>
+ <button type="button" id="world-heart" aria-label="给对方送爱心" disabled>♡</button><button type="button" id="world-chat-toggle" aria-label="打开游戏内聊天" aria-controls="world-chat" aria-expanded="false" disabled>聊天<span id="world-unread" hidden>1</span></button><button type="button" id="world-feed-toggle" aria-label="互相投喂甜品" disabled>投喂<span id="world-feed-unread" hidden>1</span></button><button type="button" id="world-pair-toggle" aria-label="双人亲密互动" disabled>互动</button><button type="button" id="world-leave" aria-label="退出宝宝屋联机">退出</button>
 </div>
-<section id="world-chat" hidden aria-label="本次宝宝屋聊天">
- <header><strong>♡ 小屋悄悄话</strong><button type="button" id="world-chat-close" aria-label="关闭聊天">×</button></header>
+<section id="world-chat" hidden data-history="false" aria-label="本次宝宝屋聊天">
+ <header><strong>♡ 悄悄话</strong><div class="world-chat-tools"><button type="button" id="world-chat-history" aria-label="展开聊天记录" aria-controls="world-chat-messages" aria-expanded="false">记录</button><button type="button" id="world-chat-close" aria-label="收起聊天">－</button></div></header>
  <div id="world-chat-messages" role="log" aria-live="polite"></div>
  <form id="world-chat-form"><input type="text" id="world-chat-input" maxlength="120" placeholder="说点什么吧…"><button type="submit" id="world-chat-send">发送</button></form>
- <small>本次联机结束后清空，不保存聊天历史。</small>
+ <small id="world-chat-privacy">本次联机结束后清空，不保存聊天历史。</small>
 </section>
 <section id="world-feed" hidden aria-label="甜品投喂">
 <header><strong>♡ 给对方递甜品</strong><button type="button" id="world-feed-close" aria-label="关闭投喂">×</button></header>
@@ -5126,9 +5164,37 @@ window.babyHousePhysics=window.BabyHouseFurniturePhysics.mount(window.Matter,doc
  for(const b of document.querySelectorAll('[data-pose-choice]'))b.onclick=()=>invitePair(b.dataset.poseChoice);
  for(const [id,pose] of [['room-swing','swing'],['room-lamp','bed'],['room-sofa','sofa']])$(id)?.addEventListener('click',()=>{if(authenticated&&!pair)openPair(pose)});
 
- $('world-chat-toggle').onclick=()=>{if(!authenticated)return;touch();closePanels(chat);chat.hidden=!chat.hidden;if(!chat.hidden){unread=0;$('world-unread').hidden=true;chatInput.focus({preventScroll:true})}};
- $('world-chat-close').onclick=()=>{chat.hidden=true;stage.focus({preventScroll:true})};
- $('world-chat-form').onsubmit=e=>{e.preventDefault();if(!authenticated)return;const text=P.chatText(chatInput.value),now=Date.now();if(!text||now-lastChat<300)return;if(outbox.size>=40)return;touch();lastChat=now;chatInput.value='';const node=appendChat(role,text);reliable({t:'chat',id:P.nonce(),text},node)};
+ /* V82_CHAT_UI: reparent only the existing UI, keep the same IDs, log, and send handler. */
+ room.appendChild(chat);
+ const chatToggle=$('world-chat-toggle'),chatHistory=$('world-chat-history'),chatLog=$('world-chat-messages');
+ function setChatHistory(open){chat.dataset.history=String(open);chatHistory.setAttribute('aria-expanded',String(open));chatHistory.setAttribute('aria-label',open?'收起聊天记录':'展开聊天记录');chatHistory.textContent=open?'收起':'记录';if(open)chatLog.scrollTop=chatLog.scrollHeight}
+ function placeChat(){if(chat.hidden||room.hidden)return;const vv=window.visualViewport,vr=stage.getBoundingClientRect();
+  if(!vr.width||!vr.height)return;const vx=vv?.offsetLeft||0,vy=vv?.offsetTop||0,vw=vv?.width||window.innerWidth,vh=vv?.height||window.innerHeight;
+  const gutter=8,right=vx+vw,lower=vy+vh;
+  const sideRoom=right-vr.right>=250,insideWidth=Math.max(120,Math.min(242,vr.width-2*gutter)),w=Math.max(120,Math.min(vw-2*gutter,sideRoom?242:insideWidth));
+  chat.style.width=Math.round(w)+'px';chat.style.maxHeight=Math.max(54,Math.floor(vh-2*gutter))+'px';
+  chat.style.setProperty('--v82-log-h',Math.max(34,Math.min(112,Math.floor(vh-110)))+'px');
+  const h=chat.getBoundingClientRect().height;
+  const x=sideRoom?vr.right+gutter:Math.max(vx+gutter,vr.left+gutter);
+  const y=Math.min(vr.bottom-gutter,lower-gutter)-h;
+  chat.style.left=Math.round(Math.max(vx+gutter,Math.min(x,right-w-gutter)))+'px';
+  chat.style.top=Math.round(Math.max(vy+gutter,Math.min(y,lower-h-gutter)))+'px';
+  chat.style.bottom='auto'
+ }
+ let chatFrame=0;function scheduleChat(){if(chatFrame)return;chatFrame=requestAnimationFrame(()=>{chatFrame=0;placeChat()})}
+ function syncChat(){chatToggle.setAttribute('aria-expanded',String(!chat.hidden));if(chat.hidden){if(document.activeElement===chatInput)chatInput.blur();setChatHistory(false)}else scheduleChat()}
+ chatHistory.onclick=()=>{setChatHistory(chat.dataset.history!=='true');scheduleChat()};
+ chat.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();chatInput.blur();chat.hidden=true;chatToggle.focus({preventScroll:true})}});
+ new MutationObserver(syncChat).observe(chat,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(scheduleChat).observe(chatLog,{childList:true});
+ if(typeof ResizeObserver==='function')new ResizeObserver(scheduleChat).observe(chat);
+ window.addEventListener('resize',scheduleChat,{passive:true});
+ window.addEventListener('orientationchange',scheduleChat,{passive:true});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',scheduleChat,{passive:true});window.visualViewport.addEventListener('scroll',scheduleChat,{passive:true})}
+ chatInput.addEventListener('focus',scheduleChat);chatInput.addEventListener('blur',scheduleChat);
+ chatToggle.onclick=()=>{if(!authenticated)return;touch();closePanels(chat);chat.hidden=!chat.hidden;if(!chat.hidden){unread=0;$('world-unread').hidden=true;setChatHistory(false);scheduleChat()}};
+ $('world-chat-close').onclick=()=>{chatInput.blur();chat.hidden=true;chatToggle.focus({preventScroll:true})};
+ $('world-chat-form').onsubmit=e=>{e.preventDefault();if(!authenticated)return;const text=P.chatText(chatInput.value),now=Date.now();if(!text||now-lastChat<300)return;if(outbox.size>=40)return;touch();lastChat=now;chatInput.value='';const node=appendChat(role,text);reliable({t:'chat',id:P.nonce(),text},node);if(chat.dataset.history==='false'){chatInput.blur();chat.hidden=true}};
  $('world-feed-toggle').onclick=()=>{if(!authenticated)return;touch();closePanels($('world-feed'));$('world-feed').hidden=!$('world-feed').hidden};
  $('world-feed-close').onclick=()=>{$('world-feed').hidden=true;stage.focus({preventScroll:true})};
  for(const b of document.querySelectorAll('[data-food]'))b.onclick=()=>{if(!authenticated||Date.now()-lastFeed<1200||sentFoods.size>=20)return;touch();lastFeed=Date.now();const item=b.dataset.food,id=P.nonce();if(!reliable({t:'feed',id,item}))return;sentFoods.set(id,item);foodFly(item,role,P.other(role));message('给'+name[P.other(role)]+'递了一份'+foodNames[item]+' ♡')};
