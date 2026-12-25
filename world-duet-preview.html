@@ -1845,6 +1845,9 @@ html.bh-no-webp #triple-game .game-field[data-level="3"][data-skin="classic"]{ba
 #triple-game .triple-tile.touch-pressed:not(.covered),#triple-game .triple-tile:not(.covered):active{transform:translateY(3px) scale(1.065,.81)!important;transition:transform .065s cubic-bezier(.16,.78,.25,1)!important}
 #triple-sfx-style{font:inherit;font-size:12px;max-width:65%;background:#fff4db;border:1px solid #bca77a;border-radius:4px;color:#76583e;padding:4px}
 @media(prefers-reduced-motion:reduce){#triple-game .triple-tile.touch-pressed:not(.covered),#triple-game .triple-tile:not(.covered):active{transform:none!important}}
+</style><style id="v68-power-css">
+/* The obscured greeting must not keep compositing animated lights while playing. */
+#farm[aria-hidden="true"],#farm[aria-hidden="true"] *,#farm[aria-hidden="true"] *::before,#farm[aria-hidden="true"] *::after{animation-play-state:paused!important}
 </style></head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
@@ -2395,17 +2398,21 @@ function render(dt){
   bursts=bursts.filter(p=>time-p.start<p.dur);
   ctx.globalAlpha=1;
 }
+const homeMobile=matchMedia('(pointer: coarse)');
+function homeSnowVisible(){return !document.hidden&&!quiet.matches&&farm.getAttribute('aria-hidden')!=='true'}
 function tick(ms){
   frame=0;
-  if(document.hidden||quiet.matches)return;
-  const dt=last?Math.min(.075,(ms-last)/1000):.032;
-  if(dt>.023){last=ms;time+=dt;render(dt)}
-  frame=requestAnimationFrame(tick);
+  if(!homeSnowVisible())return;
+  const dt=last?Math.min(.10,(ms-last)/1000):.05;
+  if(!last||dt>=(homeMobile.matches?.047:.030)){last=ms;time+=dt;render(dt)}
+  if(homeSnowVisible())frame=requestAnimationFrame(tick);
 }
 function restart(){
-  cancelAnimationFrame(frame);last=0;
-  if(!document.hidden&&!quiet.matches)frame=requestAnimationFrame(tick);
-  else{comets=[];bursts=[];render(0)}
+  if(frame)cancelAnimationFrame(frame);frame=0;last=0;
+  const visible=homeSnowVisible();
+  farm.dataset.snowActive=String(visible);
+  if(visible)frame=requestAnimationFrame(tick);
+  else{comets=[];bursts=[];if(farm.getAttribute('aria-hidden')!=='true'&&!document.hidden)render(0)}
 }
 function shoot(delay=0){
   if(quiet.matches)return;
@@ -2469,6 +2476,8 @@ if('ResizeObserver' in window)new ResizeObserver(resize).observe(farm);
 if(quiet.addEventListener)quiet.addEventListener('change',restart);
 else quiet.addListener(restart);
 document.addEventListener('visibilitychange',restart);
+window.addEventListener('pageshow',restart);
+window.addEventListener('pagehide',()=>{if(frame)cancelAnimationFrame(frame);frame=0;last=0;farm.dataset.snowActive='false'});
 resize();restart();
 
 // Enter and leave the cottage without restarting the existing music player.
@@ -2476,8 +2485,8 @@ const houseEnter=el('house-enter'), room=el('babyroom'), stage=el('room-stage');
 const roomMessage=el('room-message'), roomMusic=el('room-music'), roomExit=el('room-exit');
 function roomNote(t){roomMessage.textContent=t}
 function syncRoomMusic(){roomMusic.textContent=tune.paused?'♪ 音乐盒':'♪ 音乐盒 · 播放中';}
-function leaveRoom(){room.hidden=true;farm.inert=false;farm.removeAttribute('aria-hidden');houseEnter.focus({preventScroll:true});}
-function enterRoom(){room.hidden=false;farm.inert=true;farm.setAttribute('aria-hidden','true');roomNote('欢迎回家，小雯宝宝。今晚这里永远是暖暖的。');roomExit.focus({preventScroll:true});syncRoomMusic();}
+function leaveRoom(){room.hidden=true;farm.inert=false;farm.removeAttribute('aria-hidden');restart();houseEnter.focus({preventScroll:true});}
+function enterRoom(){room.hidden=false;farm.inert=true;farm.setAttribute('aria-hidden','true');restart();roomNote('欢迎回家，小雯宝宝。今晚这里永远是暖暖的。');roomExit.focus({preventScroll:true});syncRoomMusic();}
 houseEnter.addEventListener('click',enterRoom);roomExit.addEventListener('click',leaveRoom);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!room.hidden&&!document.querySelector('dialog[open]')){e.preventDefault();leaveRoom()}});
 roomMusic.addEventListener('click',()=>{updateMusicBox();showRoomDialog(el('music-box'))});
@@ -2555,7 +2564,7 @@ function hideRoomDialog(d){if(d.close)d.close();else d.removeAttribute('open')}
  }
  function register(name,type,mode,fn,opt={}){
   if(jobs.has(name))stop(jobs.get(name));
-  const j={name,type,mode,fn,handle:0,running:false,starts:0,pauses:0,calls:0,rafCalls:0,last:0,fps:opt.fps||60,ms:opt.ms||1000,motion:!!opt.motionSensitive,enabled:opt.enabled,onResume:opt.onResume,onPause:opt.onPause,immediate:!!opt.immediate};
+  const j={name,type,mode,fn,handle:0,running:false,starts:0,pauses:0,calls:0,rafCalls:0,last:0,fps:((matchMedia('(pointer: coarse)').matches&&['room-aquarium','room-carousel','weather-precip'].includes(name))?Math.min(opt.fps||60,20):(opt.fps||60)),ms:opt.ms||1000,motion:!!opt.motionSensitive,enabled:opt.enabled,onResume:opt.onResume,onPause:opt.onPause,immediate:!!opt.immediate};
   jobs.set(name,j);sync();return()=>{stop(j);jobs.delete(name)}
  }
  const api={
@@ -3271,15 +3280,37 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  el('triple-sfx-volume').value=Math.round(sfxVolume*100);el('triple-sfx-volume').oninput=e=>{sfxVolume=+e.target.value/100;try{localStorage.setItem('little-home-sfx-volume',String(sfxVolume))}catch(_){} };el('triple-sfx-volume').onchange=()=>{enableAudio();effect('tap')};el('triple-sfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('little-home-sfx',sfxOn?'on':'off')}catch(_){}audioLabel();enableAudio();if(sfxOn)effect('tap')};audioLabel();const sfxStyleSelect=el('triple-sfx-style');sfxStyleSelect.value=sfxStyle;sfxStyleSelect.onchange=()=>{sfxStyle=sfxStyleSelect.value;try{localStorage.setItem('little-home-triple-sfx-style',sfxStyle)}catch(_){}enableAudio();effect(sfxStyle==='soft'?'match1':'match')};
  let chain=0,lastMatch=0,score=0;
  const fx=el('triple-feedback-layer'),praise=el('triple-praise');
- let pressedTile=null,touchPress=null,lastTouchTile=-1,lastTouchAt=0;
+ let pressedTile=null,touchPress=null,lastTouchAt=-Infinity;
  function clearPress(){if(pressedTile){pressedTile.classList.remove('touch-pressed');pressedTile=null}}
- board.addEventListener('pointerdown',e=>{clearPress();const b=e.target.closest?.('.triple-tile');if(!b||!start.hidden||!result.hidden||!book.hidden||!el('triple-farm').hidden)return;
-  if(!b.classList.contains('covered')){pressedTile=b;b.classList.add('touch-pressed')}
-  if(e.pointerType==='touch'||e.pointerType==='pen'){touchPress={pointer:e.pointerId,id:Number(b.dataset.tile),x:e.clientX,y:e.clientY,b};try{b.setPointerCapture(e.pointerId)}catch(_){}}
+ function touchLike(e){return e.pointerType==='touch'||e.pointerType==='pen'}
+ function suppressTouchClick(){lastTouchAt=performance.now()}
+ // One contact -> one committed tile. A Safari compatibility click can be
+ // retargeted onto the newly revealed tile after the pressed tile is removed.
+ // Block all touch-generated clicks, not just clicks on the removed tile.
+ board.addEventListener('click',e=>{
+  const keyboard=e.detail===0&&!touchLike(e)&&!e.sourceCapabilities?.firesTouchEvents;
+  if(!keyboard&&(touchLike(e)||e.sourceCapabilities?.firesTouchEvents||performance.now()-lastTouchAt<550)){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ board.addEventListener('pointerdown',e=>{
+  if(e.isPrimary===false||e.button!==0)return;
+  const b=e.target.closest?.('.triple-tile');if(!b||!start.hidden||!result.hidden||!book.hidden||!el('triple-farm').hidden)return;
+  if(touchLike(e)){if(touchPress)return;touchPress={pointer:e.pointerId,id:Number(b.dataset.tile),x:e.clientX,y:e.clientY,b};try{b.setPointerCapture(e.pointerId)}catch(_){}}
+  else if(e.pointerType==='mouse'&&!e.sourceCapabilities?.firesTouchEvents){lastTouchAt=-Infinity}
+  clearPress();if(!b.classList.contains('covered')){pressedTile=b;b.classList.add('touch-pressed')}
  },{passive:true});
- board.addEventListener('pointerup',e=>{const q=touchPress;touchPress=null;clearPress();if(!q||q.pointer!==e.pointerId)return;lastTouchTile=q.id;lastTouchAt=performance.now();if(Math.hypot(e.clientX-q.x,e.clientY-q.y)<=18&&q.b.isConnected){choose(q.id,q.b);if(e.cancelable)e.preventDefault()}},{passive:false});
- board.addEventListener('pointercancel',()=>{touchPress=null;clearPress()},{passive:true});
- window.addEventListener('pointerup',clearPress,{passive:true});window.addEventListener('pointercancel',()=>{touchPress=null;clearPress()},{passive:true});window.addEventListener('blur',()=>{touchPress=null;clearPress()});
+ board.addEventListener('pointerup',e=>{
+  if(!touchLike(e))return;
+  suppressTouchClick();const q=touchPress;
+  if(e.cancelable)e.preventDefault();
+  if(!q||q.pointer!==e.pointerId)return;
+  touchPress=null;clearPress();
+  if(Math.hypot(e.clientX-q.x,e.clientY-q.y)<=18&&q.b.isConnected)choose(q.id,q.b)
+ },{passive:false});
+ function cancelTouch(e){if(touchLike(e))suppressTouchClick();if(!touchPress||e.pointerId===touchPress.pointer){touchPress=null;clearPress()}}
+ board.addEventListener('pointercancel',cancelTouch,{passive:true});
+ board.addEventListener('lostpointercapture',e=>{if(touchPress&&e.pointerId===touchPress.pointer)cancelTouch(e)},{passive:true});
+ window.addEventListener('pointerup',e=>{if(!touchPress||e.pointerId===touchPress.pointer)clearPress()},{passive:true});
+ window.addEventListener('pointercancel',cancelTouch,{passive:true});window.addEventListener('blur',()=>{if(touchPress)suppressTouchClick();touchPress=null;clearPress()});
 
  function removeFx(){fx.replaceChildren();praise.classList.remove('show')}
  function rewardCopy(){if(chain>=4)return '太棒啦！';if(chain===3)return '星星满满！';if(chain===2)return '连消好棒！';return '漂亮！'}
@@ -3384,7 +3415,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
   if(field.dataset.level!==theme)field.dataset.level=theme;if(field.dataset.stage!==stageKey)field.dataset.stage=stageKey;if(board.dataset.legacy!==legacy)board.dataset.legacy=legacy;
   const open=new Set(TripleEngine.available(tiles).map(t=>t.id)),wanted=new Set(tiles.map(t=>String(t.id))),existing=new Map(Array.from(board.children).map(b=>[b.dataset.tile,b]));
   for(const [id,b] of existing)if(!wanted.has(id)){b.remove();existing.delete(id)}
-  tiles.forEach((t,i)=>{const id=String(t.id);let b=existing.get(id);if(!b){b=document.createElement('button');b.type='button';b.dataset.tile=id;b.onclick=()=>{if(t.id===lastTouchTile&&performance.now()-lastTouchAt<420)return;choose(t.id,b)};}
+  tiles.forEach((t,i)=>{const id=String(t.id);let b=existing.get(id);if(!b){b=document.createElement('button');b.type='button';b.dataset.tile=id;b.onclick=()=>choose(t.id,b);}
    const cls='triple-tile'+(open.has(t.id)?'':' covered')+(hintId===t.id?' hinted':'')+(t.stock?' reserve-card':'');if(t.stock&&open.has(t.id)){const n=String(tiles.filter(q=>q.stock===t.stock).length);if(b.dataset.reserve!==n)b.dataset.reserve=n}else if(b.dataset.reserve!==undefined)delete b.dataset.reserve;if(b.className!==cls)b.className=cls;
    const geo=[t.x,t.y,t.size,t.z,layoutH].join(':');if(b.dataset.geo!==geo){b.style.cssText='--x:'+t.x/360*100+'%;--y:'+t.y/layoutH*100+'%;--w:'+t.size/360*100+'%;--h:'+t.size/layoutH*100+'%;z-index:'+(t.z+1);b.dataset.geo=geo;}
    const label=tileName(t.type)+(open.has(t.id)?' 可选择':' 被遮挡');if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);
@@ -3987,13 +4018,15 @@ THE SOFTWARE.
   const api={getState:()=>({active,angle:Number(group.dataset.angle)||0,engine:'Matter.js 0.20.0'}),push:()=>{if(!reduce.matches)sim.push(1)}};
   btn.addEventListener('click',()=>api.push(),{passive:true});
   const old=window.duetSwing;window.duetSwing=m=>{old?.(m);api.push()};
-  function frame(now){requestAnimationFrame(frame);if(room.hidden||document.hidden||reduce.matches){last=now;acc=0;active=false;group.style.removeProperty('transform');return}
-   if(!active){active=true;sim.reset();sim.push(.5);nextBreeze=now+15000;group.dataset.physics='matter';last=now}
+  let initialized=false;
+  function frame(now){
+   if(!active){active=true;if(!initialized){sim.reset();sim.push(.5);initialized=true}nextBreeze=now+15000;group.dataset.physics='matter';last=now}
    if(now>nextBreeze){sim.push(.22);nextBreeze=now+15000}
    acc=Math.min(acc+Math.max(0,now-last),80);last=now;let state;
    while(acc>=1000/60){state=sim.step();acc-=1000/60}
    if(state){const a=Math.max(-10,Math.min(10,state.angle));group.style.setProperty('animation','none','important');group.style.setProperty('transform','rotate('+a.toFixed(3)+'deg)','important');group.dataset.angle=a.toFixed(3)}
-  }requestAnimationFrame(frame);
+  }
+  window.roomLifecycle.raf('room-swing-physics','room',frame,{fps:30,motionSensitive:true,onPause:()=>{active=false;last=0;acc=0},onResume:()=>{active=false;last=0;acc=0}});
   return api
  }
  return{make,mount}
