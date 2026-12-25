@@ -1031,6 +1031,19 @@ body:has(dialog[open]) #room-atmosphere i,body:has(dialog[open]) #room-light,bod
 #room-tv .tv-glint{animation:cozy-tv-blink 2.9s steps(2) infinite}
 @keyframes cozy-tv-blink{0%,100%{opacity:.8}50%{opacity:.4}}
 @media(prefers-reduced-motion:reduce){#room-tv .tv-glint{animation:none}}
+/* Final live-view grade: preserve evening contrast without muddy purple wash. */
+#room-stage.twilight #room-mood{background:radial-gradient(ellipse at 22% 37%,transparent 12%,#8e62630b 45%,#47334625 100%);opacity:.86}
+#room-stage.morning #room-mood{background:radial-gradient(ellipse at 34% 22%,transparent 8%,#bb95720a 55%,#886a6415 100%);opacity:.65}
+#room-stage.twilight #room-light{background:radial-gradient(ellipse 25% 25% at 18% 43%,#ffd39774 0%,#ffb76f31 38%,transparent 100%),radial-gradient(ellipse 20% 25% at 80% 18%,#ffe7ba68 0%,#ffc9931f 48%,transparent 100%),radial-gradient(ellipse 34% 20% at 29% 18%,#cadfff25,transparent 100%)}
+#babyroom::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:
+ radial-gradient(circle at 11% 13%,#fcecc6 0 1px,transparent 2px),
+ radial-gradient(circle at 18% 30%,#e7cdd9 0 1px,transparent 2px),
+ radial-gradient(circle at 7% 63%,#d9c4e1 0 1px,transparent 2px),
+ radial-gradient(circle at 24% 81%,#f4dba5 0 1px,transparent 2px),
+ radial-gradient(circle at 84% 16%,#e7d9f0 0 1px,transparent 2px),
+ radial-gradient(circle at 91% 38%,#ffedb6 0 1px,transparent 2px),
+ radial-gradient(circle at 78% 72%,#dcc6de 0 1px,transparent 2px),
+ radial-gradient(circle at 94% 82%,#f4d9d1 0 1px,transparent 2px)}
 </style>
   
 </head>
