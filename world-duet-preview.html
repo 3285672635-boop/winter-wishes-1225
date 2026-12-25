@@ -1654,6 +1654,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .world-actor[data-skin="stars"]>.world-hat{top:-4%;width:80%!important}.world-actor[data-skin="stars"][data-hat="true"] .world-name{bottom:108%}.world-actor[data-skin="stars"][data-hat="true"] .world-bubble{bottom:calc(108% + 17px)}
 </style>
+<style>
+#triple-game{--tile-face:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACVUlEQVR4nO1arXLCQBjcMCGmNXQGUVvRWmw1nanuOyDqeBYcgneoZoZqbG0R2ApmigFDBBUk4Qj3s9/lOmk6rOJn5nb3y95d7ksiZBi9Pu3RIAzHswgAYuAg/vnxvl5FQoyA/XA8i2K18g8vgzo10fh8mwA4FD4GgJPqX93VIorGdpkVeoLpfHGIEJBV/+oO2C5rVCdHy/pv0nEOkG5WobTQnCrsBnZr54Dt6y5NRpklOFXYDeQDMlBITUJpsywnGAMk0u9F8bkQKoyDD4IZKFc33axOK/lLZioZsGX6LC65mcBGaAM6sV5REeSbmfS0AeMETDrBRTk5FcgjlHRORQjEA7Jl18ipQG5gt/YTUUIhiImfhdNqoNIuy26ApSso5bQa0LmmCSTRUsxKOcURygmMg/oskw6ztsj67QNJxzxoxUjYOHXQG3BVkYxHulnxE96TU29AuDSacCbeIPLstkMAY4Sclz5g1p3zygKjAedq4LnK2OCz6okmsSkSzspViKRrDmkNpJsVvUMyJAxozhK0BtrXXa+qiTNc3sA8OJ0RCn33WMByFyvhdBoQi2KRibeeMwgEO1ICMJ66RCc3IcIayFE6C2vPy4HwOwZUaKLSvgnXSOYNkPmmekIevSYTeANkxyxop47glEUo0E1eDsqsg/PS3L00d6tw4tLcPeLS3PXEP2vuWh7w/dXmblz+4evjnSaoA7e9fvGcGFAMfL5N8PAywG2vX4swFrn46fyw6sW6P5uC4XgWtYCjm6ZgOl8UL3tEQPPeVAGOb6u01C9Ngar3B4/eGVjTyp0OAAAAAElFTkSuQmCC);--tile-dim:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACZ0lEQVR4nO1aS04CQRSsIZjosDEawoKwckFC4sYzeAQP4ZE4BEfgDGxIJmHByrAwRGM0fBIWusCGttOfej2NOIZaiUpX1Zvq7uk3k+Ebjw/3n6gQ+oNhBgB1YCu+d3d7XEVCPAKf/cEwq+uVv+n2jqmJxnRSANgWvg4AevXb7c5xVJGYzZ52hS5G422EgG312+0OZrOno4mLQc33x0aeBwfYrFfJxLCcOrwGFstlcMCz8wuajDHLcOrwGlADMtBJXUJZsywnQBhg8fb6svtZCZXGIQbJDJjV3axXPyp5KDOlDPgybRpSZlIboQ3YxMZERZJvZtLTBlwTsJHnyUWFOHWII9TI8x8iJOJZUSFOHWIDi+UySoQJJYiJn4/Ta6DMLstugOYVlHJ6DdhcswSSaOlmpZziCCkC16Axy2TIrC+yUftAI8+dg5aNhI/TBquBUBXZeGzWK3rCx3JaDUiXRhdM8S6R5m2HBM4IhS59yqyH5pUPTgOh1SB2lfEhZtUTTWJXJEIkZSIZmkNWA5v1it4hGRIGLKcJq4Gz84uoqkkzbG5gMZzBCKW+e1Tw3cVKOIMGpKJYKPG+cwaDZEdKwH3qkpzcpEhqQME8C9vOy6lwEAM6bFG5vLpONj5tgM030xOK6TW5QBtgO2YpO3UMpyhCqW7yFBizIc5Tc/fU3C3BCZyau3ucmruR+F/NXd8Dvr/a3K2bv5jPn2kCAJiL/vsbH+8x3wIANJut3XNiQDMwnRS46fbQbLaiB/8NKPHFaAzAuAK6syqgPxhmNWDvpiooRuPdyx4ZUL03VYD92yo1/UNVoOv9ApeRSibOQbneAAAAAElFTkSuQmCC)}
+/* STAR_MATCH_V63 — airy playfield, handmade glazed pixel tiles */
+#triple-game{box-shadow:none!important;background:#fbf0d9}
+#triple-game .triple-shell{border:0!important;border-image:none!important;box-shadow:none!important;padding:4px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:4px;background:linear-gradient(#fff6df,#f8e8c7)}
+#triple-game .triple-header{min-height:35px;border:0!important;padding:0 2px}
+#triple-game .triple-header h2::before,#triple-game .triple-header h2::after{display:none}
+#triple-game #triple-close,#triple-game #triple-music,#triple-game #triple-sfx,#triple-game #triple-menu,#triple-game #triple-book-open{border:0!important;border-image:none!important;background:#f5e6c7;color:#76583f;border-radius:6px;box-shadow:none;padding:7px 8px}
+#triple-game .triple-status{border:0!important;border-image:none!important;background:transparent;box-shadow:none!important;gap:0;padding:0;min-height:32px}
+#triple-game .triple-status>div{background:none!important;box-shadow:none!important;border:0!important;padding:0 3px;align-items:center;justify-content:center}
+#triple-game .triple-status strong{font-size:13px;line-height:1.25}
+#triple-game .triple-status span{font-size:10px;margin:0}
+#triple-game .game-field{border:0!important;border-image:none!important;box-shadow:none!important;border-radius:8px}
+#triple-game .field-deco{display:none}
+#triple-game #triple-notice{min-height:16px;font-size:11px;line-height:1.2;margin:0}
+#triple-game .triple-tile:not(.covered),#triple-game .triple-tile.covered{border:0!important;border-image:none!important;border-radius:0!important;background:var(--tile-face) center/100% 100% no-repeat!important;image-rendering:pixelated;box-shadow:none!important;filter:none!important}
+#triple-game .triple-tile.covered{background-image:var(--tile-dim)!important;filter:saturate(.55) brightness(.91)!important}
+#triple-game .triple-tile img,#triple-game .rack-cell img,#triple-game .triple-fly img{width:86%;height:86%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #9a68492b);transform:translateY(-3%)}
+#triple-game .triple-tile.covered img{opacity:.72}
+#triple-game .triple-tile:not(.covered):hover{filter:brightness(1.04)!important}
+#triple-game .triple-tile:not(.covered):active{transform:translateY(1px) scale(.94)!important;box-shadow:none!important}
+#triple-game .triple-tile:not(.covered).hinted{outline:2px solid #fff68c!important;filter:drop-shadow(0 0 5px #ffe58a)!important;box-shadow:none!important}
+#triple-game .reserve-card[data-reserve]::after{content:attr(data-reserve);position:absolute;bottom:1px;right:0;background:#684b38e8;color:#fff7d7;font:700 10px system-ui;padding:1px 4px;border-radius:6px}
+#triple-game #triple-rack{border:0!important;border-image:none!important;border-radius:7px;padding:4px;gap:3px;background:#b28b61;box-shadow:inset 0 2px #96734f,0 2px #e9caa4!important}
+#triple-game #triple-rack .rack-cell{border:0!important;border-image:none!important;background:#d0ad83!important;border-radius:3px;box-shadow:inset 0 1px 2px #936d4d80!important}
+#triple-game #triple-rack .rack-cell:has(img){background:var(--tile-face) center/100% 100% no-repeat!important;box-shadow:none!important}
+#triple-game #triple-rack .rack-cell.cozy-match{background:#fff3b4!important}
+#triple-game .triple-tools{gap:5px}
+#triple-game .triple-tools button{min-height:34px;padding:4px;border:0!important;border-image:none!important;border-radius:6px;background:#ead5af;box-shadow:0 2px #c4a178!important}
+#triple-game .triple-tools b{border-radius:5px;background:#a57f56}
+#triple-game .triple-tools button:disabled{box-shadow:none!important}
+#triple-game .triple-foot{min-height:29px;gap:6px}
+#triple-game .triple-foot>span{display:none}
+#triple-game .triple-overlay{inset:40px 0 0;padding:7px}
+#triple-game #triple-start .triple-sheet{border:1px solid #d9b58d!important;border-image:none!important;border-radius:12px;box-shadow:0 4px 24px #694a3833;background:#fff5df;max-width:96%}
+#triple-game #triple-start .level-choice{border:0!important;border-image:none!important;background:#f3e2c6;box-shadow:none;border-radius:6px}
+#triple-game #triple-start .level-choice[data-next=true]{outline:1px solid #bda16e;outline-offset:0}
+#triple-game .cozy-fly{border:0!important;border-image:none!important;box-shadow:none!important;background:var(--tile-face) center/100% 100% no-repeat!important}
+@media(max-height:650px){#triple-game .triple-header{min-height:30px}#triple-game .triple-tools button{min-height:30px}#triple-game .triple-foot{min-height:25px}#triple-game .triple-shell{gap:2px}}
+</style>
 </head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
@@ -2896,44 +2936,43 @@ THE SOFTWARE.
 /* Star Match: layered tiles and seven-slot rack. The generator builds a verified legal removal order. */
 const TripleEngine=(()=>{
  const levels=[null,
- {name:'春日暖暖',count:42,layers:2,theme:1,width:2,types:8,reward:false,sticker:'shirokuma',title:'白熊',story:'从北方离开后，白熊格外怕冷，也有点怕生。缩在温暖的角落捧着一杯热茶时，才觉得安心。'},
- {name:'河畔野餐',count:66,layers:3,theme:1,width:2,types:12,reward:false,sticker:'neko',title:'猫咪',story:'猫咪会在意自己的圆圆身材。性格软软的，不太敢与别人争抢，常把喜欢的角落让给朋友。'},
- {name:'金色丰收',count:96,layers:3,theme:2,width:3,types:16,reward:false,sticker:'penguin',title:'企鹅？',story:'不太确定自己到底是不是企鹅。脑海里似乎还留着过去头顶有小盘子的模糊记忆。'},
- {name:'花花奖励关',count:30,layers:1,theme:1,width:1,types:3,reward:true,sticker:'tapioca',title:'珍珠',story:'奶茶先被喝完，小小的珍珠们却留在了杯底。它们有一点倔脾气，但凑在一起也很可爱。'},
- {name:'甜点工坊',count:108,layers:4,theme:2,width:3,types:18,reward:false,sticker:'tonkatsu',title:'炸猪排',story:'原本是猪排边缘的一小块，油脂多而肉很少，常被剩在盘边。与同样被留下的朋友有一种默契。'},
- {name:'森林谜题',count:126,layers:4,theme:2,width:4,types:21,reward:false,sticker:'ebifurai',title:'炸虾尾',story:'因为尾部坚硬，炸虾尾在吃完炸虾后被留了下来。与炸猪排彼此理解，是默默陪伴的好朋友。'},
- {name:'海洋星光',count:153,layers:5,theme:3,width:4,types:25,reward:false,sticker:'tokage',title:'蜥蜴',story:'表面上是一只普通蜥蜴，其实是幸存的恐龙。为了避免被发现，它一直把真实身份藏在心里。'},
- {name:'月下奖励关',count:36,layers:1,theme:3,width:1,types:3,reward:true,sticker:'zassou',title:'杂草',story:'虽然只是一株小草，却总怀抱积极的梦想：希望有一天能在花店里成为漂亮花束的一员。'},
- {name:'星河迷宫',count:168,layers:6,theme:3,width:5,types:28,reward:false,sticker:'furoshiki',title:'包袱巾',story:'它是白熊随身携带的小包袱。天冷的时候可以保暖，也能用来为白熊留住心爱的角落。'},
- {name:'圣诞星河终章',count:192,layers:7,theme:3,width:6,types:30,reward:false,sticker:'obake',title:'小幽灵',story:'住在阁楼的角落，不想吓到别人，所以总是安静地躲着。它喜欢把周围扫得干干净净。'},
- {"name":"糖果衣橱","count":66,"layers":3,"theme":3,"width":2,"types":9,"reward":false,"sticker":"starbear","title":"星星糖果熊","story":"新衣橱里藏着九位软绵绵的小朋友。"},
- {"name":"暖甜点派对","count":96,"layers":3,"theme":2,"width":3,"types":18,"reward":false,"sticker":"peachbear","title":"蜜桃围巾熊","story":"围巾熊和甜点柜一起准备了温柔的下午茶。"},
- {"name":"蘑菇童话","count":72,"layers":3,"theme":1,"width":3,"types":6,"reward":false,"sticker":"sunmush","title":"阳光蘑菇","story":"小蘑菇从雨后的树林里探出头来。"},
- {"name":"抱抱萌物节","count":126,"layers":4,"theme":3,"width":4,"types":25,"reward":false,"sticker":"berryhug","title":"草莓抱抱团","story":"小屋里的朋友们围在一起，给小雯一个大大的拥抱。"}
+ {name:'春日暖暖',count:60,layers:2,theme:1,width:2,types:8,reward:false,sticker:'shirokuma',title:'白熊',story:'从北方离开后，白熊格外怕冷，也有点怕生。缩在温暖的角落捧着一杯热茶时，才觉得安心。'},
+ {name:'河畔野餐',count:108,layers:3,theme:1,width:2,types:12,reward:false,sticker:'neko',title:'猫咪',story:'猫咪会在意自己的圆圆身材。性格软软的，不太敢与别人争抢，常把喜欢的角落让给朋友。'},
+ {name:'金色丰收',count:144,layers:4,theme:2,width:3,types:16,reward:false,sticker:'penguin',title:'企鹅？',story:'不太确定自己到底是不是企鹅。脑海里似乎还留着过去头顶有小盘子的模糊记忆。'},
+ {name:'花花奖励关',count:42,layers:1,theme:1,width:1,types:3,reward:true,sticker:'tapioca',title:'珍珠',story:'奶茶先被喝完，小小的珍珠们却留在了杯底。它们有一点倔脾气，但凑在一起也很可爱。'},
+ {name:'甜点工坊',count:156,layers:4,theme:2,width:3,types:18,reward:false,sticker:'tonkatsu',title:'炸猪排',story:'原本是猪排边缘的一小块，油脂多而肉很少，常被剩在盘边。与同样被留下的朋友有一种默契。'},
+ {name:'森林谜题',count:180,layers:5,theme:2,width:4,types:21,reward:false,sticker:'ebifurai',title:'炸虾尾',story:'因为尾部坚硬，炸虾尾在吃完炸虾后被留了下来。与炸猪排彼此理解，是默默陪伴的好朋友。'},
+ {name:'海洋星光',count:216,layers:6,theme:3,width:4,types:25,reward:false,sticker:'tokage',title:'蜥蜴',story:'表面上是一只普通蜥蜴，其实是幸存的恐龙。为了避免被发现，它一直把真实身份藏在心里。'},
+ {name:'月下奖励关',count:48,layers:1,theme:3,width:1,types:3,reward:true,sticker:'zassou',title:'杂草',story:'虽然只是一株小草，却总怀抱积极的梦想：希望有一天能在花店里成为漂亮花束的一员。'},
+ {name:'星河迷宫',count:240,layers:7,theme:3,width:5,types:28,reward:false,sticker:'furoshiki',title:'包袱巾',story:'它是白熊随身携带的小包袱。天冷的时候可以保暖，也能用来为白熊留住心爱的角落。'},
+ {name:'圣诞星河终章',count:288,layers:8,theme:3,width:6,types:30,reward:false,sticker:'obake',title:'小幽灵',story:'住在阁楼的角落，不想吓到别人，所以总是安静地躲着。它喜欢把周围扫得干干净净。'},
+ {"name":"糖果衣橱","count":108,"layers":3,"theme":3,"width":2,"types":9,"reward":false,"sticker":"starbear","title":"星星糖果熊","story":"新衣橱里藏着九位软绵绵的小朋友。"},
+ {"name":"暖甜点派对","count":144,"layers":4,"theme":2,"width":3,"types":18,"reward":false,"sticker":"peachbear","title":"蜜桃围巾熊","story":"围巾熊和甜点柜一起准备了温柔的下午茶。"},
+ {"name":"蘑菇童话","count":108,"layers":3,"theme":1,"width":3,"types":6,"reward":false,"sticker":"sunmush","title":"阳光蘑菇","story":"小蘑菇从雨后的树林里探出头来。"},
+ {"name":"抱抱萌物节","count":180,"layers":5,"theme":3,"width":4,"types":25,"reward":false,"sticker":"berryhug","title":"草莓抱抱团","story":"小屋里的朋友们围在一起，给小雯一个大大的拥抱。"}
  ];
- const sizeFor=[0,54,50,47,52,46,45,44,50,43,42,50,47,50,45];
+ const sizeFor=[0,49,47,46,48,46,46,45,45,44,44,47,46,47,46];
  const pool=['strawberry','orange','grape','banana','apple','blueberry','greenapple','peach','tomato','mushroom','lettuce','corn','carrot','radish','eggplant','toast','milk','egg','dumpling','riceball','steak','star','heart','bow','paw','pudding','cake','cupcake','cookie','soda','clown','puffer','jellypink','seastar','turtle','shrimp','jellyblue'];
  const bonusMotifs=[["peachbear","berrybunny","moonseal","mintduck","ribbonseal","crownchick","starbear","lavenderbear","cloudduck"],["bowcake","cherries","bearmug","berrycup","bearparfait","custard","kittydonut","catcookie","starjuice","sweetbottle","mintparfait","friendssundae","bluedonut","cocoabearring","matchaduckring","crownring","pinkbearring","vanillaring"],["sunmush","berrymush","cocoamush","mintmush","milkmush","rosymush"],["peachbear","berrybunny","moonseal","mintduck","ribbonseal","crownchick","starbear","lavenderbear","cloudduck","sunmush","berrymush","cocoamush","mintmush","milkmush","rosymush","gardenhug","sunhug","cloudhug","berryhug","friendsphoto","strawshrimp","ricefriend","friedbow","hugshrimp","cookiecat"]];
  const motifs=levels.slice(1).map((v,i)=>i>=10?bonusMotifs[i-10]:v.reward?i===3?['strawberry','orange','heart']:['star','heart','jellypink']:Array.from({length:v.types},(_,n)=>pool[(n+(i>4?(i-4)*3:0))%pool.length]));
  function shuffle(arr,rng=Math.random){arr=arr.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
- function layout(level){const tiles=[],sz=sizeFor[level];let id=0;
-  function layer(z,c,r,x,y,dx,dy=dx){for(let j=0;j<r;j++)for(let i=0;i<c;i++)tiles.push({id:id++,x:x+i*dx,y:y+j*dy,z,size:sz,type:'',rank:-1})}
-  // Full-height 360 x 440 board. Each layer is offset and overlaps only lower layers.
-  if(level===1){layer(0,5,6,16,25,68,64);layer(1,4,3,49,56,68,96)}
-  else if(level===2){layer(0,6,6,18,24,55,65);layer(1,5,4,45,55,55,65);layer(2,5,2,37,118,60,130)}
-  else if(level===3){layer(0,6,7,18,14,55,56);layer(1,5,6,45,41,55,56);layer(2,4,6,71,24,55,62)}
-  else if(level===4){layer(0,5,6,20,22,67,64)}
-  else if(level===5){layer(0,6,7,18,14,55,56);layer(1,5,6,45,41,55,56);layer(2,4,6,71,24,55,62);layer(3,4,3,48,45,65,112)}
-  else if(level===6){layer(0,6,7,17,15,55,56);layer(1,6,6,30,43,53,57);layer(2,5,6,40,24,60,65);layer(3,3,6,83,43,70,60)}
-  else if(level===7){layer(0,6,7,17,15,55,56);layer(1,6,6,30,43,53,57);layer(2,5,6,40,24,60,65);layer(3,5,5,56,57,57,65);layer(4,4,5,72,33,58,67)}
-  else if(level===8){layer(0,6,6,17,30,55,64)}
-  else if(level===9){layer(0,6,7,16,16,55,56);layer(1,6,6,28,42,54,57);layer(2,5,6,41,23,60,65);layer(3,4,6,70,40,61,57);layer(4,4,6,54,21,66,65);layer(5,4,3,65,65,62,125)}
-  else if(level===10){layer(0,6,7,15,12,56,57);layer(1,6,6,28,41,54,59);layer(2,5,6,39,24,61,65);layer(3,5,6,52,38,55,59);layer(4,4,6,67,18,64,66);layer(5,3,6,89,40,74,61);layer(6,4,3,65,67,62,124)}
-  else if(level===11){layer(0,6,6,18,24,55,65);layer(1,5,4,45,55,55,65);layer(2,5,2,37,118,60,130)}
-  else if(level===12){layer(0,6,7,18,14,55,56);layer(1,5,6,45,41,55,56);layer(2,4,6,71,24,55,62)}
-  else if(level===13){layer(0,6,5,18,44,55,68);layer(1,5,6,45,26,55,60);layer(2,4,3,62,64,62,113)}
-  else if(level===14){layer(0,6,7,17,15,55,56);layer(1,6,6,30,43,53,57);layer(2,5,6,40,24,60,65);layer(3,3,6,83,43,70,60)}
-  return tiles
+ function layout(level){const tiles=[],sz=sizeFor[level],info=levels[level];let id=0;
+  function tile(x,y,z,stock){tiles.push({id:id++,x,y,z,size:sz,type:'',rank:-1,...(stock?{stock}:{})})}
+  if(info.reward){const rows=info.count/6;for(let j=0;j<rows;j++)for(let i=0;i<6;i++)tile(15+i*56,Math.round((440-(rows-1)*51-sz)/2)+j*51,0);return tiles}
+  const stockCount=[0,4,9,12,0,12,12,15,0,15,18,9,12,9,12][level];
+  const core=info.count-stockCount*2,base=Math.floor(core/info.layers),extra=core%info.layers;
+  for(let z=0;z<info.layers;z++){
+   const n=base+(z<extra?1:0),cols=6,rows=6,dx=51,dy=51;
+   // Trim corners before inner cells. Alternate offsets and shape across layers.
+   const cells=Array.from({length:cols*rows},(_,i)=>({c:i%cols,r:Math.floor(i/cols)}));
+   const pattern=(level+z)%3;
+   cells.sort((a,b)=>order(a)-order(b)||a.r-b.r||a.c-b.c);
+   function order(q){const x=Math.abs(q.c-2.5),y=Math.abs(q.r-2.5);return pattern===0?x*x+y*y:pattern===1?Math.max(x,y)*3+x*.35+y*.5:x+y*.8+(q.r%2)*.12}
+   const sx=Math.round((360-((cols-1)*dx+sz))/2)+(z%3-1)*10,sy=13+(z%2)*15;
+   for(const q of cells.slice(0,n))tile(sx+q.c*dx,sy+q.r*dy,z);
+  }
+  for(const [side,x,dir] of [['left',68,1],['right',244,-1]])for(let j=0;j<stockCount;j++)tile(x+dir*j*.65,366+j*.8,info.layers+j,side);
+  if(tiles.length!==info.count)throw Error('incorrect card count');return tiles
  }
  function covers(high,low){return high.z>low.z&&high.x<low.x+low.size&&high.x+high.size>low.x&&high.y<low.y+low.size&&high.y+high.size>low.y}
  function available(tiles){return tiles.filter(t=>!tiles.some(a=>covers(a,t)))}
@@ -3015,11 +3054,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  function particleBurst(nodes,big=false){if(quiet.matches||document.hidden||!d.open)return;const box=d.getBoundingClientRect();for(const node of nodes){const r=node.getBoundingClientRect();let n=big?25:9;for(let j=0;j<n;j++){const a=(j/n)*Math.PI*2+(Math.random()-.5)*.4,dist=(big?70:22)+Math.random()*(big?140:36);const p=document.createElement('i');p.className='cozy-particle '+(j%3===0?'star':j%4===0?'heart':'square');if(j%3===0||j%4===0){const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 16 16');v.setAttribute('shape-rendering','crispEdges');const outer=document.createElementNS(ns,'path'),inner=document.createElementNS(ns,'path');outer.setAttribute('fill','#79536b');inner.setAttribute('fill','currentColor');if(j%3===0){outer.setAttribute('d','M7 0H9V4H11V6H16V10H11V12H9V16H7V12H5V10H0V6H5V4H7Z');inner.setAttribute('d','M7 3H9V6H13V10H9V13H7V10H3V6H7Z')}else{outer.setAttribute('d','M1 2H6V4H10V2H15V5H16V10H13V12H10V15H6V12H3V10H0V5H1Z');inner.setAttribute('d','M2 4H5V6H11V4H14V9H12V11H9V13H7V11H4V9H2Z')}v.append(outer,inner);p.append(v)}p.style.cssText='left:'+(r.left-box.left+r.width/2)+'px;top:'+(r.top-box.top+r.height/2)+'px;--dx:'+(Math.cos(a)*dist)+'px;--dy:'+(Math.sin(a)*dist-13)+'px;--spin:'+((Math.random()-.5)*260)+'deg;--tone:'+['#fff5a8','#ffbe6e','#f7a6bd','#d5ec9b','#b4ddf5'][j%5]+';--size:'+(j%3===0||j%4===0?10+Math.random()*7:4+Math.random()*4)+'px';fx.append(p);if(!physicsLaunch(p,r.left-box.left+r.width/2,r.top-box.top+r.height/2,a,dist,big))setTimeout(()=>p.remove(),650)}}}
  function popPraise(points,override){praise.textContent=(override||rewardCopy())+'  +'+points+(chain>1?' · 连消×'+chain:'');praise.classList.remove('show');void praise.offsetWidth;praise.classList.add('show');clearTimeout(popPraise.timer);popPraise.timer=setTimeout(()=>praise.classList.remove('show'),1050)}
  function refreshProgress(){const cleared=Math.max(0,runTotal-tiles.length-tray.length),pct=Math.min(100,Math.round(cleared/runTotal*100));const rail=el('triple-progress');rail.style.setProperty('--progress',pct+'%');rail.setAttribute('aria-label','消除进度 '+pct+'%');rail.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('lit',pct>=(i+1)*33));el('triple-score').textContent='✦ '+score+' 分'}
- const totalCards=Object.fromEntries(TripleEngine.levels.slice(1).map((v,i)=>[i+1,v.count])),legacyTotals={1:18,2:48,3:90};
+ const totalCards=Object.fromEntries(TripleEngine.levels.slice(1).map((v,i)=>[i+1,v.count])),legacyTotals={1:18,2:48,3:90},priorTotals={1:42,2:66,3:96,4:30,5:108,6:126,7:153,8:36,9:168,10:192,11:66,12:96,13:72,14:126};
  
  const KEY='little-home-triple-v1';
  let profile={unlocked:1,best:{},level:1,run:null};try{let p=JSON.parse(localStorage.getItem(KEY)||'null');if(p&&Number.isInteger(p.unlocked))profile={...profile,...p,unlocked:Math.max(1,Math.min(10,p.unlocked)),level:Math.max(1,Math.min(14,p.level||1))}}catch(_){}
- if(profile.ruleVersion!==2){profile.bestLegacy={...(profile.best||{})};profile.best={};profile.ruleVersion=2}profile.bestLegacy=profile.bestLegacy||{};profile.collection=profile.collection||{};profile.bonusUnlocked=Math.max(11,Math.min(14,Number(profile.bonusUnlocked)||11));
+ if(profile.ruleVersion!==2){profile.bestLegacy={...(profile.best||{})};profile.best={};profile.ruleVersion=2}profile.bestLegacy=profile.bestLegacy||{};profile.bestDense=profile.bestDense||{};profile.collection=profile.collection||{};profile.bonusUnlocked=Math.max(11,Math.min(14,Number(profile.bonusUnlocked)||11));
  let level=profile.level, runTotal=totalCards[profile.level],layoutH=440, tiles=[],tray=[],steps=0,toolsLeft={undo:3,shuffle:2,hint:3},history=[],busy=false,ended=false,hintId=null,tick=0;
  function pic(type){const im=document.createElement('img');im.src=iconMap[type];im.alt=names[type]||type;im.draggable=false;return im}
 /* TRIPLE_SKINS_2026 */
@@ -3065,7 +3104,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  function persist(){profile.level=level;profile.run={level,tiles,tray,steps,toolsLeft,history:history.slice(-12),ended,score,total:runTotal,layoutHeight:layoutH};try{localStorage.setItem(KEY,JSON.stringify(profile))}catch(_){}}
  function setNotice(text){el('triple-notice').textContent=text}
  function init(l){++tick;removeFx();chain=0;lastMatch=0;score=0;enableAudio();level=l;tiles=TripleEngine.createLevel(level);runTotal=tiles.length;layoutH=440;tray=[];steps=0;toolsLeft={undo:3,shuffle:2,hint:3};history=[];busy=false;ended=false;hintId=null;result.hidden=true;start.hidden=true;book.hidden=true;render();setNotice(TripleEngine.levels[level].reward?'奖励关：三种图案，自由收获，不会卡槽失败。':'点开没有被压住的牌，三个相同图案就能消除。');persist()}
- function restore(){const p=profile.run;if(!p||p.ended||!Array.isArray(p.tiles)||!p.tiles.length||!Array.isArray(p.tray)||p.tray.length>=7||!p.tiles.every(t=>iconMap[t.type]&&Number.isFinite(t.x)&&Number.isFinite(t.y)))return false;level=p.level;layoutH=p.layoutHeight===440?440:320;runTotal=p.total||(layoutH===320?legacyTotals[level]:totalCards[level]);chain=0;lastMatch=0;score=Number.isFinite(p.score)?p.score:Math.max(0,Math.floor((runTotal-p.tiles.length-p.tray.length)/3)*100);tiles=p.tiles;tray=p.tray;steps=p.steps||0;toolsLeft=p.toolsLeft||toolsLeft;history=Array.isArray(p.history)?p.history:[];ended=false;busy=false;hintId=null;render();return true}
+ function currentBest(){return layoutH===320?profile.bestLegacy:runTotal===totalCards[level]?profile.bestDense:profile.best}
+ function restore(){const p=profile.run;if(!p||p.ended||!Array.isArray(p.tiles)||!p.tiles.length||!Array.isArray(p.tray)||p.tray.length>=7||!p.tiles.every(t=>iconMap[t.type]&&Number.isFinite(t.x)&&Number.isFinite(t.y)))return false;level=p.level;layoutH=p.layoutHeight===440?440:320;runTotal=p.total||(layoutH===320?legacyTotals[level]:priorTotals[level]);chain=0;lastMatch=0;score=Number.isFinite(p.score)?p.score:Math.max(0,Math.floor((runTotal-p.tiles.length-p.tray.length)/3)*100);tiles=p.tiles;tray=p.tray;steps=p.steps||0;toolsLeft=p.toolsLeft||toolsLeft;history=Array.isArray(p.history)?p.history:[];ended=false;busy=false;hintId=null;render();return true}
  function syncTileImage(parent,type){
   const k=mapped(type),src=iconMap[k],alt=names[k]||k;let im=parent.children[0];
   if(!im){im=pic(k);parent.append(im);}else{if(im.getAttribute('src')!==src)im.src=src;if(im.alt!==alt)im.alt=alt;}return im;
@@ -3085,14 +3125,14 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
   const open=new Set(TripleEngine.available(tiles).map(t=>t.id)),wanted=new Set(tiles.map(t=>String(t.id))),existing=new Map(Array.from(board.children).map(b=>[b.dataset.tile,b]));
   for(const [id,b] of existing)if(!wanted.has(id)){b.remove();existing.delete(id)}
   tiles.forEach((t,i)=>{const id=String(t.id);let b=existing.get(id);if(!b){b=document.createElement('button');b.type='button';b.dataset.tile=id;b.onclick=()=>choose(t.id,b);}
-   const cls='triple-tile'+(open.has(t.id)?'':' covered')+(hintId===t.id?' hinted':'');if(b.className!==cls)b.className=cls;
+   const cls='triple-tile'+(open.has(t.id)?'':' covered')+(hintId===t.id?' hinted':'')+(t.stock?' reserve-card':'');if(t.stock&&open.has(t.id))b.dataset.reserve=String(tiles.filter(q=>q.stock===t.stock).length);else delete b.dataset.reserve;if(b.className!==cls)b.className=cls;
    const geo=[t.x,t.y,t.size,t.z,layoutH].join(':');if(b.dataset.geo!==geo){b.style.cssText='--x:'+t.x/360*100+'%;--y:'+t.y/layoutH*100+'%;--w:'+t.size/360*100+'%;--h:'+t.size/layoutH*100+'%;z-index:'+(t.z+1);b.dataset.geo=geo;}
    const label=tileName(t.type)+(open.has(t.id)?' 可选择':' 被遮挡');if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);
    b.dataset.rank=String(t.rank);b.dataset.kind=t.type;const disabled=String(!open.has(t.id));if(b.getAttribute('aria-disabled')!==disabled)b.setAttribute('aria-disabled',disabled);const ti=open.has(t.id)?0:-1;if(b.tabIndex!==ti)b.tabIndex=ti;
    syncTileImage(b,t.type);if(board.children[i]!==b)board.insertBefore(b,board.children[i]||null);
   });
-  renderRack();el('triple-level').textContent='第 '+level+' 关';el('triple-left').textContent='剩余 '+tiles.length;el('triple-steps').textContent='步数 '+steps;const best=layoutH===320?profile.bestLegacy:profile.best;el('triple-best').textContent=best[level]?'最佳 '+best[level]+' 步':'最佳 —';refreshProgress();
-  el('stage-name').textContent=TripleEngine.levels[level].name+' · '+(TripleEngine.levels[level].reward?'奖励关':TripleEngine.levels[level].layers+'层');
+  renderRack();el('triple-level').textContent='第 '+level+' 关';el('triple-left').textContent=tiles.length+' / '+runTotal+' 张';el('triple-steps').textContent='步数 '+steps;const best=currentBest();el('triple-best').textContent=best[level]?'最佳 '+best[level]+' 步':'最佳 —';refreshProgress();
+  el('stage-name').textContent=TripleEngine.levels[level].name+' · '+(TripleEngine.levels[level].reward?'奖励关':TripleEngine.levels[level].layers+'层'+(tiles.some(t=>t.stock)?' / 备用牌堆':''));
   for(const [id,key] of [['triple-undo','undo'],['triple-shuffle','shuffle'],['triple-hint','hint']]){const b=el(id);b.querySelector('b').textContent=toolsLeft[key];b.disabled=busy||ended||toolsLeft[key]<=0||(key==='undo'&&!history.length)}
  }
 
@@ -3118,7 +3158,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
   if(quiet.matches)arrive();else setTimeout(arrive,185);
  }
  function finish(win){ended=true;busy=false;hintId=null;
-  result.dataset.outcome=win?'win':'retry';if(win){tactile('win');effect('win');particleBurst([board,rack],true);const best=layoutH===320?profile.bestLegacy:profile.best;const old=best[level]||Infinity;best[level]=Math.min(old,steps);if(level<=10)profile.unlocked=Math.max(profile.unlocked,Math.min(10,level+1));else profile.bonusUnlocked=Math.max(profile.bonusUnlocked,Math.min(14,level+1));sparkle();el('triple-result-title').textContent=level===14?'萌物童话篇全部通关！':level===10?'十关星星旅行全部通关！':TripleEngine.levels[level].reward?'奖励关 · 满载而归！':'第 '+level+' 关通关啦！';const info=TripleEngine.levels[level],used=Math.max(0,(3-toolsLeft.undo)+(2-toolsLeft.shuffle)+(3-toolsLeft.hint)),stars=info.reward?3:Math.max(1,3-Math.floor((used+1)/3));const priorReward=profile.collection[level],first=!priorReward;const nowDate=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});profile.collection[level]={stars:Math.max(stars,priorReward?.stars||0),score:Math.max(score,priorReward?.score||0),firstDate:priorReward?.firstDate||nowDate,lastDate:nowDate,count:(priorReward?.count||0)+1,bestSteps:Math.min(steps,priorReward?.bestSteps||Infinity)};result.dataset.stars=String(stars);el('triple-result-text').textContent='用了 '+steps+' 步 · 收获 '+score+' 分 · 最佳 '+best[level]+' 步。'+(first?'解锁新的萌物图鉴！':'今天又收获了一颗星星。');el('triple-next').hidden=level===14;el('triple-result-symbol').replaceChildren(pic(info.sticker));el('triple-result-reward').textContent=(first?'新图鉴 · ':'已收藏 · ')+info.title;el('triple-result-story').textContent=info.story;renderCollection();roomNote('小雯收获了一颗消消乐小星星 ♡');if(window.roomAchievement)window.roomAchievement('triple-'+level,d)}
+  result.dataset.outcome=win?'win':'retry';if(win){tactile('win');effect('win');particleBurst([board,rack],true);const best=currentBest();const old=best[level]||Infinity;best[level]=Math.min(old,steps);if(level<=10)profile.unlocked=Math.max(profile.unlocked,Math.min(10,level+1));else profile.bonusUnlocked=Math.max(profile.bonusUnlocked,Math.min(14,level+1));sparkle();el('triple-result-title').textContent=level===14?'萌物童话篇全部通关！':level===10?'十关星星旅行全部通关！':TripleEngine.levels[level].reward?'奖励关 · 满载而归！':'第 '+level+' 关通关啦！';const info=TripleEngine.levels[level],used=Math.max(0,(3-toolsLeft.undo)+(2-toolsLeft.shuffle)+(3-toolsLeft.hint)),stars=info.reward?3:Math.max(1,3-Math.floor((used+1)/3));const priorReward=profile.collection[level],first=!priorReward;const nowDate=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});profile.collection[level]={stars:Math.max(stars,priorReward?.stars||0),score:Math.max(score,priorReward?.score||0),firstDate:priorReward?.firstDate||nowDate,lastDate:nowDate,count:(priorReward?.count||0)+1,bestSteps:Math.min(steps,priorReward?.bestSteps||Infinity)};result.dataset.stars=String(stars);el('triple-result-text').textContent='用了 '+steps+' 步 · 收获 '+score+' 分 · 最佳 '+best[level]+' 步。'+(first?'解锁新的萌物图鉴！':'今天又收获了一颗星星。');el('triple-next').hidden=level===14;el('triple-result-symbol').replaceChildren(pic(info.sticker));el('triple-result-reward').textContent=(first?'新图鉴 · ':'已收藏 · ')+info.title;el('triple-result-story').textContent=info.story;renderCollection();roomNote('小雯收获了一颗消消乐小星星 ♡');if(window.roomAchievement)window.roomAchievement('triple-'+level,d)}
   else{result.dataset.stars='0';el('triple-result-reward').textContent='再试一次就好';el('triple-result-story').textContent='每一局都有解。慢慢想，小雯可以的。';effect('fail');rack.classList.add('failure');setTimeout(()=>rack.classList.remove('failure'),350);el('triple-result-title').textContent='卡槽装满啦';el('triple-result-text').textContent='七格都占满了，没有凑成一组三消。没关系，再试一次！';el('triple-next').hidden=true;el('triple-result-symbol').replaceChildren(pic('heart'))}
   result.hidden=false;render();persist()
  }
