@@ -3080,5 +3080,91 @@ function write(next){memory=next;try{localStorage.setItem(key,JSON.stringify(mem
 function render(){const s=read(),n=s.days.length;root.classList.toggle('tk-a-lit',!!(s.lights&1));root.classList.toggle('tk-b-lit',!!(s.lights&2));root.classList.toggle('tk-both-lit',s.lights===3);for(const [id,name,bit] of [['tk-a','奇奇',1],['tk-b','小雯',2]]){const b=el(id),on=!!(s.lights&bit);b.setAttribute('aria-pressed',String(on));b.textContent=name+(on?' · 已点亮':' · 点灯');}el('tk-summary').textContent=s.lights===3?'今日已点亮':s.lights?'还剩一盏':'今日待点灯';el('tk-status').textContent=s.lights===3?'今天的小王国亮起来啦！':s.lights?'一盏光亮了，另一盏等着你。':'欢迎回家，点亮第一盏灯吧。';const milestone=n>=30?'星河城堡':n>=14?'双星花园':n>=7?'温暖小镇':n>=3?'星光庭院':n?'初次相遇':'小小灯塔';el('tk-milestone').textContent=`${milestone} · 累计点亮 ${n} 天`+(volatile?' · 暂时无法保存':'');}
 for(const [id,bit] of [['tk-a',1],['tk-b',2]])el(id).addEventListener('click',()=>{const s=read();if(!(s.lights&bit))write(light(s,day(),bit));render();});root.addEventListener('toggle',render);window.addEventListener('storage',e=>{if(e.key===key)render()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});render();
 })();
-</script></body>
+</script><script>
+/* BabyHouse staged rendering adapter. DOM is still the source of game interactions. */
+(function(){
+ 'use strict';
+ const OPT_IN = new URLSearchParams(location.search).get('renderer')==='phaser4';
+ const stage = document.getElementById('room-stage');
+ const room = document.getElementById('babyroom');
+ const image = stage?.querySelector(':scope > img.room-art');
+ if(!OPT_IN || !stage || !room || !image) return;
+ let state='idle', controller=null, host=null, resize=null, epoch=0, hiddenSaved=false, previousOpacity='', active=false;
+ let timeout=null;
+ const previous = {opacity:image.style.opacity};
+ const exposed={get state(){return state}, get renderer(){return stage.dataset.experimentalRenderer||'original'}, get active(){return active},disable:()=>restore('manual fallback')};
+ window.BabyHouseMigration=exposed;
+ function report(next,reason=''){
+  state=next;stage.dataset.experimentalRenderer=next;stage.dataset.experimentalRendererReason=String(reason).slice(0,120);
+ }
+ function visible(){return !room.hidden && !document.hidden}
+ function geometry(){
+  if(!host)return;
+  const box=image.getBoundingClientRect(),parent=stage.getBoundingClientRect();
+  if(!box.width||!box.height||!parent.width||!parent.height)return;
+  const naturalW=image.naturalWidth||480,naturalH=image.naturalHeight||560;
+  const scale=Math.min(box.width/naturalW,box.height/naturalH),w=naturalW*scale,h=naturalH*scale;
+  const factorX=stage.clientWidth/parent.width||1,factorY=stage.clientHeight/parent.height||1;
+  Object.assign(host.style,{left:((box.left-parent.left+(box.width-w)/2)*factorX)+'px',top:((box.top-parent.top+(box.height-h)/2)*factorY)+'px',width:w*factorX+'px',height:h*factorY+'px'});
+ }
+ function restore(reason){
+  ++epoch;active=false;clearTimeout(timeout);timeout=null;
+  try{controller?.destroy?.()}catch(_){}
+  controller=null;resize?.disconnect();resize=null;
+  if(host){host.remove();host=null}
+  if(hiddenSaved){image.style.opacity=previousOpacity;hiddenSaved=false}
+  report('original',reason);
+ }
+ function load(src){
+  return new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=src;script.async=true;
+   script.onload=resolve;script.onerror=()=>reject(new Error('无法加载独立渲染模块'));document.head.append(script);
+  });
+ }
+ function sync(){
+  if(!active)return;
+  if(!visible()){controller?.pause?.();return}
+  geometry();controller?.resume?.();
+  controller?.setTimeOfDay?.(stage.dataset.outdoorTime||'night');
+ }
+ async function mount(){
+  if(state!=='idle'||!visible())return;
+  const token=++epoch;report('loading');
+  timeout=setTimeout(()=>{if(token===epoch)restore('renderer timeout')},12000);
+  try{
+   if(!window.Phaser)await load('./phaser-4.3.0.min.js');
+   if(token!==epoch)return;
+   if(!window.BabyHouseRendererV4)await load('./babyhouse-renderer-v4.js');
+   if(token!==epoch)return;
+   if(!window.BabyHouseRendererV4?.mount)throw Error('renderer API missing');
+   if(!image.complete) await image.decode();
+   if(token!==epoch||!visible()) {if(token===epoch)restore('room closed during load');return}
+   host=document.createElement('div');host.id='room-phaser-base';host.setAttribute('aria-hidden','true');
+   Object.assign(host.style,{position:'absolute',pointerEvents:'none',opacity:'0',overflow:'hidden',zIndex:'0',isolation:'isolate'});
+   image.after(host);geometry();
+   if(window.ResizeObserver){resize=new ResizeObserver(geometry);resize.observe(stage);resize.observe(image)}
+   let gotReady=false, readyInfo=null;
+   controller=await window.BabyHouseRendererV4.mount({parent:host,imageURL:image.currentSrc||image.src,normalURL:"./babyhouse-normal-v4.png",width:480,height:560,onReady(info){gotReady=true;readyInfo=info},onFallback(reason){if(token===epoch)restore(reason||'renderer fallback')}});
+   if(token!==epoch){controller?.destroy?.();controller=null;return}
+   // A detached or unpainted canvas must never replace working room art.
+   if(!gotReady||!host.querySelector('canvas'))throw Error('renderer did not initialize canvas');
+   const canvas=host.querySelector('canvas');Object.assign(canvas.style,{width:'100%',height:'100%',display:'block',imageRendering:'pixelated',pointerEvents:'none'});
+   canvas.addEventListener('webglcontextlost',()=>restore('WebGL context lost'),{once:true});
+   clearTimeout(timeout);timeout=null;
+   previousOpacity=image.style.opacity;hiddenSaved=true;
+   // Keep img node in place for the existing room-art click handling and accessible label.
+   image.style.opacity='0';host.style.opacity='1';active=true;
+   report('phaser4',readyInfo?.renderer||'canvas');sync();
+  }catch(e){if(token===epoch)restore(e?.message||'renderer startup failed')}
+ }
+ new MutationObserver(()=>{if(state==='idle')mount();sync()}).observe(room,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['data-outdoor-time']});
+ document.addEventListener('visibilitychange',()=>{if(state==='idle')mount();sync()});
+ window.addEventListener('resize',geometry,{passive:true});
+ window.addEventListener('pagehide',()=>restore('page hidden'),{once:true});
+ if(visible())mount();
+})();
+
+</script>
+</body>
 </html>
