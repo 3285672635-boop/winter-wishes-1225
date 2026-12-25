@@ -2355,12 +2355,12 @@ body:has(dialog[open]) #room-cotton-plush .cotton-plush-affection::after{animati
 [data-room-active="false"] #room-gem .gem-glint{animation-play-state:paused}
 #gem-game-dialog{padding:0;border:0;border-radius:0;width:min(100vw,500px);height:min(var(--bh-height,100vh),820px);max-width:100vw;max-height:var(--bh-height,100vh);background:#242032;color:#fcebd5;overflow:hidden;box-shadow:0 0 0 3px #ae8a72}
 #gem-game-dialog::backdrop{background:#2b2036da}
-#gem-game-dialog .gem-shell{display:flex;flex-direction:column;height:100%;width:100%;min-height:0;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
-#gem-game-dialog .gem-nav{display:flex;align-items:center;justify-content:space-between;height:44px;flex:none;padding:0 12px;background:#32293c;border-bottom:1px solid #76586c;color:#e8d3bf}
+#gem-game-dialog .gem-shell{position:relative!important;display:grid!important;grid-template-rows:44px minmax(0,1fr);height:100%!important;width:100%!important;min-height:0;overflow:hidden;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
+#gem-game-dialog .gem-nav{position:relative!important;inset:auto!important;transform:none!important;z-index:2!important;display:flex!important;align-items:center;justify-content:space-between;height:44px!important;min-height:44px!important;width:100%!important;padding:0 12px;background:#32293c;border-bottom:1px solid #76586c;color:#e8d3bf;box-sizing:border-box}
 #gem-game-dialog .gem-nav button{font:inherit;font-size:14px;font-weight:700;color:#fcebd5;background:#4b3b4e;border:1px solid #9b7479;border-radius:8px;min-width:82px;min-height:36px;cursor:pointer}
 #gem-game-dialog .gem-nav span{font-size:11px;color:#d2b4a8}
-#gem-game-dialog #gem-mount{display:flex;flex:1;min-height:0;width:100%;overflow:hidden;background:#211d30}
-#gem-game-dialog iframe{display:block;flex:1;min-height:0;width:100%;height:100%;border:0;background:#211d30}
+#gem-game-dialog #gem-mount{position:relative!important;inset:auto!important;display:block!important;min-height:0!important;width:100%!important;height:100%!important;overflow:hidden;background:#211d30;z-index:1!important}
+#gem-game-dialog iframe#gem-frame{position:absolute!important;inset:0!important;display:block!important;margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;transform:none!important;border:0;background:#211d30}
 @media(prefers-reduced-motion:reduce){#room-gem .gem-glint{animation:none!important;opacity:.75}}
 </style>
 </head>
