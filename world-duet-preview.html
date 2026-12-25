@@ -1528,6 +1528,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #world-feed-unread{background:#d66b86;color:white;border-radius:8px;padding:1px 4px;margin-left:2px}
 .world-food-fly{position:absolute;width:9%;max-width:40px;image-rendering:pixelated;transform:translate(-50%,-50%);transition:left .9s ease-in-out,top .9s ease-in-out,opacity 1s ease .15s;pointer-events:none}
 .world-delivery{color:#7c756e!important;font-size:9px!important;text-align:right!important}
+/* Isolate panels from the old absolutely positioned room header. */
+#room-stage #world-chat>header,#room-stage #world-feed>header{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;z-index:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px;padding:0;background:none;overflow:visible}
+#room-stage #world-chat>header>button,#room-stage #world-feed>header>button{position:static!important;transform:none!important;flex:0 0 32px;width:32px;height:32px;font-size:18px}
+#duet-world-toolbar{max-width:95%;gap:4px}
+@media(max-width:420px){#duet-world-toolbar button{min-height:32px;padding:4px 6px}.world-bubble{max-width:114px}#world-feed,.world-chat{bottom:7%}}
 </style>
 </head>
 <body>
