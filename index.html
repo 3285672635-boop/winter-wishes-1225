@@ -924,6 +924,12 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 /* MUSIC_COMPAT_STYLES */
 .music-unlock-row{display:grid;gap:5px;padding:6px;margin:6px 0;border:1px dashed #d2ad91;color:#8b6254;font-size:11px}
 .music-unlock-row[hidden]{display:none}.music-unlock-row input{min-width:0;max-width:100%;box-sizing:border-box;font-size:11px;border:1px solid #ba9174;padding:6px;background:#fff5d8;color:#735245}
+/* STACK_PHYSICAL_CARD_FINISH */
+#triple-game .triple-tile.covered{border:2px solid #77664e!important;border-image:none!important;border-radius:3px;background:linear-gradient(#d7cabc,#a89b85)!important;box-shadow:0 2px #79644c,inset 0 0 0 1px #e2d6bc!important;filter:brightness(.84) saturate(.62)!important}
+#triple-game .triple-tile.covered img{opacity:.83}
+#triple-game .triple-tile:not(.covered){border:2px solid #946640!important;border-image:none!important;border-radius:3px;background:linear-gradient(#fff6d4,#ffe2a6)!important;box-shadow:0 3px #a57248,0 5px #66705070,inset 0 0 0 2px #efc986!important}
+#triple-game .triple-tile:not(.covered).hinted{outline:3px solid #eff6a4!important;box-shadow:0 0 10px #fbe37f,0 3px #9c6b3f!important}
+#triple-game .triple-tile:not(.covered):active{transform:translateY(3px) scale(.89)!important;box-shadow:0 1px #9c6b3f,inset 0 0 0 2px #f5d485!important}
 </style>
   
 </head>
@@ -1387,6 +1393,7 @@ async function selectSong(index, autoplay=false){
 }
 playlist.addEventListener('change',()=>selectSong(Number(playlist.value),true));
 if(typeof activatePrivateTracks==='function'&&typeof roomKey!=='undefined'&&roomKey)activatePrivateTracks(roomKey,true);
+if(typeof activatePrivateTracks==='function'){window.addEventListener('hashchange',()=>{const v=new URLSearchParams(location.hash.slice(1)).get('collection');if(v)activatePrivateTracks(v,true)})}
 importer.addEventListener('change',()=>{
   const files=[...importer.files].filter(f=>/^audio\//i.test(f.type)||/\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name)).slice(0,30);
   const first=tracks.length;
