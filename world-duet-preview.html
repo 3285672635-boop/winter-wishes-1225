@@ -4899,7 +4899,7 @@ safe-buffer/index.js:
  const defaultPos=()=>({qiqi:{...W.N[2]},xiaowen:{...W.N[4]}});
  const stateKeys=['fire','sleep','teddy','cloud','tv','figure','frame','window'];
  let mode='relay',online=false,session=0,role='',peer=null,conn=null,channel=null,keys=null,authenticated=false,ready=false,heartbeat=null,lastRx=0,started=0,attemptAt=0,positions=defaultPos();
- let world={},solo={},worldClock=0,posSeq=0,remoteSeq=-1,moveTimer=null,moveEpoch=0,lastRemoteAction=0,lastActionAt=0,lastChat=0,lastRemoteChat=0,closingLobby=false,unread=0,lastWindowCheck=0;
+ let world={},solo={},worldClock=0,posSeq=0,remoteSeq=-1,moveTimer=null,moveEpoch=0,lastRemoteAction=0,lastActionAt=0,lastMoveAt=0,lastChat=0,lastRemoteChat=0,closingLobby=false,unread=0,lastWindowCheck=0;
  let lastBaseWindow='',rejoining=false;
  const foodNames={cake:'奶油蛋糕',pudding:'布丁',starjuice:'星星果汁',catcookie:'猫猫饼干'};
  const outbox=new Map(),seen=new Set(),sentFoods=new Map(),incomingFoods=[];
