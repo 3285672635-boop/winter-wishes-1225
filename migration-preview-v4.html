@@ -1336,7 +1336,14 @@ body:has(dialog[open]) #room-triple .globe-flake,body:has(dialog[open]) #room-tr
 
 </style>
   
-</head>
+<style>
+/* QA_FIX_MEMORY_CLOSE_2026 */
+#memory-home .memory-paper{box-sizing:border-box;overflow-x:hidden;overscroll-behavior:contain}
+#memory-home .mini-close{top:4px;right:4px;width:34px;height:34px;font-size:23px;line-height:1;padding:0;z-index:3}
+#memory-home #memory-board{width:100%;min-width:0}
+#memory-home #memory-board .memory-card{min-width:0}
+@media(max-width:420px){#memory-home .memory-paper{padding-inline:9px}#memory-home #memory-board[data-pairs="12"]{gap:4px}}
+</style></head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
     <div class="world">
@@ -2467,7 +2474,7 @@ cloud.onclick=()=>{let on=cloud.getAttribute('aria-pressed')!=='true';cloud.setA
 // Original pixel-art aquarium: swim cycles, turn on boundaries, plant sway, rising bubbles, feeding.
 (()=>{
  const room=el('babyroom'), aquarium=el('aquarium-dialog'), sm=el('aquarium-small'), lg=el('aquarium-large');
- const sprites={};for(const [n,url] of Object.entries(window.livingAssets)){const i=new Image();i.src=url;sprites[n]=i}
+ const sprites={};let aquariumDecoded=false;function prepareSprites(){if(aquariumDecoded)return;aquariumDecoded=true;for(const [n,url] of Object.entries(window.livingAssets)){if(n!=='tank'&&!/^(clown|puffer|turtle|shrimp|seastar|jellypink|jellyblue|jellygold|jellypeach)[01]$/.test(n))continue;const i=new Image();i.onload=()=>{if(quiet.matches&&window.roomLifecycle.active('aquarium'))scene(aquarium.open?ctxs[1]:ctxs[0],0)};sprites[n]=i;i.src=url}}
  const ctxs=[sm.getContext('2d'),lg.getContext('2d')];ctxs.forEach(c=>c.imageSmoothingEnabled=false);
  const jellyNames=['jellypink','jellyblue','jellygold','jellypeach'];
  const life=[{name:'clown',x:34,y:32,dir:1,speed:9,w:20,h:13,lane:29,phase:0},{name:'puffer',x:77,y:46,dir:-1,speed:6,w:19,h:14,lane:44,phase:1.7},{name:'turtle',x:51,y:45,dir:-1,speed:5,w:18,h:12,lane:43,phase:4.2},{name:'jellypink',x:65,y:30,dir:1,speed:2.4,w:13,h:13,lane:27,phase:2.4},{name:'jellyblue',x:27,y:44,dir:1,speed:2,w:12,h:12,lane:42,phase:4.8}];
@@ -2505,7 +2512,7 @@ cloud.onclick=()=>{let on=cloud.getAttribute('aria-pressed')!=='true';cloud.setA
  el('feed-fish').addEventListener('click',()=>{if(performance.now()<feedUntil){el('aquarium-status').textContent='小鱼们还在慢慢吃，不着急。';return}feeds++;try{localStorage.setItem('little-home-aquarium-v1',String(feeds))}catch(_){}feedUntil=performance.now()+4800;food=Array.from({length:9},(_,i)=>({x:34+i*5,y:20-i%3*2,phase:i}));el('aquarium-status').textContent='小伙伴游过来吃饭啦！今天也被好好照顾了。';roomNote('小鱼吃得饱饱的，水草也在微微摇晃。')});
  el('jelly-color').addEventListener('click',()=>{jellyIndex=(jellyIndex+1)%4;life[3].name=jellyNames[jellyIndex];life[4].name=jellyNames[(jellyIndex+1)%4];el('aquarium-status').textContent='一群不同颜色的小水母来做客了。';if(quiet.matches)scene(ctxs[1],0)});
  window.roomLifecycle.raf('room-aquarium','aquarium',loop,{fps:30,motionSensitive:true,onPause:()=>{last=0;lastPaint=0;if(quiet.matches&&window.roomLifecycle.active('aquarium'))scene(aquarium.open?ctxs[1]:ctxs[0],0)},onResume:()=>{last=0;lastPaint=0}});
- window.roomLifecycle.watch('aquarium-static','aquarium',(on)=>{if(on&&quiet.matches)scene(aquarium.open?ctxs[1]:ctxs[0],0)});
+ window.roomLifecycle.watch('aquarium-static','aquarium',(on)=>{if(on){prepareSprites();if(quiet.matches)scene(aquarium.open?ctxs[1]:ctxs[0],0)}});
 })();
 
 // Animated pixel flame with changing tongues and glowing embers. Silent visual animation only.
@@ -3216,7 +3223,7 @@ for(const [id,bit] of [['tk-a',1],['tk-b',2]])el(id).addEventListener('click',()
  if(!OPT_IN || !stage || !room || !image) return;
  let state='idle', controller=null, host=null, resize=null, epoch=0, hiddenSaved=false, previousOpacity='', active=false;
  let timeout=null,frameId=0,diag=null,frameCount=0,slowCount=0,lastFrame=0,sampleStart=0;
- if(document.createElement && room.append){diag=document.createElement('output');diag.id='engine-v4-status';diag.setAttribute('aria-live','polite');diag.style.cssText='display:block;text-align:center;font-size:11px;color:#ead7b6;margin:8px auto;padding:4px 8px;max-width:96%;pointer-events:none';diag.textContent='Phaser 4.3 · 等待进入房间';room.append(diag)}
+ if(document.createElement && room.append){diag=document.createElement('output');diag.id='engine-v4-status';diag.setAttribute('aria-live','polite');diag.style.cssText='position:fixed;bottom:3px;right:5px;z-index:80;text-align:center;font-size:10px;color:#ead7b6;background:#302735bb;padding:3px 6px;border-radius:4px;max-width:92%;pointer-events:none';diag.textContent='Phaser 4.3 · 等待进入房间';room.append(diag)}
  const previous = {opacity:image.style.opacity};
  const exposed={get state(){return state}, get renderer(){return stage.dataset.experimentalRenderer||'original'}, get active(){return active},disable:()=>restore('manual fallback')};
  window.BabyHouseMigration=exposed;
