@@ -1127,7 +1127,7 @@ body:has(dialog[open]) #room-triple .globe-flake,body:has(dialog[open]) #room-tr
 #pet-home{max-width:412px;width:min(92vw,412px);max-height:90dvh}
 #pet-home .pet-scrapbook{position:relative;padding:11px 12px 9px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;background-color:#fff0d3;background-image:linear-gradient(0deg,#b78b6420 1px,transparent 1px),linear-gradient(90deg,#b78b641b 1px,transparent 1px);background-size:12px 12px;border-image-source:var(--cozy-frame)}
 #pet-home .mini-close,#pantry .mini-close{top:4px;right:4px;width:34px;height:34px;font-size:23px;line-height:1.0;z-index:3;padding:0}
-.pet-journal-head{position:relative;padding:0 20px 8px;text-align:center;border-bottom:1px dashed #d2a78a}
+.pet-journal-head{position:relative;inset:auto;transform:none;width:auto;max-width:none;margin:0;padding:0 28px 8px;text-align:center;border-bottom:1px dashed #d2a78a}
 .pet-journal-head>span:first-child{font-weight:bold;display:inline-block;padding:2px 10px;color:#a46c77;background:#f6d4cd;border:1px solid #ca9a93;font-size:10px;letter-spacing:.06em}
 #pet-home .pet-journal-head h2{font-size:clamp(17px,5vw,23px);margin:6px 0 3px;color:#825b61;letter-spacing:.04em;text-shadow:1px 1px #fff7da}
 .pet-journal-sub{font-size:9px;letter-spacing:.09em;color:#9c785d}
@@ -1577,7 +1577,7 @@ body:has(dialog[open]) #room-triple .globe-flake,body:has(dialog[open]) #room-tr
 
   <dialog id="pet-home" class="room-dialog" aria-labelledby="pet-title"><article class="mini-paper pet-paper pet-scrapbook">
  <button class="mini-close" id="pet-close" type="button" aria-label="返回小屋">×</button>
- <header class="pet-journal-head"><span>♡ 宝宝屋的小成员</span><h2 id="pet-title">小猫的陪伴手账</h2><span class="pet-journal-sub">OUR LITTLE SIAMESE · 观察日记</span></header>
+ <div class="pet-journal-head"><span>♡ 宝宝屋的小成员</span><h2 id="pet-title">小猫的陪伴手账</h2><span class="pet-journal-sub">OUR LITTLE SIAMESE · 观察日记</span></div>
  <section class="pet-profile">
   <div class="pet-polaroid"><i class="pet-tape"></i><div class="pet-picture"><img id="pet-portrait" alt="蓝眼睛奶油暹罗猫"><span class="pet-picture-star">✦</span></div><small>奇奇 &amp; 小雯的猫</small></div>
   <div class="pet-profile-info">
@@ -2652,7 +2652,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  el('pet-hearts').setAttribute('aria-label','陪伴等级 '+lvl+'/5');
  el('pet-rank').textContent=['初次见面','有一点喜欢','安心的小伙伴','最爱的小家','一直陪着你'][lvl-1];
  d.querySelectorAll('.pet-sticker').forEach(e=>e.classList.toggle('earned',record.affection>=Number(e.dataset.milestone)));
- el('pet-last-note').textContent=record.lastType?(record.lastDate+' · '+(actionNotes[record.lastType]||'一起玩耍')):'今天迎来一位新朋友。';
+ el('pet-last-note').textContent=record.lastType?(record.lastDate+' · '+(actionNotes[record.lastType]||'一起玩耍')):record.affection?'已陪伴 '+record.affection+' 次，继续记录新的小记。':'今天迎来一位新朋友。';
  }
  el('pet-name').addEventListener('change',()=>{record.name=el('pet-name').value.trim().slice(0,10);save();paint()});
 
