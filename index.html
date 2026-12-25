@@ -1044,6 +1044,24 @@ body:has(dialog[open]) #room-atmosphere i,body:has(dialog[open]) #room-light,bod
  radial-gradient(circle at 91% 38%,#ffedb6 0 1px,transparent 2px),
  radial-gradient(circle at 78% 72%,#dcc6de 0 1px,transparent 2px),
  radial-gradient(circle at 94% 82%,#f4d9d1 0 1px,transparent 2px)}
+/* SNOW_GLOBE_V1: native pixel entry, animated within glass only */
+#room-triple{left:30.5%;top:60.65%;width:17.1%;height:15.65%;z-index:7;overflow:visible}
+#room-triple .snowglobe-art{width:100%;height:100%;display:block;image-rendering:pixelated;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px #6a504b31)}
+#room-triple:hover{filter:none}
+#room-triple:hover .snowglobe-art{filter:drop-shadow(0 0 3px #e2faff77)}
+#room-triple:active .snowglobe-art{transform:translateY(1px);filter:brightness(1.08)}
+#room-triple:focus-visible{outline:2px dashed #f9e4b4;outline-offset:3px}
+#room-triple .globe-flake{opacity:var(--snow-alpha);animation:globe-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
+@keyframes globe-snow-fall{0%{transform:translate(0,var(--snow-start));opacity:0}11%{opacity:var(--snow-alpha)}83%{opacity:var(--snow-alpha)}100%{transform:translate(var(--snow-drift),var(--snow-end));opacity:0}}
+#room-triple .globe-bunny-eyes{transform-origin:center;transform-box:fill-box;animation:globe-bunny-blink 5.3s steps(1) infinite}
+@keyframes globe-bunny-blink{0%,91%,100%{transform:scaleY(1)}92%,95%{transform:scaleY(.28)}}
+#room-triple .globe-snowman-arm{transform-origin:88px 70px;animation:globe-wave 5.5s steps(3) infinite alternate}
+@keyframes globe-wave{0%,65%{transform:rotate(0deg)}85%,100%{transform:rotate(-14deg)}}
+#room-triple .globe-twinkle{transform-box:fill-box;transform-origin:center;animation:globe-star-glint 2.7s steps(3) infinite alternate}
+#room-triple .globe-twinkle.second{animation-delay:-1.4s}
+@keyframes globe-star-glint{0%{opacity:.48;transform:scale(.75)}100%{opacity:1;transform:scale(1.1)}}
+body:has(dialog[open]) #room-triple .globe-flake,body:has(dialog[open]) #room-triple .globe-twinkle,body:has(dialog[open]) #room-triple .globe-bunny-eyes,body:has(dialog[open]) #room-triple .globe-snowman-arm{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#room-triple .globe-flake,#room-triple .globe-twinkle,#room-triple .globe-bunny-eyes,#room-triple .globe-snowman-arm{animation:none!important;will-change:auto}}
 </style>
   
 </head>
@@ -1155,7 +1173,116 @@ body:has(dialog[open]) #room-atmosphere i,body:has(dialog[open]) #room-light,bod
  <rect x="47" y="38" width="4" height="1" fill="#ab7b87"/><rect x="47" y="40" width="4" height="1" fill="#ab7b87"/>
  <rect class="tv-glint" x="48" y="43" width="2" height="2" fill="#fff4a7"/>
 </svg>
-</button><button id="room-triple" type="button" aria-label="打开星星消消乐" title="星星消消乐"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAA2CAYAAACC7BSyAAAD3ElEQVR4nO2aP0gbURzHv0qFTIVqTSVQcKpDFhEdWt0kRUIHheCgLcSAlAa0UQdLVSTYlJZia1tIh4J1UAcJpEMIpeKmdCniksFMgiBVi9JMcbKDvuvLy/157+Uuudj7bHf33t17n/x+v3t3F8DBwcHBwcHBwcHBwcFBgJpKD2DE13Mu2ufj+reKjvtaJS9O+JCY4247GpixcCR81FZ6ANVISZEmk1ruAW/B9tFqRrNt/8sFrD2PFO2f+zIhfF0AmBmaNyWtpaURYVakVjgwiwfX7yCIRoQDswCAeCKq2V5PPI3ajyxTH6WkyUQYL+HALKb9Q9jZ3AIATPuH0NjWAuBMt5/sjzfi6zkXFSdc04yEkciQgQgDgNauTqRy2Uth5kOXCdEgEJLGe3IZcQeLe4owAGhsa8H76Veo62hAXUeD8Pl4kBXHnZ70Saci3QCA2MKGclypPcvjyrZeHWLZ2dxCa1cngAthRFT60RsAgH9x0PAc6dAKfKMhHG/vKulNzkmuwZ7HPeBVaiJvqnJJUxNGkz9YUmQR4svjQP4P8idJuDxBnsvA8/gegH+iACCVywrJP97eBVAoywgScUerGS5xutKMZBFcniDyB0tw1fcV7A8/fMs94VQuC1zK8o2G8PTFM8QTUfi5epsDiToyby15mjWNVxjB5Qkif5JUtvMnSaEIiSeiSOWy8C8Ooq71TKgvDUlLdp9aarIMu5sK5qpV51SlkcZTkW4uYcBFDXPV9yF/krxISSbqeJAVRSBS1MTxCCPQ81YTV5SetDBR6HQUuRGY+TxJ5KRDK8q2J9Ss24cWRjMV6UZsYaOozhVIE7ntfj76VbDNCoonosJ3UDPhudsC2sJYaHGWvuXgEcY+i5YTXmEsJUuzw6saGWSFASVIG3Y3IQa+B2W2n9nEkCnrj1dSpMncLLS42XVf89jvze+mXccMChZvVr690ONd4rVhm7HAZBlGok9ZbgRG8Mhi29pBXtFjAh1t/rvNll3YN/FEuu/6/CcTR6JO+sdewTa9TrPNN4KxwGRRFKntswO2kVZN2OITHqBe30RqXjmxjTQCXa9KqXtWYjtpdhVF49Q0CSomTXbZUI7lhhEVTU8igCcl7SCLYIv0NBJiJ2GAQaSxq2IrSdtwEauFLSKt2iiSVuk/zNkR1olqpOmJE/lCZXd45qLmQlVaf7u315xhVTeHp/t9/e3eXtZHkTTS4PB0X/zD5RWCnT8trkbrAMutG7eTavurUW4pc1n7mflay+4waVxXEuJHteA7Na0YOqC4lhf/o0S9rJNek10lkaJlyfKFbCXlWlWj/wLQ4YN9iUbRGQAAAABJRU5ErkJggg==" alt="摆着星星消消乐卡片的木桌"/></button><div id="dust-patches" aria-live="polite"></div>
+</button><button id="room-triple" type="button" aria-label="打开星星消消乐，雪景水晶球" title="星星雪景水晶球 · 点击玩消消乐"><svg class="snowglobe-art" xmlns="http://www.w3.org/2000/svg" width="110" height="116" viewBox="0 0 110 116" shape-rendering="crispEdges" aria-hidden="true">
+<defs>
+ <clipPath id="globe-inner-clip"><path d="M42 7H68V10H78V15H86V21H92V30H96V41H97V54H94V64H88V73H80V78H68V82H41V78H29V73H21V65H15V54H14V39H16V29H22V21H29V15H38V10H42Z"/></clipPath>
+</defs>
+<!-- contact shadow and a little honey-oak stand, leaves the original activity floor clear -->
+<path d="M11 108H99V112H94V115H16V113H9Z" fill="#63433a" opacity=".18"/>
+<path d="M13 97H17V94H94V97H98V103H95V111H88V105H22V111H15V103H12Z" fill="#70483b"/>
+<path d="M15 98H19V96H92V98H96V101H14Z" fill="#ddb281"/>
+<path d="M17 101H94V104H17Z" fill="#b7835d"/><path d="M20 102H90V103H20Z" fill="#edc498"/>
+<path d="M18 104H23V110H18ZM87 104H92V110H87Z" fill="#b18460"/><path d="M26 105H84V107H26Z" fill="#ac7557"/>
+<!-- embroidered cream tabletop cloth -->
+<path d="M37 95H75V97H78V100H72V102H40V100H34V97H37Z" fill="#efdbc8"/>
+<path d="M40 96H72V98H40Z" fill="#fff6e4"/>
+<!-- snowy pedestal, icy scallops and a silver-blue edge -->
+<path d="M32 77H79V81H86V85H89V92H84V96H75V98H35V96H25V92H22V86H26V81H32Z" fill="#647487"/>
+<path d="M32 80H79V83H85V86H87V90H83V93H75V96H36V94H28V91H24V87H29V83H32Z" fill="#b9cbd8"/>
+<path d="M28 83H82V86H86V90H77V88H70V92H62V90H56V94H49V91H43V93H36V89H28V91H25V87Z" fill="#f7fbfc"/>
+<path d="M28 90H36V92H43V94H50V96H57V92H63V94H71V91H78V93H82V91H85V93H75V96H36V94H28Z" fill="#93b9cc"/>
+<rect x="37" y="94" width="36" height="2" fill="#e2e8ec"/>
+<rect x="31" y="89" width="2" height="2" fill="#f2fbfa"/><rect x="34" y="91" width="3" height="1" fill="#f2fbfa"/>
+<rect x="77" y="89" width="2" height="2" fill="#f6fcfa"/><rect x="73" y="91" width="3" height="1" fill="#f6fcfa"/>
+<path d="M53 86H56V83H59V86H62V89H59V92H56V89H53Z" fill="#e5b46d"/>
+<!-- Glass edge, original stepped circular silhouette -->
+<path d="M41 4H69V7H80V12H88V19H94V27H98V39H100V54H97V66H90V74H82V80H69V84H40V81H28V75H19V66H13V55H10V38H13V28H20V19H28V12H38V7H41Z" fill="#607b91"/>
+<path d="M42 6H68V9H79V14H87V21H93V29H97V40H98V53H95V64H89V72H81V79H69V82H41V79H30V73H21V65H15V54H12V39H15V29H21V21H29V14H39V9H42Z" fill="#d9f1f1"/>
+<g clip-path="url(#globe-inner-clip)">
+ <rect x="13" y="7" width="85" height="77" fill="#28496c"/>
+ <rect x="13" y="29" width="85" height="54" fill="#3d6484"/>
+ <rect x="13" y="46" width="85" height="36" fill="#7194ab"/>
+ <path d="M11 39H24V37H31V34H40V30H48V33H56V36H64V37H74V34H86V32H100V48H11Z" fill="#4f7290"/>
+ <!-- winter midnight moon and small fixed starlight -->
+ <path d="M68 15H75V17H72V20H70V23H73V25H78V27H71V25H67V22H66V18H68Z" fill="#f4e8b9"/>
+ <path d="M54 18H56V21H59V23H56V26H54V23H51V21H54Z" fill="#dcedee"/>
+ <path d="M84 26H86V29H89V31H86V34H84V31H81V29H84Z" fill="#c5e8ed"/>
+ <rect x="38" y="21" width="2" height="2" fill="#fff3df"/><rect x="63" y="33" width="1" height="1" fill="#f2f6f2"/>
+ <rect x="88" y="41" width="1" height="1" fill="#fff4dc"/>
+ <!-- tiny distant hills and blue-skinned floor of snow -->
+ <path d="M11 59H22V55H30V50H39V53H45V57H55V55H62V58H70V52H80V55H91V59H100V83H11Z" fill="#a9cbda"/>
+ <path d="M10 68H20V64H30V66H41V63H52V66H64V65H74V68H84V65H98V84H10Z" fill="#e7f3f7"/>
+ <path d="M12 76H29V78H42V76H64V79H85V76H98V84H12Z" fill="#bad8e9"/>
+ <path d="M31 80H47V82H65V79H76V82H86V84H30Z" fill="#f9fdff"/>
+<rect x="18" y="72" width="3" height="1" fill="#fdfefb"/><rect x="27" y="77" width="3" height="1" fill="#fdfefb"/><rect x="77" y="75" width="4" height="1" fill="#fdfefb"/>
+<rect x="43" y="78" width="2" height="1" fill="#b3ccdc"/><rect x="56" y="80" width="2" height="1" fill="#b3ccdc"/>
+ <!-- spruce hierarchy: rear tree and a wide snowy olive tree to the left -->
+ <path d="M26 33H30V38H33V44H36V49H38V64H20V51H22V45H24V38H26Z" fill="#557a73"/>
+ <path d="M27 34H29V39H32V45H34V47H27V45H23V47H21V45H24V39H26Z" fill="#dcece9"/>
+ <path d="M31 40H35V45H39V50H43V55H48V61H51V67H47V72H21V67H17V62H21V57H24V52H27V45H31Z" fill="#536e51"/>
+ <path d="M32 42H34V47H38V52H41V56H45V61H47V65H44V69H24V66H21V63H25V58H28V53H31V48H32Z" fill="#80a06b"/>
+ <path d="M32 43H34V47H38V50H34V48H29V51H26V48H28V45H32ZM29 53H31V55H35V57H39V55H42V58H38V60H34V58H29V60H25V62H22V59H26V56H29ZM25 65H29V67H36V65H41V63H46V66H43V69H25Z" fill="#f4f6ec"/>
+ <rect x="29" y="57" width="2" height="2" fill="#a6bc82"/><rect x="36" y="63" width="2" height="2" fill="#a6bc82"/><rect x="44" y="61" width="1" height="1" fill="#f9e2a9"/>
+<rect x="32" y="50" width="2" height="1" fill="#e5ca94"/><rect x="26" y="65" width="1" height="1" fill="#e7d4be"/>
+<path d="M31 71H39V76H31Z" fill="#795a4e"/><rect x="33" y="71" width="5" height="2" fill="#b78d69"/>
+ <!-- soft bunny body and long upright ears -->
+ <path d="M47 49H49V43H52V40H55V44H57V49H59V43H63V40H66V43H68V51H70V56H72V63H70V67H73V73H70V77H65V80H50V78H46V75H44V70H47V65H44V60H45V54H47Z" fill="#8193a3"/>
+ <path d="M49 50H51V44H53V42H54V46H56V51H60V46H63V42H65V45H66V52H68V56H70V63H68V67H70V73H67V76H63V78H52V76H48V74H46V70H49V65H46V60H47V55H49Z" fill="#faf5e9"/>
+ <path d="M51 44H53V50H51ZM63 44H65V50H63Z" fill="#f0b7bc"/>
+ <path d="M48 71H51V74H55V77H52V76H48ZM66 68H69V72H67V75H63V76H60V73H64Z" fill="#dbd7d1"/>
+ <g class="globe-bunny-eyes" fill="#584c55"><rect x="52" y="57" width="2" height="3"/><rect x="62" y="57" width="2" height="3"/></g>
+ <rect x="57" y="61" width="2" height="2" fill="#b27e79"/><rect x="50" y="61" width="3" height="1" fill="#f2b7b9"/><rect x="65" y="61" width="3" height="1" fill="#f2b7b9"/>
+ <path d="M47 65H70V68H65V70H63V75H60V72H58V69H47Z" fill="#779ab1"/>
+ <path d="M48 66H53V68H48ZM56 66H61V68H56ZM64 66H68V68H64Z" fill="#e1e5e4"/>
+ <!-- Little snowman right, round head, apricot nose and blue scarf -->
+ <path d="M76 54H87V56H90V60H91V65H88V67H92V72H91V77H87V80H75V78H72V75H71V70H74V67H72V60H74V56H76Z" fill="#7796b2"/>
+ <path d="M77 56H86V58H88V61H89V64H87V67H88V69H90V73H89V76H85V78H77V76H74V73H73V70H76V66H74V61H76V58H77Z" fill="#f9f7ee"/>
+ <path d="M76 74H79V77H76V75H74V72H76Z" fill="#d3e5ed"/>
+ <path class="globe-snowman-arm" d="M88 70H91V68H95V66H97V68H94V70H92V72H89Z" fill="#8c664e"/>
+ <path d="M73 70H70V68H67V67H69V69H72Z" fill="#8c664e"/>
+ <rect x="77" y="61" width="2" height="2" fill="#5f5158"/><rect x="85" y="61" width="2" height="2" fill="#5f5158"/>
+ <rect x="80" y="64" width="4" height="2" fill="#ef8f62"/><rect x="76" y="64" width="2" height="1" fill="#f3b8bf"/><rect x="86" y="64" width="2" height="1" fill="#f3b8bf"/>
+ <path d="M74 67H89V69H86V73H84V69H74Z" fill="#a5cbd8"/>
+ <rect x="81" y="71" width="2" height="2" fill="#79616d"/><rect x="81" y="75" width="2" height="2" fill="#79616d"/>
+ <!-- independent front snowfall, deliberately clipped to the inside of the glass -->
+<g class="globe-flake" style="--snow-start:-14px;--snow-end:81px;--snow-drift:-7px;--snow-duration:4.33s;--snow-delay:-0.07s;--snow-alpha:0.58"><path d="M16 4H17V6H19V7H17V9H16V7H14V6H16Z" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-31px;--snow-end:64px;--snow-drift:-4px;--snow-duration:3.91s;--snow-delay:-1.50s;--snow-alpha:0.69"><rect x="45" y="23" width="1" height="1" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-48px;--snow-end:47px;--snow-drift:-1px;--snow-duration:6.51s;--snow-delay:-2.08s;--snow-alpha:0.80"><rect x="74" y="40" width="1" height="1" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-65px;--snow-end:30px;--snow-drift:2px;--snow-duration:5.40s;--snow-delay:-4.12s;--snow-alpha:0.91"><rect x="23" y="57" width="1" height="1" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-82px;--snow-end:13px;--snow-drift:5px;--snow-duration:6.64s;--snow-delay:-0.16s;--snow-alpha:0.58"><rect x="52" y="74" width="2" height="2" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-29px;--snow-end:66px;--snow-drift:-7px;--snow-duration:4.67s;--snow-delay:-1.59s;--snow-alpha:0.69"><rect x="81" y="21" width="1" height="1" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-46px;--snow-end:49px;--snow-drift:-4px;--snow-duration:6.43s;--snow-delay:-3.53s;--snow-alpha:0.80"><path d="M30 36H31V38H33V39H31V41H30V39H28V38H30Z" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-63px;--snow-end:32px;--snow-drift:-1px;--snow-duration:4.72s;--snow-delay:-4.06s;--snow-alpha:0.91"><rect x="59" y="55" width="1" height="1" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-80px;--snow-end:15px;--snow-drift:2px;--snow-duration:6.05s;--snow-delay:-0.19s;--snow-alpha:0.58"><rect x="88" y="72" width="2" height="2" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-27px;--snow-end:68px;--snow-drift:5px;--snow-duration:3.46s;--snow-delay:-3.43s;--snow-alpha:0.69"><rect x="37" y="19" width="1" height="1" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-44px;--snow-end:51px;--snow-drift:-7px;--snow-duration:6.46s;--snow-delay:-3.40s;--snow-alpha:0.80"><rect x="66" y="36" width="1" height="1" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-61px;--snow-end:34px;--snow-drift:-4px;--snow-duration:4.62s;--snow-delay:-1.16s;--snow-alpha:0.91"><rect x="95" y="53" width="1" height="1" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-78px;--snow-end:17px;--snow-drift:-1px;--snow-duration:3.79s;--snow-delay:-0.71s;--snow-alpha:0.58"><path d="M44 68H45V70H47V71H45V73H44V71H42V70H44Z" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-25px;--snow-end:70px;--snow-drift:2px;--snow-duration:5.86s;--snow-delay:-1.54s;--snow-alpha:0.69"><rect x="73" y="17" width="1" height="1" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-42px;--snow-end:53px;--snow-drift:5px;--snow-duration:6.57s;--snow-delay:-3.36s;--snow-alpha:0.80"><rect x="22" y="34" width="1" height="1" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-59px;--snow-end:36px;--snow-drift:-7px;--snow-duration:4.17s;--snow-delay:-4.10s;--snow-alpha:0.91"><rect x="51" y="51" width="1" height="1" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-76px;--snow-end:19px;--snow-drift:-4px;--snow-duration:3.57s;--snow-delay:-0.49s;--snow-alpha:0.58"><rect x="80" y="68" width="2" height="2" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-23px;--snow-end:72px;--snow-drift:-1px;--snow-duration:4.20s;--snow-delay:-2.36s;--snow-alpha:0.69"><rect x="29" y="15" width="1" height="1" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-40px;--snow-end:55px;--snow-drift:2px;--snow-duration:5.71s;--snow-delay:-5.42s;--snow-alpha:0.80"><path d="M58 30H59V32H61V33H59V35H58V33H56V32H58Z" fill="#fff8e7"/></g>
+<g class="globe-flake" style="--snow-start:-57px;--snow-end:38px;--snow-drift:5px;--snow-duration:5.28s;--snow-delay:-1.58s;--snow-alpha:0.91"><rect x="87" y="49" width="1" height="1" fill="#e2f5f3"/></g>
+<g class="globe-flake" style="--snow-start:-74px;--snow-end:21px;--snow-drift:-7px;--snow-duration:6.03s;--snow-delay:-0.95s;--snow-alpha:0.58"><rect x="36" y="66" width="2" height="2" fill="#b9e0ed"/></g>
+<g class="globe-flake" style="--snow-start:-21px;--snow-end:74px;--snow-drift:-4px;--snow-duration:4.21s;--snow-delay:-2.96s;--snow-alpha:0.69"><rect x="65" y="13" width="1" height="1" fill="#fff8e7"/></g>
+</g>
+<!-- corner glass reflections and icy rounded contour above the snow -->
+<path d="M42 6H67V8H77V11H83V14H88V20H92V25H94V29H96V41H97V53H94V62H91V66H88V63H91V55H94V40H92V29H89V24H85V20H81V15H75V12H66V9H42Z" fill="#eefcff" opacity=".92"/>
+<path d="M39 8H48V11H43V14H38V18H32V22H27V28H22V33H17V35H14V29H17V24H21V18H27V14H33V10H39Z" fill="#fff9e9"/>
+<path d="M21 19H25V17H31V15H36V12H40V10H44V12H39V16H34V19H28V23H24V27H21Z" fill="#f4fcff"/>
+<path d="M15 39H17V49H20V57H18V53H15ZM22 64H25V69H29V72H27V74H23V70H20V66Z" fill="#fbfdff"/>
+<path d="M22 70H30V75H41V79H69V76H80V71H86V68H88V73H82V79H69V82H42V80H30V75H24Z" fill="#c4e4eb"/>
+<path d="M30 75H41V77H68V75H77V76H69V79H42V78H33Z" fill="#f1fbfc" opacity=".8"/>
+<path d="M91 34H93V43H94V48H92V42H90Z" fill="#d4f5ef" opacity=".7"/>
+<rect x="44" y="9" width="21" height="1" fill="#fff7e5" opacity=".85"/>
+<!-- Original tiny ornaments, inspired by the user's last reference: bell + snowman + ice star -->
+<g class="globe-ornament-a" transform="translate(11 7)"><path d="M5 78H9V76H12V78H15V82H17V85H3V82H5Z" fill="#718399"/><path d="M6 79H9V77H11V79H13V82H15V84H5V82H6Z" fill="#deedf1"/><rect x="4" y="84" width="12" height="2" fill="#9ec8de"/><rect x="9" y="86" width="3" height="2" fill="#d8bd81"/><rect x="8" y="79" width="2" height="2" fill="#fff9e4"/></g>
+<g class="globe-ornament-b" transform="translate(-10 8)"><path d="M101 74H104V77H107V80H104V83H101V86H98V83H95V80H98V77H101Z" fill="#8b8da4"/><path d="M101 76H103V78H105V80H103V82H101V84H99V82H97V80H99V78H101Z" fill="#e8e8ff"/><rect x="100" y="79" width="2" height="2" fill="#fff6c7"/></g>
+<g class="globe-twinkle"><rect x="4" y="59" width="2" height="7" fill="#f4e8bb"/><rect x="2" y="61" width="6" height="2" fill="#f4e8bb"/><rect x="5" y="62" width="1" height="1" fill="#fff"/></g>
+<g class="globe-twinkle second"><rect x="103" y="53" width="2" height="7" fill="#d8f0f4"/><rect x="101" y="55" width="6" height="2" fill="#d8f0f4"/><rect x="104" y="56" width="1" height="1" fill="#fff"/></g>
+</svg></button><div id="dust-patches" aria-live="polite"></div>
 <div id="room-treat-toast" role="status"></div><div class="room-walk-hint">点家具玩一玩 · 屋里藏着 5 颗小星星</div><div id="room-message" role="status">欢迎回家，小雯宝宝。今晚这里永远是暖暖的。</div>
   </div>
 <nav class="home-nav" aria-label="宝宝屋游戏入口">
