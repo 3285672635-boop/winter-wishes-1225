@@ -2069,6 +2069,15 @@ html.bh-no-webp #triple-game .game-field[data-level="3"][data-skin="classic"]{ba
 /* Relocate the decorative sleeping kitten shelf, not the interactive pet. */
 #room-stage #room-cat-shelf{left:78.5%;top:19.1%;z-index:3}
 </style>
+<style>
+/* BABYHOUSE_WARDROBE_V80 */
+#room-stage #rococo-wall-art{position:absolute;left:63.333333%;top:17.285714%;width:15.208333%;height:5.714286%;z-index:3;pointer-events:none;image-rendering:pixelated}
+#room-stage #world-wardrobe-open{left:63.333333%!important;top:17.428571%!important;width:10.208333%!important;height:11.857143%!important;z-index:76!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible;cursor:pointer;touch-action:manipulation;isolation:isolate; -webkit-tap-highlight-color:transparent}
+#room-stage #world-wardrobe-open::before,#room-stage #world-wardrobe-open::after,#room-stage #world-wardrobe-open>span{display:none!important}
+#room-stage #world-wardrobe-open canvas{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#room-stage #world-wardrobe-open:focus-visible{outline:2px dashed #fff1c0!important;outline-offset:2px}
+#room-stage #world-wardrobe-open:active{filter:brightness(1.06)}
+</style>
 </head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
@@ -5178,6 +5187,61 @@ window.babyHousePhysics=window.BabyHouseFurniturePhysics.mount(window.Matter,doc
  else{let frame=0;const loop=n=>{if(!room.hidden&&!document.hidden&&!reduced.matches){tick(n);frame=requestAnimationFrame(loop)}else{frame=0;prev=0}};const sync=()=>{if(frame)cancelAnimationFrame(frame);frame=0;prev=0;if(!room.hidden&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(loop)};new MutationObserver(sync).observe(room,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',sync);sync()}
  const change=()=>{if(reduced.matches){p=+closed;velocity=0;paint()}};if(reduced.addEventListener)reduced.addEventListener('change',change);else reduced.addListener?.(change);
  window.bhCurtain={get closed(){return closed},get progress(){return p},get ready(){return ready===5},sway};
+})();
+</script>
+<script>
+/* BABYHOUSE_WARDROBE_V80 */
+(()=>{
+ const stage=document.getElementById('room-stage'),room=document.getElementById('babyroom'),button=document.getElementById('world-wardrobe-open'),panel=document.getElementById('world-wardrobe');
+ if(!stage||!room||!button||!panel||button.querySelector('canvas'))return;
+ const art={"body":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAABTCAYAAAA2oO9NAAAFHUlEQVR42u1aX0xbVRj/lRRNnEA70dqITQWEqGWQApoQErCLvGmyapZlb/OBSPbUsO1pD8bsCV3whbDtQd6WBR3GGV+a2BRHiFrWUPmX4kDSYLoq6Z8hvjCtD3Au9885957S3tuC95csu5zv3vN9v/P7vnNv7/0AE2wM9XvzRvmyGBH8eDhq0ZNElZ6TB4b7DFHCqnfw+8d5PdWw6pn7zsZWJNfj1PNKSapKTwLkf1palbLwLaUgQQvy5fZ38GQ7AQCCGmKMXp8umSJVh111NQLOxlY82U7g3o1JiSq0umHNWzIltCYUE6AFeu/GJN776KxkTK4KUaSYbbmq0N2Gd/skBIgaZMzZ2CohzJp7qN+b51WFe3dSC1ocFG31ybhe9xPumogEY4gEY9yrT4iI1RAfi4nzzF2QEnIJA8N9iARj6B5oFxySY3EwLAUIWDbW3IHhPoxenxbiUasRi1YhExJiiEnQUspa41LYyXYrL261uWlFTyNjoW2X8tWmrRpPfdBAu2fw+mPdW6iF3T3QjkgwBv/lS5j69LOC8pMWJG/NERC/WgumqkQlQ5xiRBFBid42m2YqlBvybXqo35sfD0ctVt69vJJhPZDFuJ+TxaC3zQYAmFnIsrfYkbFBxYUzwZ+ND3bgTc10mlnIQpFOADB6dUJx8Y71acNJRH5YUow1NZwo7tnpjRaHYQSWVlPUcZe7FomNx9okkpldjIwNIrkeRyQYw8lGN8KzDwEAm79ndCfQ8JL94Gnh2gUhDlIDLnctAEjIVOEY4FiQKPhtxwfvt+kWzFd3FzTPcbS8gtTqb4cnccrjxmp8WzcSpzxupDM5M5248OwLL0r+7uhqxvzcQ+q5hdr++uORMSSUjppVnB/WZnA6/fTdv0zb57NPMW3BX+LlSyeC6nyP4njXMgsAmLP5BBs57sqGAAB/Nzwv2MjxM5t/lkcJj/c1pq3L+zrT1vKq27zZlYyEOJXk4+JUEmPO5pOkkhiscVMJLZACpo2TAlbUSTbELOCyFbb5FGuSMEmYJEwSJoljT2IxusK0zUWXmbbVXzfK//NU69FD/NtBj0eMokicOX/asPRY+vi2PiQq+dvF/+uVzT+1z+GkvU73gNKZHPAopW9hnz7rZ9q+n5ziOkfN/uXNCf13p9h0VvOcu8vsVzU2AGvLK2ZNmCSO/O5EsJUKaZ5jW7yjat9YXCkviXqHT5Ng1nNOlaDbw357mL7/o5lOAPaaVEinDOlyCc8aH9i5D3skcXQPQPGZi0nizheUiPc/xqczOaQzX2tHcP8mO104U4YWx9u9zuJqgvWB3GjQ1OAi0d/TbHiwtLYI4OAj/NrmDptEMrOrfAz/Zr4iVEhsPBaCb2o4gWQmq61EYLivrI1cyfW4pNNsbXOH2qRi5ZmIS/79Hj7/5UtUO+kl5O3ro6HoLhteFNr4WNYXBXIUs8K6kmB11FcCxO1zVhwxiINXkCC9sbQewErAlYu3BALn33Xh9rcJthJXLt46uj+KxP3XTns1RsYG4bRXS/4ZAS3fYhUUHcqKor46gcC1C9TuzNR2rpN1naOm7oHqsw/jWvF1ar41d6fxcNTi72zyOu31ikDmE1ty53WMIH0aPlWvc9rrQzTfaosjpJC/s8kLAB2uPQLylZhPbPn0TqUO1x4Blm9HTV2Ipio1ncpBgNf3vmI5qhIEn5x5Ky+T0jACRAkV35Lgpx6sRXlvdrlCcrvEUPgmgasqwQtSQ3qAFqga/gNuLVUfsun6xwAAAABJRU5ErkJggg==","doors":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAsCAYAAAC67uLSAAABwklEQVR42t2WQUsCQRTH/y4eosXOKZTkQkkdJLVTUCIlfYJu0bGsUwTdOnYJMrpEXroYBNUpyCIpSvCkVAZlSsWahGI3hfAgbQfdRd2dcVfQoAfDzLx9v/ce82aWp/O67MLK6iS0yvbWLfQAYLQMQbtUYb2hH5l4SDUWvYwDQAUGgJvIu2qYrc56pY9zSwsyXWDXL9MxJHAn9iMNkkOGBNYKyYEssmg4YeOkoeRQERZB2p4Kq5W/g+vqnBAG4HEoG3ocHBICBQYAY5kcKav/fwcGAGz+G48FQdG428qS4Z7rF+QB9AJgJ6x1hkE+ilGMqUs7yEcV10S44Lbi+OEMBbdVghrLk0vm6JHvXyuRTGFeWov6dZ+3edqmMC/NT+m0pN/3+cmnXQuKMp0WgDSPkFmHEVqpACBk1mFt0Fyn20xVos8uzuN070ie9sHVSdOLcRg4b9MNa0xTE/xlM8M+PCMzvHu+UBdZybC9r2pjyoFY0Ug0dhqyCKRiHfgZcKVMazBXyuCtq4/qgKGBAKgOFGERJO2JdY4kP8mn7WTIcLn4gWVKb1MuUiLXvpjO3TDXuEVzK8UA0NSD1YrO67ILrab9C/L7ncx6/GDgAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAsCAYAAAC67uLSAAAB0UlEQVR42t2Wv0sbYRjHP14yqCFjwQwKesUKKYiJXaq0GcShW5d2Kh1r7CTOjm6a4CK4uGTIf5CALhaqGS5EVA5/NJakh0TopCEkQto4eDmjuffNnYOCD7zc++P7eZ733ufl4e2KRkKNufn3uLX48g+8AIGhV7g3E/b6BzD2Nh1j2sYewA0MsLX92zHsM79eu8Uvs9/a5hKra21zighcyf63msihIgJbTeSgLXJT+G5UtZqdQ1u4CcrGUtipPR18J8+HjUGmw/bC6bDKYUMCAwTq4kgl7/M7MIDTfEUo7h3xyWH15V2Bv1Kl7OshVdAY403nbfsrVVIFDYDLA8PqC//5/PjcSsflgQFAqqARzyT5/OK1HF6IRa3JdN8FgAU1ne3mNXt4PXZbKe5DS1f7zlK1m9csKJ5JMvLxAwB6sYheLNqf9qeZr/wyRUc5nX+hIB5z3DHPyUSao+G/1oInp7u/JB4z6uPfbadR27b9NjhpK9rRf3aGRSJHkRenwmTLAaF43F8icZJ9hGKg1oyHwWrN4LS7X+pAkYGA1IEt3ARFY+H13D4+E5/2uCKG6+U/fJe8beplSeRkIv0EdTsyMeT6KaUArt5grdYVjYQaD932Nb94q7SyndyXAAAAAElFTkSuQmCC"],"wall":"data:image/png;base64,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"},wall=new Image();wall.id='rococo-wall-art';wall.alt='';wall.setAttribute('aria-hidden','true');wall.src=art.wall;stage.appendChild(wall);
+ const canvas=document.createElement('canvas');canvas.width=49;canvas.height=83;canvas.setAttribute('aria-hidden','true');button.appendChild(canvas);
+ const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
+ button.setAttribute('aria-label','打开复古衣柜，换装');button.setAttribute('aria-expanded',String(!panel.hidden));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let ready=0,p=0,frame=0,token=0,busy=false;
+ const body=new Image(),doors=[new Image(),new Image()];
+ function paint(){
+  if(ready<3)return;
+  c.clearRect(0,0,49,83);c.drawImage(body,0,0);
+  const angle=p*Math.PI*.44;
+  const width=Math.max(2,Math.round(15*Math.cos(angle)));
+  const drop=Math.round(4*Math.sin(angle));
+  // Door plane is projected row by row from fixed hinge. The free edge projects toward the viewer.
+  for(let side=0;side<2;side++){
+   const hinge=side?38:8,x=side?hinge-width:hinge;
+   for(let i=0;i<width;i++){
+    const u=side?1-i/(width-1||1):i/(width-1||1);
+    const sy=Math.round(i*14/(width-1||1));
+    c.drawImage(doors[side],sy,0,1,44,x+i,22+Math.round(drop*u),1,44);
+    if(p>.20&&u>.92){c.fillStyle='#99704a';c.fillRect(x+i,22+Math.round(drop*u),1,44)}
+   }
+  }
+ }
+ const load=(im,src)=>{im.onload=()=>{ready++;paint()};im.src=src};
+ load(body,art.body);doors.forEach((im,i)=>load(im,art.doors[i]));
+ function animate(target,done){
+  const mine=++token;if(frame)cancelAnimationFrame(frame);frame=0;
+  if(reduced.matches||room.hidden||document.hidden){p=target;paint();done?.();return}
+  let start=0,from=p;const ms=450*Math.max(.4,Math.abs(target-from));
+  function run(t){
+   if(mine!==token)return;if(!start)start=t;
+   const f=Math.min(1,(t-start)/ms),e=f*f*(3-2*f);p=from+(target-from)*e;paint();
+   if(f<1&&!room.hidden&&!document.hidden)frame=requestAnimationFrame(run);
+   else{frame=0;p=target;paint();done?.()}
+  }frame=requestAnimationFrame(run)
+ }
+ const old=button.onclick;
+ if(typeof old!=='function')return; // No replacement if original wardrobe controller is unavailable.
+ button.onclick=function(e){
+  if(busy)return;
+  if(!panel.hidden){old.call(button,e);return}
+  busy=true;animate(1,()=>{busy=false;if(!room.hidden&&!document.hidden&&panel.hidden)old.call(button,e);else animate(0)});
+ };
+ new MutationObserver(()=>{button.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden){busy=false;animate(0)}else if(p<1)animate(1)}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+ function suspend(){if(room.hidden||document.hidden){++token;if(frame)cancelAnimationFrame(frame);frame=0;busy=false;p=panel.hidden?0:1;paint()}}
+ new MutationObserver(suspend).observe(room,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',suspend);
+ window.bhWardrobe={get progress(){return p},get ready(){return ready===3}};
 })();
 </script>
 </body>
