@@ -455,6 +455,68 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 #pantry-open{left:72.9167%;top:64.8571%;width:18.5417%;height:8.2857%;}
 #room-aquarium{left:70.4167%;top:48.8571%;width:23.3333%;height:13.7143%;}
 #living-flame{left:12.7083%;top:32.5714%;width:8.3333%;height:4.8571%;}
+
+/* A separate full-height game scene opened from the real toy table. */
+#room-triple{position:absolute;left:31.4583%;top:63.8571%;width:16.0417%;height:7.7143%;background:none;border:0;padding:0;cursor:pointer;z-index:4;touch-action:manipulation}
+#room-triple img{width:100%;height:100%;image-rendering:pixelated;display:block}
+#room-triple:hover{filter:drop-shadow(0 0 3px #ffebac)}
+#room-triple:focus-visible{outline:2px dashed #ffe9b5}
+#triple-game{padding:0;border:0;border-radius:0;width:min(100vw,500px);height:min(100dvh,810px);max-width:100vw;max-height:100dvh;margin:auto;background:#f8e5bd;color:#5f4638;overflow:hidden;box-shadow:0 0 0 4px #815440,0 0 0 8px #daad80;font-family:inherit}
+#triple-game::backdrop{background:#302133d9}
+.triple-shell{box-sizing:border-box;position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:10px 12px max(10px,env(safe-area-inset-bottom));gap:7px;background:linear-gradient(#f6dfb0,#fff0d5 52%,#f3d6a5)}
+.triple-header{display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:33px;padding:0 2px;z-index:20}
+.triple-header h2{font-size:clamp(16px,5vw,24px);margin:0;color:#745039;white-space:nowrap;text-shadow:0 1px #fff2be}
+.triple-header button,.triple-foot button{border:2px solid #a36c46;border-radius:3px;padding:6px 7px;background:#ffedba;color:#714e36;font-size:12px;font-weight:700;box-shadow:0 2px #9c684b;white-space:nowrap}
+.triple-status{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;border:3px solid #92664e;box-shadow:inset 0 0 0 1px #fff0c2;background:#c8966f;padding:5px}
+.triple-status div{display:flex;flex-direction:column;padding:4px 0;background:#fce5b2;border:1px solid #f7d39b;min-width:0}
+.triple-status strong{font-size:14px;color:#6e4431}
+.triple-status span{font-size:10px;color:#906b4b;margin-top:2px}
+.game-field{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #a7805e;border-radius:3px;background:#a8bc83;box-shadow:inset 0 0 0 3px #c2d09a;isolation:isolate}
+.game-field::before{content:"";pointer-events:none;position:absolute;inset:5px;background-image:linear-gradient(90deg,#d1d8a354 2px,transparent 2px),linear-gradient(#d1d8a33d 2px,transparent 2px),radial-gradient(ellipse at 6px 9px,#8ba76d 0 2px,transparent 2px);background-size:33px 37px,38px 31px,23px 29px;opacity:.45}
+#triple-board{position:relative;width:100%;max-width:410px;aspect-ratio:360/320;max-height:100%;isolation:isolate;z-index:1;touch-action:manipulation}
+.field-deco{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#f7e8ae;opacity:.65;font-size:12px;pointer-events:none}
+.triple-tile{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:grid;place-items:center;padding:0;border:2px solid #846047;border-radius:5px;background:#fff5cf;box-shadow:0 3px #9a7557,inset 0 0 0 2px #e9bd7d;cursor:pointer;transition:filter .12s,transform .12s;touch-action:manipulation}
+.triple-tile img,.rack-cell img,.triple-fly img{width:76%;height:76%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.triple-tile.covered{background:#baa786;filter:brightness(.72) saturate(.7);box-shadow:0 2px #866d55,inset 0 0 0 1px #d7bc96;cursor:default}
+.triple-tile:not(.covered):hover{filter:brightness(1.06);transform:translateY(-2px)}
+.triple-tile:not(.covered):active{transform:scale(.91)}
+.triple-tile.hinted{outline:3px solid #ffe75b;box-shadow:0 0 14px #ffd75a,inset 0 0 0 2px #ffbc53;animation:hint-flash .8s ease-in-out infinite}
+@keyframes hint-flash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+.triple-tile.blocked-tap{animation:blocked-shake .18s}
+@keyframes blocked-shake{25%{translate:-2px 0}75%{translate:2px 0}}
+#triple-notice{font-size:clamp(10px,3vw,13px);font-weight:650;text-align:center;color:#83573d;line-height:1.25;min-height:26px;display:grid;place-items:center}
+.rack-wrap{position:relative}
+#triple-rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:#966246;border:3px solid #75533f;box-shadow:inset 0 0 0 2px #e5b180,0 3px #c48b62;padding:6px 5px 7px;border-radius:4px}
+.rack-cell{aspect-ratio:1;display:grid;place-items:center;background:#e2b884;border:2px solid #9c6c4d;border-radius:3px;box-shadow:inset 0 1px #ffdfaa;overflow:hidden}
+.rack-cell:has(img){background:#fff1c6}
+.rack-cell.vanish{animation:triple-vanish .28s ease-out both}
+@keyframes triple-vanish{0%{filter:brightness(1)}40%{filter:brightness(1.45);transform:scale(1.12)}100%{opacity:0;transform:scale(.2)}}
+#triple-rack.warn{border-color:#d9a526;box-shadow:inset 0 0 0 2px #ffd667}
+#triple-rack.danger{border-color:#bc5451;animation:rack-warn .65s infinite alternate}
+@keyframes rack-warn{0%{box-shadow:0 0 2px #ca6755}100%{box-shadow:0 0 12px #e77a65}}
+.triple-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.triple-tools button,.triple-primary,.level-choice{display:block;border:2px solid #966240;border-radius:4px;background:#ffebac;color:#73492e;font-size:clamp(12px,3.3vw,15px);font-weight:750;padding:8px 4px;box-shadow:0 3px #a6714e}
+.triple-tools b{background:#ac744e;border-radius:8px;padding:0 5px;font-size:11px;color:#fff5c9}
+.triple-tools button:disabled,.level-choice:disabled{opacity:.45;background:#daccab;box-shadow:none;cursor:default}
+.triple-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:1px;color:#9b7257;font-size:10px}
+.triple-foot button{font-size:11px;padding:3px 7px}
+.triple-overlay{position:absolute;inset:50px 0 0;display:grid;place-items:center;background:#40302b9c;z-index:15;padding:16px}
+.triple-overlay[hidden]{display:none}
+.triple-sheet{max-width:330px;width:100%;box-sizing:border-box;padding:20px 16px;background:#fff1cd;border:5px solid #b27b53;box-shadow:0 0 0 2px #78543d,inset 0 0 0 2px #f3cf96,0 9px 18px #3727186a;text-align:center;border-radius:3px;max-height:100%;overflow-y:auto}
+.triple-sheep,#triple-result-symbol img{width:68px;height:60px;object-fit:contain;image-rendering:pixelated}
+.triple-sheet h3{color:#885536;font-size:20px;margin:5px 0 7px}
+.triple-sheet p{font-size:12px;line-height:1.5;margin:5px 0 12px;color:#8b674b}
+#triple-level-select{display:grid;gap:8px;margin:9px 0 14px}
+.triple-primary{width:100%;margin:8px 0}
+.triple-primary.secondary{background:#f5d09c}
+.triple-primary[hidden]{display:none}
+.triple-tiny{font-size:10px!important;margin:13px 0 0!important}
+.triple-fly{position:fixed;z-index:100;display:grid;place-items:center;background:#fff4c9;border:2px solid #8f6040;border-radius:5px;pointer-events:none}
+#triple-sparkles{position:absolute;left:50%;top:0;z-index:12;pointer-events:none}
+#triple-sparkles i{position:absolute;width:7px;height:7px;background:#fff288;box-shadow:0 0 4px #f3c64d;animation:triple-float .7s ease-out both}
+@keyframes triple-float{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@media(max-height:620px){.triple-shell{padding:5px 8px;gap:4px}.triple-status{padding:2px}.triple-status div{padding:2px}.triple-tools button{padding:5px 3px}#triple-notice{min-height:19px}.triple-sheet{padding:12px}.triple-sheep{width:48px;height:44px}}
+@media(prefers-reduced-motion:reduce){.triple-tile,.rack-cell,#triple-rack,#triple-sparkles i{animation:none!important;transition:none}}
 </style>
   
 </head>
@@ -531,11 +593,22 @@ footer{display:flex;align-items:center;justify-content:space-between;margin-top:
 <button class="room-hotspot" id="room-sofa" type="button" aria-label="坐在沙发上休息" title="坐在沙发上休息"></button>
 <button class="room-hotspot" id="room-books" type="button" aria-label="翻一翻书架" title="翻一翻书架"></button>
 <button class="room-hotspot" id="room-gifts" type="button" aria-label="看看礼物" title="看看礼物"></button>
-<div id="dust-patches" aria-live="polite"></div>
+<button id="room-triple" type="button" aria-label="打开星星消消乐" title="星星消消乐"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAA2CAYAAACC7BSyAAAD3ElEQVR4nO2aP0gbURzHv0qFTIVqTSVQcKpDFhEdWt0kRUIHheCgLcSAlAa0UQdLVSTYlJZia1tIh4J1UAcJpEMIpeKmdCniksFMgiBVi9JMcbKDvuvLy/157+Uuudj7bHf33t17n/x+v3t3F8DBwcHBwcHBwcHBwcFBgJpKD2DE13Mu2ufj+reKjvtaJS9O+JCY4247GpixcCR81FZ6ANVISZEmk1ruAW/B9tFqRrNt/8sFrD2PFO2f+zIhfF0AmBmaNyWtpaURYVakVjgwiwfX7yCIRoQDswCAeCKq2V5PPI3ajyxTH6WkyUQYL+HALKb9Q9jZ3AIATPuH0NjWAuBMt5/sjzfi6zkXFSdc04yEkciQgQgDgNauTqRy2Uth5kOXCdEgEJLGe3IZcQeLe4owAGhsa8H76Veo62hAXUeD8Pl4kBXHnZ70Saci3QCA2MKGclypPcvjyrZeHWLZ2dxCa1cngAthRFT60RsAgH9x0PAc6dAKfKMhHG/vKulNzkmuwZ7HPeBVaiJvqnJJUxNGkz9YUmQR4svjQP4P8idJuDxBnsvA8/gegH+iACCVywrJP97eBVAoywgScUerGS5xutKMZBFcniDyB0tw1fcV7A8/fMs94VQuC1zK8o2G8PTFM8QTUfi5epsDiToyby15mjWNVxjB5Qkif5JUtvMnSaEIiSeiSOWy8C8Ooq71TKgvDUlLdp9aarIMu5sK5qpV51SlkcZTkW4uYcBFDXPV9yF/krxISSbqeJAVRSBS1MTxCCPQ81YTV5SetDBR6HQUuRGY+TxJ5KRDK8q2J9Ss24cWRjMV6UZsYaOozhVIE7ntfj76VbDNCoonosJ3UDPhudsC2sJYaHGWvuXgEcY+i5YTXmEsJUuzw6saGWSFASVIG3Y3IQa+B2W2n9nEkCnrj1dSpMncLLS42XVf89jvze+mXccMChZvVr690ONd4rVhm7HAZBlGok9ZbgRG8Mhi29pBXtFjAh1t/rvNll3YN/FEuu/6/CcTR6JO+sdewTa9TrPNN4KxwGRRFKntswO2kVZN2OITHqBe30RqXjmxjTQCXa9KqXtWYjtpdhVF49Q0CSomTXbZUI7lhhEVTU8igCcl7SCLYIv0NBJiJ2GAQaSxq2IrSdtwEauFLSKt2iiSVuk/zNkR1olqpOmJE/lCZXd45qLmQlVaf7u315xhVTeHp/t9/e3eXtZHkTTS4PB0X/zD5RWCnT8trkbrAMutG7eTavurUW4pc1n7mflay+4waVxXEuJHteA7Na0YOqC4lhf/o0S9rJNek10lkaJlyfKFbCXlWlWj/wLQ4YN9iUbRGQAAAABJRU5ErkJggg==" alt="摆着星星消消乐卡片的木桌"/></button><div id="dust-patches" aria-live="polite"></div>
 <div id="room-treat-toast" role="status"></div><div class="room-walk-hint">直接点家具、小伙伴或地板 ✦</div><button class="room-pill" id="room-daily" type="button" aria-label="打开宝宝屋日记与小游戏">♡ 今日小屋</button><div id="room-message" role="status">欢迎回家，小雯宝宝。今晚这里永远是暖暖的。</div>
   </div>
 </section>
 
+<dialog id="triple-game" aria-labelledby="triple-title"><article class="triple-shell">
+<header class="triple-header"><button id="triple-close" type="button" aria-label="回宝宝屋">‹ 小屋</button><h2 id="triple-title">星星消消乐</h2><button id="triple-music" type="button" aria-pressed="false">♫ 音乐关</button></header>
+<div class="triple-status"><div><strong id="triple-level">第 1 关</strong><span id="stage-name">暖暖小试</span></div><div><strong id="triple-left">剩余 18</strong><span id="triple-steps">步数 0</span></div><div><strong id="triple-best">最佳 —</strong><span>七格卡槽</span></div></div>
+<section class="game-field"><div id="triple-board" aria-label="多层叠牌棋盘"></div><div class="field-deco">✦&ensp;♡&ensp;✦</div></section>
+<div id="triple-notice" aria-live="polite">三张相同图案就能消除。</div>
+<div class="rack-wrap"><div id="triple-rack" aria-label="七格卡槽"></div><div id="triple-sparkles" aria-hidden="true"></div></div>
+<div class="triple-tools"><button id="triple-undo" type="button">↶ 撤回 <b>3</b></button><button id="triple-shuffle" type="button">⟳ 洗牌 <b>2</b></button><button id="triple-hint" type="button">✦ 提示 <b>3</b></button></div>
+<footer class="triple-foot"><button type="button" id="triple-menu">选关 / 继续</button><span>慢慢玩，开心最重要 ♡</span></footer>
+<section class="triple-overlay" id="triple-start"><div class="triple-sheet"><img class="triple-sheep" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAcCAYAAAAAwr0iAAABQElEQVR4nOVWMQ7CMAx0ESMPQIyoQ99RtRI7f0BioHtfwN4OfQV7pVZ9ScXIC9hhQClpZMdO2i5wa2Lf5ew4Afh3BD5Bl/Twkuwrm5rNv1qKXLp37SpAobhdrevZMRflYS3CTsGRmyJspbA64GK3Sx5dkKgE0hNjcVwpSGuUal9yCtkxHzmA3oKlyM38qIClyU2Ir2Hfdk6JwyQW7Rs5QHW9KzkVg11L50lYVA0UVSNalwhHBej19zm9DhVPDaVBwFxDxyYCg7UJ0TqeUysZt25isMN0QJWhbzvY3HcAAPDcP0bBZi+Y5Cpue4o+60gZBgfKpg6wMoRJTFrInfYrOCL3jJpQVyZ9Tjno80C5ap2EXJK5gT5GVD9Mge6o7jT7Gk4VQRGzAighvqB+RWwPSH62U3J4fUo5US6uOT9GP4c3r12UYGN+XvcAAAAASUVORK5CYII=" alt="一只可爱的小羊"/><h3>小雯的星星消消乐</h3><p>收集三张相同的像素小物<br>七格卡槽不要装满哦！</p><p id="triple-start-label">已解锁 1/3 关</p><div id="triple-level-select"></div><button class="triple-primary" id="triple-continue" type="button" hidden>继续刚才那一关</button><p class="triple-tiny">游戏进度保存在本机，没有广告、没有付费道具。</p></div></section>
+<section class="triple-overlay" id="triple-result" hidden><div class="triple-sheet"><div id="triple-result-symbol"></div><h3 id="triple-result-title"></h3><p id="triple-result-text"></p><button class="triple-primary" id="triple-next" type="button">下一关</button><button class="triple-primary" id="triple-retry" type="button">再玩一次</button><button class="triple-primary secondary" id="triple-first" type="button">回第一关</button></div></section>
+</article></dialog>
 <dialog class="room-dialog" id="aquarium-dialog" aria-labelledby="aquarium-title"><article class="mini-paper aquarium-paper"><button class="mini-close pantry-close" id="aquarium-close" type="button" aria-label="关闭鱼缸">×</button>
 <h2 id="aquarium-title">小雯的海洋小世界</h2><p class="aquarium-sub">水草轻轻摇，小鱼慢慢游。</p><div class="aquarium-view"><canvas id="aquarium-large" width="112" height="96" aria-label="水草、气泡、海星、小丑鱼、河豚、海龟、小虾和水母在鱼缸里活动"></canvas></div><div class="aquarium-actions"><button id="feed-fish" class="room-pill" type="button">给小鱼喂食</button><button id="jelly-color" class="room-pill" type="button">换小水母</button></div><p id="aquarium-status" role="status"></p><p class="aquarium-sub">这里的小伙伴不会饿肚子，不需要每天打卡哦。</p></article></dialog>
 <dialog class="room-dialog" id="pantry" aria-labelledby="pantry-title"><article class="mini-paper pantry-paper"><button type="button" class="mini-close pantry-close" id="pantry-close" aria-label="关闭柜子">×</button>
@@ -901,12 +974,12 @@ window.livingAssets={"jellygold1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
  for(let i=0;i<12;i++){const f=document.createElement('i');f.style.cssText='left:'+(5+i*8.2)+'%;top:-7px;animation-delay:-'+(i*.41)+'s;animation-duration:'+(2.7+i%4*.5)+'s';snow.append(f)}
  el('room-radio').addEventListener('click',()=>{updateMusicBox();showRoomDialog(el('music-box'))});
  // Floor footprints only, with actor-sized clearance; drawing and hit targets share 480x560 coordinates.
- const solids=[[33,101,129,209],[143,154,252,232],[260,163,320,201],[320,136,444,252],[34,246,127,322],[139,289,240,350],[35,360,134,435],[338,258,450,354],[350,370,439,428],[365,444,416,491],[417,449,454,494]];
+ const solids=[[33,101,129,209],[143,154,252,232],[260,163,320,201],[320,136,444,252],[34,246,127,322],[139,289,240,350],[35,360,134,435],[151,363,228,417],[338,258,450,354],[350,370,439,428],[365,444,416,491],[417,449,454,494]];
  const grid=12, origin={x:36,y:225}, cols=35,rows=24;
  const point=(i,j)=>[origin.x+i*grid,origin.y+j*grid], idx=(i,j)=>j*cols+i;
  const actor=(id,pos,speed,rad,anchors)=>({e:el(id),pos,speed,rad,anchors,route:[],next:0,manual:0,dir:1,goal:null,wasMoving:false});
  const actors=[
-  actor('room-star',[276,477],59,11,[[276,267,'看看雪景'],[282,373,'看看小鱼'],[273,423,'闻闻甜品'],[168,385,'在地毯上玩'],[288,480,'散步'],[272,315,'看看书']]),
+  actor('room-star',[276,477],59,11,[[276,267,'看看雪景'],[282,373,'看看小鱼'],[273,423,'闻闻甜品'],[271,374,'在地毯边玩'],[288,480,'散步'],[272,315,'看看书']]),
   actor('room-cuddle',[211,420],37,24,[[200,439,'拍拍手'],[280,443,'抱抱'],[192,478,'发呆'],[276,389,'看小鱼'],[280,303,'一起走走']]),
   actor('room-cat',[78,472],32,12,[[77,472,'打盹'],[168,448,'伸懒腰'],[290,502,'巡逻'],[160,393,'晒太阳'],[295,337,'玩一会儿']])
  ];
@@ -1002,7 +1075,7 @@ function select(item){selected=item;el('pantry-preview').replaceChildren(picture
 function render(t){tab=t;selected=null;el('snacks-tab').setAttribute('aria-pressed',String(t===0));el('chores-tab').setAttribute('aria-pressed',String(t===1));el('pantry-title').textContent=t===0?'小雯的甜品柜':'小屋生活小物';el('pantry-sub').textContent=t===0?'想吃点什么小甜品？':'把日子过得干干净净、暖暖和和。';el('pantry-items').replaceChildren(...groups[t].map(a=>{let b=document.createElement('button'),label=document.createElement('span');b.type='button';b.className='item-cell';b.dataset.item=a[0];label.textContent=a[1];b.append(picture(a[0]),label);b.onclick=()=>select(a);return b}));el('pantry-preview').replaceChildren();el('pantry-name').textContent='选一件小物';el('pantry-desc').textContent='点击格子里的像素物品看看。';el('pantry-action').disabled=true;el('pantry-action').textContent=t===0?'送给星星人':'使用小物';el('pantry-footer').textContent='累计分享 '+saved.snacks+' 份甜点 · 完成 '+saved.clean+' 次家务'}
 function toast(id,txt){const o=el('room-treat-toast');clearTimeout(timer);o.replaceChildren(picture(id),document.createTextNode(txt));o.classList.remove('show');void o.offsetWidth;o.classList.add('show');timer=setTimeout(()=>o.classList.remove('show'),2200)}
 function sweep(){if(dust.childElementCount){roomNote('还有灰尘没有扫干净哦，点一点木地板上的灰尘。');return}
- [[57,52],[57,70],[33,81]].forEach(([x,y],i)=>{let b=document.createElement('button');b.type='button';b.className='dust-spot';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','清扫第'+(i+1)+'处灰尘');b.append(picture('dust'));b.onclick=()=>{roomHearts(b,3);b.remove();if(dust.childElementCount===0){saved.clean++;store();roomNote('打扫完成！宝宝屋变得干干净净啦 ♡');toast('star','小屋闪闪发亮！')}else roomNote('还有 '+dust.childElementCount+' 处灰尘，慢慢来。')};dust.append(b)});roomNote('扫把准备好啦！点木地板上的三处灰尘。')}
+ [[57,52],[57,70],[30,82]].forEach(([x,y],i)=>{let b=document.createElement('button');b.type='button';b.className='dust-spot';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','清扫第'+(i+1)+'处灰尘');b.append(picture('dust'));b.onclick=()=>{roomHearts(b,3);b.remove();if(dust.childElementCount===0){saved.clean++;store();roomNote('打扫完成！宝宝屋变得干干净净啦 ♡');toast('star','小屋闪闪发亮！')}else roomNote('还有 '+dust.childElementCount+' 处灰尘，慢慢来。')};dust.append(b)});roomNote('扫把准备好啦！点木地板上的三处灰尘。')}
 cupboard.onclick=()=>{render(0);showRoomDialog(d)};
 el('pantry-close').onclick=()=>hideRoomDialog(d);d.addEventListener('click',e=>{if(e.target===d)hideRoomDialog(d)});
 el('snacks-tab').onclick=()=>render(0);el('chores-tab').onclick=()=>render(1);
@@ -1071,6 +1144,98 @@ cloud.onclick=()=>{let on=cloud.getAttribute('aria-pressed')!=='true';cloud.setA
  }
  function loop(now){requestAnimationFrame(loop);if(el('babyroom').hidden||document.hidden)return;if(now-last>95){last=now;paint(quiet.matches?0:now/1000)}}
  paint(0);requestAnimationFrame(loop)
+})();
+
+/* Star Match: layered tiles and seven-slot rack. The generator builds a verified legal removal order. */
+const TripleEngine=(()=>{
+ const sizeFor=[0,52,51,47];
+ const motifs=[
+  ['star','heart','bow','paw','pudding','cake'],
+  ['star','heart','bow','paw','pudding','cake','cupcake','cookie','soda','clown','puffer','jellypink'],
+  ['star','heart','bow','paw','pudding','cake','cupcake','cookie','soda','clown','puffer','jellypink','seastar','turtle','shrimp','jellyblue']
+ ];
+ function shuffle(arr,rng=Math.random){arr=arr.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+ function layout(level){const tiles=[],sz=sizeFor[level];let id=0;
+  function layer(z,c,r,x,y,d){for(let j=0;j<r;j++)for(let i=0;i<c;i++)tiles.push({id:id++,x:x+i*d,y:y+j*d,z,size:sz,type:'',rank:-1})}
+  if(level===1){layer(0,4,3,65,66,58);layer(1,3,2,94,95,58)}
+  else if(level===2){layer(0,5,4,42,45,57);layer(1,4,4,70,73,57);layer(2,3,4,99,45,57)}
+  else{layer(0,6,5,32,36,49);layer(1,5,4,56,60,49);layer(2,5,4,38,44,49);layer(3,4,5,81,29,49)}
+  return tiles
+ }
+ function covers(high,low){return high.z>low.z&&high.x<low.x+low.size&&high.x+high.size>low.x&&high.y<low.y+low.size&&high.y+high.size>low.y}
+ function available(tiles){return tiles.filter(t=>!tiles.some(a=>covers(a,t)))}
+ function removalOrder(tiles,rng=Math.random){let rem=tiles.slice(),order=[];while(rem.length){let top=available(rem);if(!top.length)throw Error('invalid coverage graph');let chosen=top[Math.floor(rng()*top.length)];order.push(chosen.id);rem=rem.filter(t=>t.id!==chosen.id)}return order}
+ function counts(list){const out={};for(let t of list)out[t]=(out[t]||0)+1;return out}
+ function clearTriple(rack,type){if(rack.filter(x=>x===type).length>=3)return rack.filter(x=>x!==type);return rack}
+ // Simulate all generated paths and keep every intermediate rack under 7 after eliminating.
+ function pathFits(seq,tray=[]){let rack=tray.slice();for(let v of seq){rack.push(v);rack=clearTriple(rack,v);if(rack.length>=7)return false}return rack.length===0}
+ function packGroups(groups,level,rng){let seq=[];let width=level===1?1:level===2?2:3;groups=shuffle(groups,rng);
+  while(groups.length){const batch=groups.splice(0,width),types=batch.flatMap(v=>[v,v,v]);let best=null;
+   for(let k=0;k<80;k++){let x=shuffle(types,rng);if(pathFits(x)){best=x;break}}
+   seq.push(...(best||types))
+  }return seq}
+ function createLevel(level,rng=Math.random){if(![1,2,3].includes(level))level=1;const tiles=layout(level),order=removalOrder(tiles,rng),groupCount=tiles.length/3,pool=motifs[level-1];let groups=Array.from({length:groupCount},(_,i)=>pool[i%pool.length]);let types=packGroups(groups,level,rng);if(!pathFits(types))throw Error('generator produced unsolvable path');
+  const map=new Map(order.map((id,i)=>[id,i]));return tiles.map(t=>({...t,type:types[map.get(t.id)],rank:map.get(t.id)}))
+ }
+ function take(tiles,tray,id){const t=tiles.find(x=>x.id===id);if(!t||!available(tiles).some(x=>x.id===id))return {ok:false}
+  const rack=tray.slice();let match=rack.indexOf(t.type);if(match<0)rack.push(t.type);else{let i=match;while(i+1<rack.length&&rack[i+1]===t.type)i++;rack.splice(i+1,0,t.type)}
+  const newTray=clearTriple(rack,t.type),remain=tiles.filter(x=>x.id!==id);return {ok:true,type:t.type,tiles:remain,tray:newTray,displayRack:rack,matched:rack.length!==newTray.length,fail:newTray.length>=7,win:!remain.length&&!newTray.length}
+ }
+ function reshuffle(tiles,tray,level,rng=Math.random){const pool=counts(tiles.map(t=>t.type)),current=counts(tray),lead=[];
+  // Clear partial triples first, starting with pairs. If a 6-unique rack is already doomed, don't waste a shuffle.
+  for(const type of Object.keys(current).sort((a,b)=>current[b]-current[a])){const need=3-current[type];if((pool[type]||0)<need)return null;for(let i=0;i<need;i++)lead.push(type);pool[type]-=need}
+  const groups=[];for(const [type,n] of Object.entries(pool)){if(n%3!==0)return null;for(let i=0;i<n/3;i++)groups.push(type)}
+  const seq=[...lead,...packGroups(groups,level,rng)];if(!pathFits(seq,tray))return null;
+  const order=removalOrder(tiles,rng),map=new Map(order.map((id,i)=>[id,i]));return tiles.map(t=>({...t,type:seq[map.get(t.id)],rank:map.get(t.id)}))
+ }
+ function hint(tiles,tray){const top=available(tiles),rack=counts(tray),tops=counts(top.map(t=>t.type));return top.slice().sort((a,b)=>(rack[b.type]||0)-(rack[a.type]||0)||(tops[b.type]||0)-(tops[a.type]||0)||a.rank-b.rank)[0]||null}
+ return {createLevel,available,covers,take,reshuffle,hint,pathFits,sizeFor,layout}
+})(); 
+if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
+
+(()=>{
+ const d=el('triple-game'), board=el('triple-board'), rack=el('triple-rack'), result=el('triple-result'), start=el('triple-start');
+ const iconMap={...window.pantryIcons,clown:window.livingAssets.clown0,puffer:window.livingAssets.puffer0,turtle:window.livingAssets.turtle0,shrimp:window.livingAssets.shrimp0,seastar:window.livingAssets.seastar0,jellypink:window.livingAssets.jellypink0,jellyblue:window.livingAssets.jellyblue0};
+ const names={star:'小星星',heart:'爱心',bow:'蝴蝶结',paw:'小猫爪',pudding:'布丁',cake:'草莓蛋糕',cupcake:'杯子蛋糕',cookie:'曲奇',soda:'星空汽水',clown:'小丑鱼',puffer:'河豚',turtle:'海龟',shrimp:'小虾',seastar:'海星',jellypink:'粉水母',jellyblue:'蓝水母'};
+ const KEY='little-home-triple-v1';
+ let profile={unlocked:1,best:{},level:1,run:null};try{let p=JSON.parse(localStorage.getItem(KEY)||'null');if(p&&Number.isInteger(p.unlocked))profile={...profile,...p,unlocked:Math.max(1,Math.min(3,p.unlocked)),level:Math.max(1,Math.min(3,p.level||1))}}catch(_){}
+ let level=profile.level, tiles=[],tray=[],steps=0,toolsLeft={undo:3,shuffle:2,hint:3},history=[],busy=false,ended=false,hintId=null,tick=0;
+ function pic(type){const im=document.createElement('img');im.src=iconMap[type];im.alt=names[type]||type;im.draggable=false;return im}
+ function persist(){profile.level=level;profile.run={level,tiles,tray,steps,toolsLeft,history:history.slice(-12),ended};try{localStorage.setItem(KEY,JSON.stringify(profile))}catch(_){}}
+ function setNotice(text){el('triple-notice').textContent=text}
+ function init(l){++tick;level=l;tiles=TripleEngine.createLevel(level);tray=[];steps=0;toolsLeft={undo:3,shuffle:2,hint:3};history=[];busy=false;ended=false;hintId=null;result.hidden=true;start.hidden=true;render();setNotice('点开没有被压住的牌，三个相同图案就能消除。');persist()}
+ function restore(){const p=profile.run;if(!p||p.ended||!Array.isArray(p.tiles)||!p.tiles.length||!Array.isArray(p.tray)||p.tray.length>=7||!p.tiles.every(t=>iconMap[t.type]&&Number.isFinite(t.x)&&Number.isFinite(t.y)))return false;level=p.level;tiles=p.tiles;tray=p.tray;steps=p.steps||0;toolsLeft=p.toolsLeft||toolsLeft;history=Array.isArray(p.history)?p.history:[];ended=false;busy=false;hintId=null;render();return true}
+ function renderRack(contents=tray,matchedType=null){rack.replaceChildren(...Array.from({length:7},(_,i)=>{const cell=document.createElement('div');cell.className='rack-cell';cell.setAttribute('aria-label',contents[i]?names[contents[i]]:'空卡槽');if(contents[i])cell.append(pic(contents[i]));if(matchedType&&contents[i]===matchedType)cell.classList.add('vanish');return cell}));rack.classList.toggle('warn',tray.length===5);rack.classList.toggle('danger',tray.length===6)}
+ function render(){const open=new Set(TripleEngine.available(tiles).map(t=>t.id));board.replaceChildren(...tiles.map(t=>{const b=document.createElement('button');b.type='button';b.className='triple-tile'+(open.has(t.id)?'':' covered')+(hintId===t.id?' hinted':'');b.style.cssText='--x:'+t.x/360*100+'%;--y:'+t.y/320*100+'%;--w:'+t.size/360*100+'%;--h:'+t.size/320*100+'%;z-index:'+(t.z+1);b.setAttribute('aria-label',names[t.type]+(open.has(t.id)?' 可选择':' 被遮挡'));b.dataset.tile=String(t.id);b.dataset.rank=String(t.rank);b.dataset.kind=t.type;b.setAttribute('aria-disabled',String(!open.has(t.id)));b.append(pic(t.type));b.onclick=()=>choose(t.id,b);return b}));
+  renderRack();el('triple-level').textContent='第 '+level+' 关';el('triple-left').textContent='剩余 '+tiles.length;el('triple-steps').textContent='步数 '+steps;el('triple-best').textContent=profile.best[level]?'最佳 '+profile.best[level]+' 步':'最佳 —';
+  el('stage-name').textContent=['','暖暖小试','甜品派对','星空大挑战'][level];
+  for(const [id,key] of [['triple-undo','undo'],['triple-shuffle','shuffle'],['triple-hint','hint']]){const b=el(id);b.querySelector('b').textContent=toolsLeft[key];b.disabled=busy||ended||toolsLeft[key]<=0||(key==='undo'&&!history.length)}
+ }
+ function fly(tile,kind){if(quiet.matches)return;const from=tile.getBoundingClientRect(),to=rack.children[Math.min(tray.length,6)].getBoundingClientRect();const ghost=document.createElement('div');ghost.className='triple-fly';ghost.append(pic(kind));ghost.style.cssText='left:'+from.left+'px;top:'+from.top+'px;width:'+from.width+'px;height:'+from.height+'px';d.append(ghost);try{let a=ghost.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale(.72)',opacity:.7}],{duration:230,easing:'ease-in-out',fill:'forwards'});a.onfinish=()=>ghost.remove()}catch(_){setTimeout(()=>ghost.remove(),240)}}
+ function sparkle(){if(quiet.matches)return;const layer=el('triple-sparkles');for(let i=0;i<9;i++){const dot=document.createElement('i');dot.style.setProperty('--dx',((i-4)*34)+'px');dot.style.setProperty('--dy',(-35-Math.random()*100)+'px');dot.style.animationDelay=(i*.025)+'s';layer.append(dot);setTimeout(()=>dot.remove(),900)}}
+ function choose(id,button){if(busy||ended)return;const old=tiles.find(t=>t.id===id);if(!old)return;const next=TripleEngine.take(tiles,tray,id);if(!next.ok){setNotice('这张牌还压在下面，先收走上面的牌哦。');button.classList.add('blocked-tap');setTimeout(()=>button.classList.remove('blocked-tap'),220);return}
+  busy=true;hintId=null;history.push({tiles:tiles.slice(),tray:tray.slice()});if(history.length>12)history.shift();steps++;fly(button,old.type);
+  tiles=next.tiles;tray=next.tray;render();if(next.matched){renderRack(next.displayRack,next.type);sparkle();setNotice('三张 '+names[next.type]+' 消除成功！✦')}else if(tray.length>=6)setNotice('只剩最后一个空格！优先找能凑成三个的图案。');else if(tray.length===5)setNotice('还剩两个空格，慢慢找成组图案。');else setNotice('找到更多一样的小物吧。');
+  const token=++tick;setTimeout(()=>{if(token!==tick)return;busy=false;render();if(next.win)finish(true);else if(next.fail)finish(false);persist()},quiet.matches?0:next.matched?280:160);
+ }
+ function finish(win){ended=true;busy=false;hintId=null;
+  if(win){const old=profile.best[level]||Infinity;profile.best[level]=Math.min(old,steps);profile.unlocked=Math.max(profile.unlocked,Math.min(3,level+1));sparkle();el('triple-result-title').textContent=level===3?'星空大挑战全部通关！':'第 '+level+' 关通关啦！';el('triple-result-text').textContent='用了 '+steps+' 步 · 最佳 '+profile.best[level]+' 步。给小雯一颗闪亮的星星。';el('triple-next').hidden=level===3;el('triple-result-symbol').replaceChildren(pic('star'));roomNote('小雯收获了一颗消消乐小星星 ♡')}
+  else{el('triple-result-title').textContent='卡槽装满啦';el('triple-result-text').textContent='七格都占满了，没有凑成一组三消。没关系，再试一次！';el('triple-next').hidden=true;el('triple-result-symbol').replaceChildren(pic('heart'))}
+  result.hidden=false;render();persist()
+ }
+ function openHome(){showRoomDialog(d);start.hidden=false;result.hidden=true;el('triple-start-label').textContent='已解锁 '+profile.unlocked+'/3 关';el('triple-continue').hidden=!profile.run||profile.run.ended||!profile.run.tiles?.length;
+  el('triple-level-select').replaceChildren(...[1,2,3].map(l=>{const b=document.createElement('button');b.className='level-choice';b.type='button';b.disabled=l>profile.unlocked;b.textContent=['','1 暖暖小试','2 甜品派对','3 星空挑战'][l]+(l>profile.unlocked?' · 未解锁':'');b.onclick=()=>init(l);return b}));updateAudio()
+ }
+ function updateAudio(){el('triple-music').textContent=tune.paused?'♫ 音乐关':'♫ 音乐开';el('triple-music').setAttribute('aria-pressed',String(!tune.paused))}
+ el('triple-music').onclick=()=>{el('music-toggle').click();setTimeout(updateAudio,200)};
+ tune.addEventListener('play',updateAudio);tune.addEventListener('pause',updateAudio);
+ el('room-triple').onclick=openHome;el('triple-close').onclick=()=>{hideRoomDialog(d);roomNote('消消乐随时都能回来继续玩。')};
+ el('triple-continue').onclick=()=>{if(restore()){start.hidden=true;result.hidden=true;setNotice('继续刚才的小挑战吧。')}else init(profile.level)};
+ el('triple-retry').onclick=()=>{++tick;init(level)};el('triple-next').onclick=()=>{++tick;init(Math.min(3,level+1))};el('triple-first').onclick=()=>{++tick;init(1)};el('triple-menu').onclick=openHome;
+ el('triple-undo').onclick=()=>{if(busy||ended||!history.length||!toolsLeft.undo)return;const a=history.pop();tiles=a.tiles;tray=a.tray;toolsLeft.undo--;hintId=null;steps++;render();persist();setNotice('撤回上一张牌，重新想想。')};
+ el('triple-shuffle').onclick=()=>{if(busy||ended||!toolsLeft.shuffle)return;const s=TripleEngine.reshuffle(tiles,tray,level);if(!s){setNotice('卡槽太满，先撤回一张牌更稳妥。');return}tiles=s;history=[];toolsLeft.shuffle--;hintId=null;render();persist();setNotice('牌已经重新安排好了，新的机会！')};
+ el('triple-hint').onclick=()=>{if(busy||ended||!toolsLeft.hint)return;const a=TripleEngine.hint(tiles,tray);if(!a)return;toolsLeft.hint--;hintId=a.id;render();persist();setNotice('看看亮起的 '+names[a.type]+'，这张可以收走。')};
+ if(profile.run&&!profile.run.ended)restore();
 })();
 
 </script></body>
