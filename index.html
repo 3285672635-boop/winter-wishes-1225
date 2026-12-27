@@ -8039,54 +8039,85 @@ window.babyHousePhysics=window.BabyHouseFurniturePhysics.mount(window.Matter,doc
   }
  }
  class Peer extends E{
-  constructor(derived,role,{mqttClient=rootMqtt(),protocol=rootProtocol(),url='wss://broker.emqx.io:8084/mqtt'}={}){
-   super();this.derived=derived;this.role=role;this.protocol=protocol;this.remoteId=derived.id(protocol.other(role));this.id=derived.id(role);this.url=url;this.mqtt=mqttClient;this.destroyed=false;this.disconnected=true;this.connection=null;this.ready=false;this.seen=new Set();this.sendQueue=Promise.resolve();this.recvQueue=Promise.resolve();this.started=false;
-   this.init();
+  constructor(derived,role,{mqttClient=rootMqtt(),protocol=rootProtocol(),url}={}){
+   super();this.derived=derived;this.role=role;this.protocol=protocol;this.remoteId=derived.id(protocol.other(role));this.id=derived.id(role);this.mqtt=mqttClient;
+   // V159: discover over both verified secure endpoints; lock each data channel to the shared route that answered.
+   // The primary and wire format are unchanged, so V158 peers continue to work when the primary is reachable.
+   this.urls=url?[url]:['wss://broker.emqx.io:8084/mqtt','wss://broker-cn.emqx.io:8084/mqtt'];this.routes=[];this.destroyed=false;this.disconnected=true;this.connection=null;this.ready=false;
+   this.seen=new Set();this.sendQueue=Promise.resolve();this.recvQueue=Promise.resolve();this.started=false;this.init();
   }
   async init(){
-   try{this.crypt=await derive(this.derived.key);if(this.destroyed)return;this.ownTopic=this.crypt.topic+'/'+(this.role==='qiqi'?'a':'b');this.otherTopic=this.crypt.topic+'/'+(this.role==='qiqi'?'b':'a');
-    const c=this.mqtt.connect(this.url,{clientId:'bh-'+randomId().slice(0,20),clean:true,protocolVersion:4,keepalive:20,connectTimeout:12000,reconnectPeriod:3000,queueQoSZero:false,resubscribe:false});
-    this.client=c;c.on('connect',()=>{if(this.destroyed)return;c.subscribe(this.otherTopic,{qos:1},err=>{if(this.destroyed)return;if(err){this.emit('error',{type:'network'});return}this.ready=true;this.disconnected=false;this.emit('open',this.id)})});
-    c.on('message',(topic,payload)=>{if(this.destroyed||this.closing||topic!==this.otherTopic)return;const raw=payload.toString();if(raw.length>3200)return;this.recvQueue=this.recvQueue.then(()=>this.receive(raw)).catch(()=>{})});
-    c.on('error',()=>{if(!this.destroyed)this.emit('error',{type:'network'})});
-    c.on('close',()=>{if(this.destroyed)return;const had=this.ready;this.ready=false;this.disconnected=true;if(this.connection)this.connection.close(true);if(had)this.emit('disconnected')});
+   try{
+    this.crypt=await derive(this.derived.key);if(this.destroyed||this.closing)return;this.ownTopic=this.crypt.topic+'/'+(this.role==='qiqi'?'a':'b');this.otherTopic=this.crypt.topic+'/'+(this.role==='qiqi'?'b':'a');
+    for(const url of this.urls)try{this.openRoute(url)}catch(_){}
+    if(!this.routes.length){this.emit('error',{type:'network'});this.destroy()}
    }catch(_){if(!this.destroyed){this.emit('error',{type:'network'});this.destroy()}}
   }
-  reconnect(){if(!this.destroyed&&this.client&&!this.client.connected&&!this.client.reconnecting)try{this.client.reconnect()}catch(_){}}
+  openRoute(url){
+   const c=this.mqtt.connect(url,{clientId:'bh-'+randomId().slice(0,20),clean:true,protocolVersion:4,keepalive:20,connectTimeout:12000,reconnectPeriod:3000,queueQoSZero:false,resubscribe:false});
+   const r={url,client:c,ready:false,generation:0};this.routes.push(r);
+   c.on('connect',()=>{
+    if(this.destroyed||this.closing)return;
+    const gen=++r.generation;
+    c.subscribe(this.otherTopic,{qos:1},(err,granted)=>{
+     if(this.destroyed||this.closing||gen!==r.generation||!c.connected)return;
+     if(err||!Array.isArray(granted)||!granted.length||granted.some(g=>g.qos>=128)){if(!this.ready)this.emit('error',{type:'network'});try{c.reconnect()}catch(_){}return}
+     const had=this.ready;r.ready=true;this.ready=true;this.disconnected=false;if(!had)this.emit('open',this.id);
+    });
+   });
+   c.on('message',(topic,payload)=>{if(this.destroyed||this.closing||!r.ready||topic!==this.otherTopic)return;const raw=payload.toString();if(raw.length>3200)return;this.recvQueue=this.recvQueue.then(()=>this.receive(raw,r)).catch(()=>{})});
+   c.on('error',()=>{if(!this.destroyed&&!this.closing&&!this.ready)this.emit('error',{type:'network'})});
+   c.on('close',()=>{
+    if(this.destroyed||this.closing)return;
+    const had=this.ready; r.generation++;r.ready=false;this.ready=this.routes.some(e=>e.ready&&e.client.connected);this.disconnected=!this.ready;
+    if(this.connection&&(!this.ready||this.connection.route===r))this.connection.close(true);
+    if(had&&!this.ready)this.emit('disconnected');
+   });
+  }
+  reconnect(){if(!this.destroyed&&!this.closing)for(const r of this.routes)if(!r.client.connected&&!r.client.reconnecting)try{r.client.reconnect()}catch(_){}}
   connect(id){
-   if(this.destroyed||!this.ready||id!==this.remoteId||this.connection)return null;
-   const d=new Data(this,randomId(),true);this.connection=d;
-   const offer=()=>{if(!d.closed&&!d.open)this.publish('offer',d.cid)};
-   offer();d.timer=setInterval(offer,1800);return d;
+   if(this.destroyed||this.closing||!this.ready||id!==this.remoteId||this.connection)return null;
+   const d=new Data(this,randomId(),true);d.route=null;this.connection=d;
+   const offer=()=>{if(!d.closed&&!d.open)this.publish('offer',d.cid)};offer();d.timer=setInterval(offer,1800);return d;
   }
   publish(kind,cid,payload){
-   const client=this.client,crypt=this.crypt,topic=this.ownTopic;if(!this.ready||this.destroyed||this.closing||!client?.connected||!crypt)return;
+   const crypt=this.crypt,topic=this.ownTopic,d=this.connection;
+   if(!this.ready||this.destroyed||this.closing||!crypt||!d||d.cid!==cid)return;
+   const routes=kind==='offer'?this.routes.filter(r=>r.ready&&r.client.connected):d.route?[d.route]:[];
    const envelope={kind,cid,id:randomId(),at:Date.now()};if(kind==='data'){const m=this.protocol.parse(payload);if(!m)return;envelope.payload=m}
    this.sendQueue=this.sendQueue.then(async()=>{
-    const encrypted=await seal(crypt.key,topic,envelope);
-    if(!this.destroyed&&this.ready&&client.connected)client.publish(topic,encrypted,{qos:1,retain:false});
+    // A route-specific offer/answer prevents aliases of the same cluster from selecting different paths.
+    for(const r of routes)if(!this.destroyed&&r.ready&&r.client.connected)try{
+     const packet=(kind==='offer'||kind==='answer')?{...envelope,id:randomId(),via:r.url}:envelope;
+     const encrypted=await seal(crypt.key,topic,packet);if(!this.destroyed&&r.ready&&r.client.connected)r.client.publish(topic,encrypted,{qos:1,retain:false});
+    }catch(_){}
    }).catch(()=>{});
   }
-  async receive(raw){
-   const x=await unseal(this.crypt.key,this.otherTopic,raw);if(!x||this.destroyed||this.closing||!this.ready||this.seen.has(x.id))return;
-   this.seen.add(x.id);if(this.seen.size>256)this.seen.delete(this.seen.values().next().value);
+  async receive(raw,r){
+   const x=await unseal(this.crypt.key,this.otherTopic,raw);if(!x||this.destroyed||this.closing||!r.ready||!r.client.connected||this.seen.has(x.id))return;
+   // Legacy V158 handshakes without a route marker belong to the original primary endpoint.
+   if((x.kind==='offer'||x.kind==='answer')&&(x.via||'wss://broker.emqx.io:8084/mqtt')!==r.url)return;
    let d=this.connection;
+   // Ignore packets from an alternate path once a concrete route is selected. Do not consume their replay IDs.
+   if(d&&d.route&&d.route!==r)return;
    if(x.kind==='offer'&&this.role==='xiaowen'){
     if(d&&d.cid!==x.cid)return;
-    if(!d){d=new Data(this,x.cid,false);this.connection=d;this.emit('connection',d)}
-    if(d.closed)return;this.publish('answer',d.cid);d.begin();return
+    if(!d){d=new Data(this,x.cid,false);d.route=r;this.connection=d;this.emit('connection',d)}
+    if(d.closed)return;
+    this.remember(x.id);this.publish('answer',d.cid);d.begin();return;
    }
    if(!d||d.closed||d.cid!==x.cid)return;
-   if(x.kind==='answer'&&d.initiator)d.begin();
-   else if(x.kind==='data'&&d.open){const m=this.protocol.parse(x.payload);if(m)d.emit('data',m)}
-   else if(x.kind==='close')d.close(true)
+   if(x.kind==='answer'&&d.initiator){d.route=r;this.remember(x.id);d.begin();return}
+   if(!d.route||!d.open)return;
+   this.remember(x.id);
+   if(x.kind==='data'){const m=this.protocol.parse(x.payload);if(m)d.emit('data',m)}
+   else if(x.kind==='close')d.close(true);
   }
+  remember(id){this.seen.add(id);if(this.seen.size>256)this.seen.delete(this.seen.values().next().value)}
   destroy(){
-   if(this.destroyed||this.closing)return;this.closing=true;this.disconnected=true;
-   if(this.connection)this.connection.close(true);
-   // Flush the already queued encrypted bye briefly, then close regardless.
-   let finished=false;const finish=()=>{if(finished)return;finished=true;this.destroyed=true;this.ready=false;try{this.client?.end(false)}catch(_){}this.emit('close')};
-   this.sendQueue.then(finish,finish);setTimeout(finish,350)
+   if(this.destroyed||this.closing)return;this.closing=true;this.disconnected=true;if(this.connection)this.connection.close(true);
+   let finished=false;const finish=()=>{if(finished)return;finished=true;this.destroyed=true;this.ready=false;for(const r of this.routes)try{r.client.end(false)}catch(_){}this.emit('close')};
+   this.sendQueue.then(finish,finish);setTimeout(finish,350);
   }
  }
  function rootMqtt(){return typeof globalThis!=='undefined'&&globalThis.mqtt}
