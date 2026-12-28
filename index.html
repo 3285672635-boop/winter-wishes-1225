@@ -4771,6 +4771,7 @@ function syncRoomMusic(){roomMusic.textContent=tune.paused?'♪ 音乐盒':'♪ 
 function leaveRoom(){room.hidden=true;farm.inert=false;farm.removeAttribute('aria-hidden');restart();houseEnter.focus({preventScroll:true});}
 function enterRoom(){room.hidden=false;farm.inert=true;farm.setAttribute('aria-hidden','true');restart();roomNote('欢迎回家，小雯宝宝。今晚这里永远是暖暖的。');roomExit.focus({preventScroll:true});syncRoomMusic();}
 houseEnter.addEventListener('click',enterRoom);roomExit.addEventListener('click',leaveRoom);
+if(new URLSearchParams(location.search).get('from')==='candy'){window.addEventListener('DOMContentLoaded',()=>{if(room.hidden)enterRoom();const u=new URL(location.href);u.searchParams.delete('from');history.replaceState(history.state,'',u.href)},{once:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!e.isComposing&&e.keyCode!==229&&!e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false])')&&!room.hidden&&!document.querySelector('dialog[open]')){e.preventDefault();leaveRoom()}});
 roomMusic.addEventListener('click',()=>{updateMusicBox();showRoomDialog(el('music-box'))});
 tune.addEventListener('playing',syncRoomMusic);tune.addEventListener('pause',syncRoomMusic);
