@@ -3178,6 +3178,11 @@ body:has(dialog[open]) [data-v128-prop=cotton] .cotton-plush-affection::after{an
  border-radius:4px!important
 }
 #triple-game #triple-rack.warn .rack-cell:last-child,#triple-game #triple-rack.danger .rack-cell:last-child,#triple-game #triple-rack.warn .rack-cell:nth-last-child(2){outline:2px solid #b76642!important;outline-offset:-2px!important}
+</style><style id="starQ03Style">
+html:not([data-star-q03="A"]) #triple-game #triple-rack .rack-cell.q03-in-flight{outline:none!important;background:linear-gradient(#ac8965,#c5a17d)!important;box-shadow:inset 0 2px #825e46b0,inset 0 -1px #f0d8b8!important}
+html:not([data-star-q03="A"]) #triple-game #triple-rack .rack-cell.q03-in-flight img{visibility:hidden!important}
+#triple-game .q03-carry{transform-origin:50% 50%!important;pointer-events:none!important}
+#triple-game .q03-fragment{position:absolute;width:5px;height:4px;pointer-events:none;box-shadow:inset 0 1px #fff7e2c9;clip-path:polygon(0 0,100% 0,75% 100%,0 70%);z-index:3}
 </style></head>
 <body>
   <main id="farm" aria-label="奇奇和小雯的圣诞农场">
@@ -5920,7 +5925,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  }catch(_){}}
  // Land is a minor, optional accent. At most one pending short accent, never delay a match.
  function cancelStarLand(){for(const t of starAudio.pending)clearTimeout(t);starAudio.pending.clear()}
- function scheduleStarLand(){if(!sfxOn||document.hidden||!d.open||sfxStyle==='classic')return;cancelStarLand();const t=setTimeout(()=>{starAudio.pending.delete(t);if(d.open&&!document.hidden&&start.hidden&&result.hidden&&book.hidden&&farmPanel.hidden)effect('land')},65);starAudio.pending.add(t)}
+ function scheduleStarLand(delay=65){if(!sfxOn||document.hidden||!d.open||sfxStyle==='classic')return;cancelStarLand();const t=setTimeout(()=>{starAudio.pending.delete(t);if(d.open&&!document.hidden&&start.hidden&&result.hidden&&book.hidden&&farmPanel.hidden)effect('land')},delay);starAudio.pending.add(t)}
 
  d.addEventListener('close',()=>stopStarAudio());document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStarAudio()});window.addEventListener('pagehide',()=>stopStarAudio());
 
@@ -6049,7 +6054,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TripleEngine;
  function starReconcile(next){for(const [a,x] of starMotion.targets){if(x.slot!==undefined&&next.tray[x.slot]!==x.kind){try{a.cancel()}catch(_){};starMotion.targets.delete(a)}}}
 
  function starVisible(){return d.open&&!document.hidden&&!quiet.matches&&start.hidden&&result.hidden&&book.hidden&&farmPanel.hidden}
- function starStop(){starMotion.generation++;for(const a of starMotion.animations)try{a.cancel()}catch(_){};starMotion.animations.clear();starMotion.targets.clear();for(const n of starMotion.nodes)n.remove();starMotion.nodes.clear();for(const t of starMotion.timers)clearTimeout(t);starMotion.timers.clear()}
+ function starStop(){q03Clear();starMotion.generation++;for(const a of starMotion.animations)try{a.cancel()}catch(_){};starMotion.animations.clear();starMotion.targets.clear();for(const n of starMotion.nodes)n.remove();starMotion.nodes.clear();for(const t of starMotion.timers)clearTimeout(t);starMotion.timers.clear()}
  function acquireStarGhost(kind,cls){const g=starMotion.ghosts.pop()||document.createElement('div');g.className=cls;g.style.cssText='';syncTileImage(g,kind);starMotion.ghostLive.add(g);return g}
  function releaseStarGhost(g){if(!starMotion.ghostLive.delete(g))return;g.remove();if(starMotion.ghosts.length<12)starMotion.ghosts.push(g)}
  function starAnimate(n,frames,options,remove=false){
@@ -6683,6 +6688,79 @@ function setCardStyle(node,type){const k=mapped(type),s=SpriteReadability.style(
   }
  }
  
+ /* Q03: visual projection of committed rack. Logical rack remains synchronous. */
+ const q03=()=>document.documentElement.dataset.starQ03!=='A';
+ const q03Moving=new Map(); 
+ function q03Clear(){
+  for(const [i,v] of Array.from(q03Moving)){try{v.a.cancel()}catch(_){};v.cell?.classList.remove('q03-in-flight')}
+  q03Moving.clear();
+  for(const c of rack.children)c.classList.remove('q03-in-flight')
+ }
+ function q03Capture(tile,prior){
+  if(!starVisible())return null;
+  const box=d.getBoundingClientRect(),rects=Array.from(rack.children,c=>c.getBoundingClientRect());
+  const origins=prior.map((kind,i)=>({kind,i,used:false,rect:q03Moving.get(i)?.ghost?.getBoundingClientRect()||rects[i]}));
+  const from=tile.getBoundingClientRect();q03Clear();return {box,rects,origins,from}
+ }
+ function q03Project(next,type,slot,m){
+  if(!m||!starVisible())return false;
+  const {box:br,rects,origins,from}=m;const target=rects[slot];if(!target)return false;
+  const visual=next.displayRack.map((kind,i)=>{
+   if(i===slot)return {kind,rect:from,added:true,display:i};
+   const v=origins.find(x=>!x.used&&x.kind===kind);if(v)v.used=true;
+   return {kind,rect:v?.rect||rects[i],old:v?.i,display:i}
+  });
+  const matching=next.matched,settleMs=140,active=visual.filter(v=>matching&&v.kind===type);
+  let afterIndex=0,flightMade=false;
+  for(const v of visual){
+   const crushed=matching&&v.kind===type;
+   const end=crushed?rects[v.display]:rects[afterIndex];
+   const cell=crushed?null:rack.children[afterIndex++];if(!end||!v.rect)continue;
+   const x=v.rect.left-br.left,y=v.rect.top-br.top,w=v.rect.width,h=v.rect.height;
+   const dx=end.left+end.width/2-v.rect.left-w/2,dy=end.top+end.height/2-v.rect.top-h/2,sx=end.width/Math.max(w,1),sy=end.height/Math.max(h,1);
+   if(!crushed&&!v.added&&Math.abs(dx)<.5&&Math.abs(dy)<.5&&Math.abs(sx-1)<.01)continue;
+   if(starMotion.animations.size>=13)continue;
+   const ghost=acquireStarGhost(v.kind,crushed?'triple-match-ghost q03-carry':'triple-fly cozy-fly q03-carry');
+   ghost.style.cssText+=';left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';fx.append(ghost);
+   const t=(a,b,c,e)=>'translate3d('+a+'px,'+b+'px,0) scale('+c+','+e+')';
+   let frames,ms;
+   if(crushed){
+    ms=290; frames=[
+     {transform:t(0,0,v.added?1.02:1,v.added?.94:1),opacity:1,offset:0},
+     {transform:t(dx*.28,dy*.28-(v.added?8:0),1,1),opacity:1,offset:.17},
+     {transform:t(dx,dy,sx*1.06,sy*.91),opacity:1,offset:140/ms},
+     {transform:t(dx,dy,sx*.95,sy*1.04),opacity:1,offset:178/ms},
+     {transform:t(dx,dy,sx*.64,sy*.64),opacity:1,offset:207/ms},
+     {transform:t(dx,dy,sx*.13,sy*.13),opacity:0,offset:1}];
+   }else{
+    ms=v.added?175:135;
+    frames=[{transform:t(0,0,1,1),opacity:1,offset:0},{transform:t(dx*.32,dy*.32-(v.added?8:0),1,1),opacity:1,offset:.24},{transform:t(dx,dy,sx*1.045,sy*.94),opacity:1,offset:.78},{transform:t(dx,dy,sx,sy),opacity:1,offset:1}];
+   }
+   const a=starAnimate(ghost,frames,{duration:ms,easing:'linear',fill:'forwards'},true);
+   if(!a){releaseStarGhost(ghost);continue}
+   if(v.added)flightMade=true;
+   if(cell){
+    const index=afterIndex-1;cell.classList.add('q03-in-flight');q03Moving.set(index,{a,ghost,cell});
+    const done=a.onfinish,clean=()=>{done();if(q03Moving.get(index)?.a===a){q03Moving.delete(index);cell.classList.remove('q03-in-flight')}};
+    a.onfinish=a.oncancel=clean
+   }
+  }
+  if(matching&&flightMade){
+   // Three cards hit together; one material scatter shared across the match.
+   starLater(()=>{for(const v of active){
+    if(starMotion.animations.size>=15)break;
+    const r=rects[v.display];for(let j=0;j<2;j++){
+     if(starMotion.animations.size>=15)break;const p=starMotion.particles.pop()||document.createElement('i');
+     p.className='q03-fragment';const accent=SpriteReadability.style(mapped(v.kind)).color||'#e5c48f';
+     p.style.cssText='left:'+(r.left-br.left+r.width/2)+'px;top:'+(r.top-br.top+r.height/2)+'px;background:'+accent;fx.append(p);
+     const spread=(j?1:-1)*(10+(v.display%3)*4),a=starAnimate(p,[{transform:'translate3d(0,0,0) rotate(0deg)',opacity:1},{transform:'translate3d('+spread+'px,-9px,0) rotate(55deg)',opacity:1,offset:.35},{transform:'translate3d('+(spread*1.4)+'px,13px,0) rotate(115deg)',opacity:0}],{duration:230,easing:'cubic-bezier(.16,.52,.52,1)'},true);
+     if(!a)p.remove();else{const done=a.onfinish;let closed=false;a.onfinish=a.oncancel=()=>{if(closed)return;closed=true;done();if(starMotion.particles.length<10)starMotion.particles.push(p)}}
+    }
+   }},205)
+  }
+  return flightMade;
+ }
+
  function sparkle(){particleBurst([board],true)}
  let pendingSettlement=null;
  window.addEventListener('pagehide',()=>pendingSettlement?.());
@@ -6690,19 +6768,25 @@ function setCardStyle(node,type){const k=mapped(type),s=SpriteReadability.style(
  function choose(id,button,hapticEvent){if(!canAct())return;const old=tiles.find(t=>t.id===id);if(!old)return;enableAudio();const next=TripleEngine.take(tiles,tray,id);if(starQa)noteStarQa(next.ok?'accepted':next.reason==='BLOCKED'?'covered':'rejected');window.BabyHaptic?.fire(next.ok?(next.fail?'error':next.matched?'success':'tap'):'error',hapticEvent);if(!next.ok){effect('blocked');setNotice('这张牌被上层压住啦，先收走上面的牌。');button.classList.add('blocked-tap');setTimeout(()=>button.classList.remove('blocked-tap'),200);return}commitChoice(next,old.type,button)}
  function chooseStash(i,button,hapticEvent){if(!canAct())return;const next=TripleEngine.takeStash(tiles,tray,stash,i);if(starQa)noteStarQa(next.ok?'stash-accepted':'stash-rejected');window.BabyHaptic?.fire(next.ok?(next.fail?'error':next.matched?'success':'tap'):'error',hapticEvent);if(!next.ok)return;enableAudio();commitChoice(next,next.type,button)}
  function commitChoice(next,type,button){
-  starReconcile(next);cancelStarLand();hintId=null;const prior=tray.slice(),slot=next.displayRack.lastIndexOf(type),motion=captureStarMotion(button,slot,next.matched);history.push({tiles:tiles.slice(),tray:prior,stash:stash.slice(),mission:missionCopy(),score});if(history.length>12)history.shift();steps++;
+  if(!q03())starReconcile(next);cancelStarLand();hintId=null;const prior=tray.slice(),slot=next.displayRack.lastIndexOf(type),motion=q03()?q03Capture(button,prior):captureStarMotion(button,slot,next.matched);history.push({tiles:tiles.slice(),tray:prior,stash:stash.slice(),mission:missionCopy(),score});if(history.length>12)history.shift();steps++;
   effect('tap');
   tiles=next.tiles;tray=next.tray;if(next.stash)stash=next.stash;let points=0,orderHit=false;
-  if(next.matched){const now=performance.now();chain=now-lastMatch<6500?chain+1:1;lastMatch=now;points=(100+Math.min(chain-1,4)*20)*(TripleEngine.levels[level].reward?2:1);score+=points;effect('match'+Math.min(5,chain));
+  if(next.matched){const now=performance.now();chain=now-lastMatch<6500?chain+1:1;lastMatch=now;points=(100+Math.min(chain-1,4)*20)*(TripleEngine.levels[level].reward?2:1);score+=points;if(!q03()||!motion||(!next.tiles.length&&!(next.stash||stash).length)){effect('match'+Math.min(5,chain));}
    const target=mission&&mission.targets.includes(next.type)&&!mission.done.includes(next.type);
    if(target){mission={...mission,done:[...mission.done,next.type]};orderHit=true}
    setNotice(target?(mission.done.length===mission.targets.length?'✦ 订单完成！可补一次已用道具。':'✦ 订单 '+mission.done.length+'/'+mission.targets.length+'，再完成一个即可补道具！'):'三张 '+tileName(next.type)+' 消除成功！'+(chain>1?' 连消 ×'+chain:' ✦'))}
   else if(tray.length===6){effect('danger');setNotice('只剩最后一个空格！可以暂存几张，再慢慢找。')}else if(tray.length===5)setNotice('还剩两个空格，慢慢找成组图案。');else setNotice('找到更多一样的小物吧。');
   render();
-  fly(button,type,slot,motion);settleRack(prior,tray,next.type,next.matched);
-  if(next.matched){matchGhosts(next.displayRack,next.type,motion);popPraise(points,v138Combo(prior.length>=5?'绝境翻盘！':undefined,chain));particleBurst([rack.children[Math.min(6,slot)]]);if(orderHit)starPulse(el('triple-orders'))}
-  else scheduleStarLand();
-  if(tray.length===6)starPulse(rack.children[6],'warn');if(!tiles.length&&!tray.length&&!stash.length)finish(true);else if(next.fail)finish(false);else persist();
+  const projected=q03()?q03Project(next,type,slot,motion):false;
+  if(!q03()){fly(button,type,slot,motion);settleRack(prior,tray,next.type,next.matched)}
+  if(next.matched){
+   const cue='match'+Math.min(5,chain),label=v138Combo(prior.length>=5?'绝境翻盘！':undefined,chain);
+   if(q03()){
+    if(motion&&(next.tiles.length||(next.stash||stash).length)){if(projected){starLater(()=>{effect(cue);popPraise(points,label)},140)}else{effect(cue);popPraise(points,label)}}else popPraise(points,label);
+   }else{matchGhosts(next.displayRack,next.type,motion);popPraise(points,label);particleBurst([rack.children[Math.min(6,slot)]])}
+   if(orderHit)starPulse(el('triple-orders'))}
+  else scheduleStarLand(q03()&&projected?140:65);
+  if(tray.length===6)starPulse(rack.children[6],'warn');if(!tiles.length&&!tray.length&&!stash.length){if(q03())starStop();finish(true)}else if(next.fail){if(q03())starStop();finish(false)}else persist();
  }
  function starCanAssist(){return !dailyMode&&!starAssistUsed&&Number(starFailures[String(level)])>=2}
  function orderReward(){return ['hint','undo','shuffle'].find(k=>toolsLeft[k]<toolMax[k])||null}
