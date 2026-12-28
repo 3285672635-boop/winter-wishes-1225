@@ -1038,7 +1038,7 @@ root.BabyHaptic=api;
 #town nav strong{font-size:14px;white-space:nowrap}
 #buddy{width:66px;height:66px}
 @media(max-width:360px){.trial-nav #candyHome,.trial-nav #townLink{padding:5px 7px!important}.trial-nav #buddy{width:56px;height:56px}}
-</style><template id="shell6"><main><header class="trial-nav"><span>甜心花园 <small>独立试玩</small></span><button type="button" id="trial-settings" aria-label="音效及外观设置">设置</button></header><h1 class="v94-sr-only">糖果消消乐</h1>
+</style><style>#gift,#recover{display:none!important}</style><template id="shell6"><main><header class="trial-nav"><span>甜心花园 <small>独立试玩</small></span><button type="button" id="trial-settings" aria-label="音效及外观设置">设置</button></header><h1 class="v94-sr-only">糖果消消乐</h1>
 
 <div class="modes"><button class="mode" id="campaign" data-active="true">✦ 闯关</button><button class="mode" id="zen" data-active="true">☾ 无尽</button><button class="mode" id="goal" data-active="false" hidden aria-hidden="true">✧ 星光挑战</button><section id="campaign-panel" hidden aria-label="闯关进度"><button type="button" id="campaign-progress" aria-haspopup="dialog" aria-label="打开关卡地图">第1/10关 ▾</button></section></div><div class="scorebar"><div class="stat"><span id="v108-score-label">星光积分</span><strong id="score">0</strong></div><div class="stat v94-target" id="campaign-goals" aria-label="目标进度"></div><div class="stat"><span id="turn-label">交换步数</span><strong id="turns">0</strong></div><div class="stat"><span>最高连击</span><strong id="chain">—</strong></div></div>
 <section id="q-star-rail" class="q-star-rail" hidden><span>原分星轨</span><div class="q-track"><i class="q-fill" id="q-star-fill"></i><i class="q-marker">☆</i><i class="q-marker">☆</i><i class="q-marker">☆</i></div></section>
@@ -2793,8 +2793,8 @@ use(document,'visibilitychange',()=>{stop();if(!document.hidden&&town.hidden)idl
 use(window,'pagehide',stop);use(window,'pageshow',e=>{if(e.persisted&&town.hidden)idle()});idle();
 document.body.insertAdjacentHTML('beforeend','<div id="spark"></div><section id="town" hidden><canvas></canvas><nav><button id="townHome" class="sg-home" type="button" aria-label="返回宝宝屋">小屋</button><button id="back">返回</button><strong>奶油镇</strong><button id="book">图鉴</button></nav><footer><button id="lab">甜心花园</button><button id="go"></button></footer></section><section id="albumPanel" hidden><h2>小镇萌物图鉴</h2><div></div><button>返回</button></section>');
 const spark=$('#spark'),ledger='gift.berry.01';
-function book(){let e=$('#albumPanel');e.hidden=false;e.querySelector('div').innerHTML=localStorage.getItem(ledger)?pic('pose3')+'<h3>棉花糖伙伴 · 绵芽 · 已收藏</h3>':'<p>通关后开启礼盒，邀请第一位伙伴。</p>';e.querySelector('button').onclick=()=>e.hidden=true;
- if(!localStorage.getItem(ledger)&&Object.keys(trip.data.completed).length){
+function book(){let e=$('#albumPanel');e.hidden=false;e.querySelector('div').innerHTML=localStorage.getItem(ledger)?pic('pose3')+'<h3>棉花糖伙伴 · 绵芽 · 已收藏</h3>':'<p>更多萌物正在准备中。</p>';e.querySelector('button').onclick=()=>e.hidden=true;
+ if(false&&!localStorage.getItem(ledger)&&Object.keys(trip.data.completed).length){
  let box=e.querySelector('div');box.innerHTML='<h3>有一份通关礼盒等待领取</h3><button id="recover">领取礼盒</button>';
  $('#recover').onclick=()=>{claim();book()}}
 }
@@ -2903,20 +2903,26 @@ function shadow(x,y,w){
  p.addColorStop(0,'#743b2f88');p.addColorStop(.58,'#60395947');p.addColorStop(1,'#524b3800');oval(0,0,1,1,p);g.restore()
 }
 function vista(){
- const q=coast(cam),rise=H*.38;
+ const q=coast(cam), shift=0.018*Math.sin(cam/380);
+ const X=x=>W*(x+shift), Y=y=>H*y;
+ function band(color,points,base){
+  g.beginPath();g.moveTo(X(points[0][0]),Y(points[0][1]));
+  for(let i=1;i<points.length;i+=3)g.bezierCurveTo(X(points[i][0]),Y(points[i][1]),X(points[i+1][0]),Y(points[i+1][1]),X(points[i+2][0]),Y(points[i+2][1]));
+  g.lineTo(W*1.25,Y(base));g.lineTo(-W*.25,Y(base));g.closePath();g.fillStyle=color;g.fill()
+ }
  if(q<1){
  g.globalAlpha=1-q;
- stamp('far_hills',W*(.5+.03*Math.sin(cam/600)),rise-H*.035,W*1.25);
- stamp('mid_cottages',W*(.48+.045*Math.sin(cam/330)),rise+H*.049,W*1.17)}
+ band('#b9c9cb',[[-.21,.30],[-.08,.23],[.10,.216],[.24,.277],[.34,.235],[.42,.226],[.53,.27],[.66,.195],[.81,.223],[1.22,.269]],.405);
+ band('#e5c2c6',[[-.21,.34],[-.02,.294],[.14,.253],[.34,.31],[.48,.35],[.58,.268],[.77,.279],[.93,.277],[1.11,.29],[1.22,.33]],.415);
+ band('#f2d3a4',[[-.21,.355],[.03,.30],[.16,.315],[.35,.367],[.53,.332],[.66,.284],[.82,.328],[.99,.349],[1.12,.319],[1.22,.31]],.432);
+ band('#c4d9a4',[[-.21,.40],[.0,.341],[.20,.36],[.34,.401],[.48,.392],[.59,.355],[.76,.369],[.99,.354],[1.08,.411],[1.22,.391]],.445);
+ }
  if(q>0){
  g.globalAlpha=q;
- const surf=g.createLinearGradient(0,.215*H,0,rise+.053*H);
- for(let [t,col] of [[0,'#c9f2ff00'],[.22,'#c7edff'],[.32,'#fff8e2'],[.33,'#a6d7ec'],[.7,'#72c9cf'],[1,'#ffebcb']])surf.addColorStop(t,col)
- g.fillStyle=surf;g.fillRect(0,H*.215,W,H*.23);
- stamp('coast_far',W*(.52+.024*Math.sin(cam*.003)),H*.324,W*1.16)
- stamp('coast_mid',W*(.47+.042*Math.sin(cam*.006)),H*.423,W*1.2)
-  for(let i=0;i<26;i++)oval(W*((.318*i+T*.013)%1),H*(.34+(i%7)*.011),W*(.012+.012*Math.sin(i+T)),1,'#fff9eac0')
- for(let i=0;i<2;i++){let x=W*((.47*i+.004*T+.0002*cam)%1.35-.08),y=H*(.363+.016*i+.003*Math.sin(i+T));oval(x,y,W*.023,H*.0027,'#997098');g.beginPath();g.moveTo(x,y-4);g.lineTo(x,y-H*.029);g.lineTo(x+W*.019,y-5);g.fillStyle='#fff7ea';g.fill()}
+ band('#a9cfda',[[-.21,.26],[-.08,.193],[.1,.224],[.27,.28],[.43,.254],[.58,.23],[.7,.294],[.85,.225],[1.02,.235],[1.22,.26]],.376);
+ band('#d6e6dc',[[-.21,.315],[-.07,.233],[.12,.258],[.26,.315],[.4,.332],[.59,.278],[.71,.305],[.89,.27],[1.07,.285],[1.22,.313]],.414);
+ band('#f3ddbe',[[-.21,.347],[-.02,.30],[.16,.33],[.34,.375],[.55,.364],[.69,.295],[.84,.343],[1.02,.345],[1.12,.31],[1.22,.335]],.432);
+ for(let i=0;i<12;i++)oval(W*((.219*i+T*.013)%1),H*(.346+(i%4)*.014),W*(.010+.006*Math.sin(i+T)),1,'#fff9eac0')
  }
  g.globalAlpha=1;
 }
@@ -2986,7 +2992,7 @@ function draw(now){raf=0;
  let n=i+1,stars=trip.data.completed[n]?.stars||0,locked=n>trip.data.unlocked,d=Math.min(unit*.202*s,H*.098*s);
  stamp(locked?'node_locked':stars===3?'node_three_star':stars?'node_completed':'node_current',x,y,d,0,.5);
  paintMapNumber(n,x,y+d*.09,Math.max(14,d*.375));
- if(stars){stamp('giftbox_base',x+d*.58,y,d*.44);stamp('giftbox_lid',x+d*.58,y-d*.24,d*.46,-.08);if(stars===3)stamp('crown',x,y-d*.34,d*.44)}
+ if(stars===3)stamp('crown',x,y-d*.34,d*.44);
  points.push({x,y,n,d});
  }
  let [hx,hy,hs]=project(walk);if(walk>cam-100&&walk<cam+880)stamp(Math.abs(walk-aim)>2?'pose4':'pose0',hx+unit*.174*hs,hy+Math.sin(T*4)*3,unit*.118*hs,.045*Math.sin(T*3));
