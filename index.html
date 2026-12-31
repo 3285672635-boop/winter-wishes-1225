@@ -12716,5 +12716,50 @@ border-radius:14% / 10%!important;outline:1px solid #715b43!important;outline-of
 </style><style id="star-native-haptic-style">
 #triple-game #triple-board .triple-tile>input.star-native-switch{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;opacity:.025!important;z-index:12!important;cursor:pointer;touch-action:manipulation;pointer-events:auto!important}
 #triple-game #triple-board .triple-tile:focus-within{outline:2px solid #558c6b!important;outline-offset:1px!important}
-</style><style id="bh-cream-skin-layout">#world-skin-grid[data-role="xiaowen"]{grid-template-columns:repeat(4,minmax(0,1fr))}#world-skin-grid[data-role="xiaowen"] button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}#world-skin-grid[data-role="xiaowen"] img{object-fit:contain}</style></body>
+</style><style id="bh-cream-skin-layout">#world-skin-grid[data-role="xiaowen"]{grid-template-columns:repeat(4,minmax(0,1fr))}#world-skin-grid[data-role="xiaowen"] button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}#world-skin-grid[data-role="xiaowen"] img{object-fit:contain}</style><style id="star-s04-material">
+/* One independent opt-in skin, level 1 only. No geometry, animation or engine changes. */
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) {
+ --portrait:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTI1IiB2aWV3Qm94PSIwIDAgMTAwIDEyNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJmYWNlLW9ubHkgdGlsZSBjbGFyaXR5Ij48dGl0bGU+ZmFjZS1vbmx5IHRpbGUgY2xhcml0eTwvdGl0bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjI4JSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkY4RUQiLz48c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iI0ZGRjJERCIvPjxzdG9wIG9mZnNldD0iODQlIiBzdG9wLWNvbG9yPSIjRkZGMkREIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRTlENEFFIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImJhc2UiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjQzlBMjZDIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOUQ3MDNDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iNCIgeT0iMTUiIHdpZHRoPSI5MiIgaGVpZ2h0PSIxMDgiIHJ4PSIxNyIgZmlsbD0iIzEzMkIyNSIgb3BhY2l0eT0iMC4yNCIvPjxyZWN0IHg9IjMiIHk9IjEyIiB3aWR0aD0iOTQiIGhlaWdodD0iMTExIiByeD0iMTciIGZpbGw9InVybCgjYmFzZSkiIHN0cm9rZT0iI0E3N0U0MyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iOTQiIGhlaWdodD0iMTExIiByeD0iMTciIGZpbGw9InVybCgjZmFjZSkiIHN0cm9rZT0iI0M0OUQ2MiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIgMjMgUTggMTIgMjggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC41MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+)!important;
+}
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) #triple-board .triple-tile:not(.covered):not(.hinted):not(.touch-pressed),
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) #triple-rack .rack-cell.has-card {
+ outline-color:#A57137!important;
+}
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) #triple-board .triple-tile.covered {
+ background-image:linear-gradient(#3F534A58,#3F534A6C),var(--portrait)!important;
+ outline-color:#415A4F!important;
+}
+/* The press highlight changes color only; existing transform, animation, and hit area remain unchanged. */
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) #triple-board .triple-tile.touch-pressed:not(.covered),
+#triple-game[data-s04-face="clarity"]:has(.game-field[data-stage="1"]) #triple-board .triple-tile:not(.covered):active {
+ outline-color:#FFF5C9!important;
+}
+#triple-game #s04-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:5px 8px;background:#fff2d7;border:1px solid #d7ad87;border-radius:8px;color:#78513b;font-size:13px}
+#triple-game #s04-face{flex:1;min-width:104px;min-height:44px;background:#fff8eb;color:inherit;border:1px solid #c29b7b;border-radius:6px;font-size:14px}
+#triple-game #s04-preview{width:32px;height:42px;background:var(--portrait) center/100% 100% no-repeat}
+#triple-game #s04-row:has(option[value="clarity"]:checked) #s04-preview{background-image:var(--s04-sample)}
+</style>
+<script id="star-s04-ui">
+(()=>{
+ const game=document.getElementById('triple-game'),panel=game?.querySelector('#v74-settings-group .triple-skin-panel');
+ if(!panel||!CSS.supports('selector(:has(*))'))return;
+ const key='param-star-s04:clarity',row=document.createElement('div');
+ row.id='s04-row';
+ row.innerHTML='<label for="s04-face">第1关牌面</label><select id="s04-face"><option value="original">原版牌面</option><option value="clarity">暖瓷·清晰</option></select><span id="s04-preview" aria-hidden="true"></span>';
+ const select=row.querySelector('select');
+ row.style.setProperty('--s04-sample',document.getElementById('star-s04-material').sheet.cssRules[0].style.getPropertyValue('--portrait'));
+ panel.after(row);
+ function apply(){
+  if(select.value==='clarity')game.dataset.s04Face='clarity';
+  else delete game.dataset.s04Face;
+ }
+ try{if(sessionStorage.getItem(key)==='1')select.value='clarity'}catch{}
+ apply();
+ select.addEventListener('change',()=>{
+  apply();
+  try{if(select.value==='clarity')sessionStorage.setItem(key,'1');else sessionStorage.removeItem(key)}catch{}
+ });
+})();
+</script>
+</body>
 </html>
