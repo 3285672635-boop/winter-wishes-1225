@@ -6644,7 +6644,7 @@ function setCardStyle(node,type){const k=mapped(type),s=SpriteReadability.style(
  if(skinSelect)skinSelect.onchange=()=>{if(busy){skinSelect.value=selectedSkin;return}const choice=skinSelect.value;if(!themeNames[choice])return;selectedSkin=choice;try{localStorage.setItem(skinStorage,selectedSkin)}catch(e){}skinCache.clear();render();};
  let saveTimer=0,saveDirty=false;
  function flushSave(){if(saveTimer)clearTimeout(saveTimer);saveTimer=0;if(!saveDirty)return;try{localStorage.setItem(KEY,JSON.stringify(profile));saveDirty=false}catch(_){}}
- function persist(now=false){const run={level,tiles,tray,stash,stashUsed,starAssistUsed,giftMode,seed:runSeed,seedRecipe:runSeedRecipe,shuffleSerial,mission:missionCopy(),steps,toolsLeft,history:history.slice(-12),ended,score,total:runTotal,layoutHeight:layoutH};if(dailyMode){profile.dailyRun={...run,date:dailyEntry.date,dailyEntry}}else{profile.level=level;profile.run=run};saveDirty=true;if(now||ended)flushSave();else if(!saveTimer)saveTimer=setTimeout(flushSave,120)}
+ function persist(now=false){const run={level,tiles,tray,stash,stashUsed,starAssistUsed,giftMode,seed:runSeed,seedRecipe:runSeedRecipe,shuffleSerial,mission:missionCopy(),steps,toolsLeft,history:history.slice(-12),ended,score,total:runTotal,layoutHeight:layoutH};if(dailyMode){saveDailyRun({...run,date:dailyEntry.date,dailyEntry})}else{profile.level=level;profile.run=run};saveDirty=true;if(now||ended)flushSave();else if(!saveTimer)saveTimer=setTimeout(flushSave,120)}
  window.bhFlushLocalSaves=flushSave;window.addEventListener('pagehide',flushSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
  function setNotice(text){el('triple-notice').textContent=text}
  function init(l,entry=null,seedOverride=null){v152Hide();++tick;removeFx();chain=0;lastMatch=0;score=0;enableAudio();dailyMode=!!entry;dailyEntry=entry;level=l;giftMode=!!entry||l>=22;const seed=entry?daySeed(entry.date):Number.isInteger(seedOverride)?(seedOverride>>>0):nextSeed();tiles=entry?.date>='2026-12-27'&&TripleEngine.dailyAtlas[entry.layoutId]?TripleEngine.createDailyAtlas(level,entry.layoutId,TripleEngine.seedRng(seed)):TripleEngine.createLevel(level,TripleEngine.seedRng(seed));resetMeta(seed);runTotal=tiles.length;layoutH=440;tray=[];steps=0;toolsLeft={undo:3,shuffle:2,hint:3};history=[];busy=false;ended=false;hintId=null;result.hidden=true;start.hidden=true;book.hidden=true;render();const lessons=['','点选没有被压住的牌，凑齐三张一样的。','先收上层相同牌，下方牌会解锁。','订单：消除指定图案即可积累进度。','奖励关：练习快速找出相同图案。','暂存：卡槽紧张就把最前面几张暂存。','撤回：选错时可以回到上一步。','提示：找到安全的一张牌。','奖励关：试试保持卡槽空闲。','洗牌：卡住时重新排列剩余图案。','留意多层遮挡，尽量保留两格以上。'];setNotice(!dailyMode&&level<=10?lessons[level]:TripleEngine.levels[level].reward?'奖励关：三种图案，自由收获，不会卡槽失败。':'点开没有被压住的牌，三个相同图案就能消除。');persist()}
@@ -6665,11 +6665,11 @@ function setCardStyle(node,type){const k=mapped(type),s=SpriteReadability.style(
  function replayAvailable(){return !!(dailyMode&&dailyEntry)||runSeedRecipe==="v81"&&Number.isInteger(runSeed)}
  function refreshRetryControls(){
   const available=replayAvailable(),retry=el("triple-retry"),newBoard=el("triple-retry-new");
-  retry.textContent=dailyMode?"重试今日牌阵":available?"同一牌阵再试":"重新开始（新牌阵）";
+  retry.textContent=dailyMode?(dailyEntry?.date<chinaDate()?"重试补挑战":"重试今日牌阵"):available?"同一牌阵再试":"重新开始（新牌阵）";
   retry.title=available?"保留本局原始牌阵，重置本局步数与道具。":"旧版牌阵原始种子不可验证，只能开始新版牌阵。";
   newBoard.hidden=!!dailyMode||!available;
  }
- function restore(isDaily=false){const p=isDaily?profile.dailyRun:profile.run;if(!p||p.ended||!Array.isArray(p.tiles)||(!p.tiles.length&&!p.stash?.length)||!Array.isArray(p.tray)||p.tray.length>=7||!p.tiles.every(t=>iconMap[t.type]&&Number.isFinite(t.x)&&Number.isFinite(t.y)))return false;if(isDaily&&(!validDaily(p.dailyEntry)||p.date!==chinaDate()))return false;starAssistUsed=!!p.starAssistUsed;dailyMode=isDaily;dailyEntry=isDaily?p.dailyEntry:null;level=p.level;giftMode=p.giftMode===true;layoutH=p.layoutHeight===440?440:320;runTotal=p.total||(layoutH===320?legacyTotals[level]:priorTotals[level]);chain=0;lastMatch=0;score=Number.isFinite(p.score)?p.score:Math.max(0,Math.floor((runTotal-p.tiles.length-p.tray.length)/3)*100);tiles=p.tiles;tray=p.tray;stash=Array.isArray(p.stash)?p.stash.filter(t=>iconMap[t]).slice(0,3):[];stashUsed=!!p.stashUsed;runSeed=Number.isInteger(p.seed)?p.seed:null;runSeedRecipe=replaySeedVerified(p)?"v81":null;shuffleSerial=Number(p.shuffleSerial)||0;mission=p.mission&&Array.isArray(p.mission.targets)&&Array.isArray(p.mission.done)?{targets:p.mission.targets.filter(t=>iconMap[t]).slice(0,2),done:p.mission.done.filter(t=>p.mission.targets.includes(t)).slice(0,2),redeemed:!!p.mission.redeemed}:null;steps=p.steps||0;toolsLeft=p.toolsLeft||toolsLeft;history=Array.isArray(p.history)?p.history:[];ended=false;busy=false;hintId=null;render();return true}
+ function restore(isDaily=false,past=null){const p=isDaily?(past?pastRun(past):profile.dailyRun):profile.run;if(!p||p.ended||!Array.isArray(p.tiles)||(!p.tiles.length&&!p.stash?.length)||!Array.isArray(p.tray)||p.tray.length>=7||!p.tiles.every(t=>iconMap[t.type]&&Number.isFinite(t.x)&&Number.isFinite(t.y)))return false;if(isDaily&&(!validDaily(p.dailyEntry)||p.date!==(past||chinaDate())))return false;starAssistUsed=!!p.starAssistUsed;dailyMode=isDaily;dailyEntry=isDaily?p.dailyEntry:null;level=p.level;giftMode=p.giftMode===true;layoutH=p.layoutHeight===440?440:320;runTotal=p.total||(layoutH===320?legacyTotals[level]:priorTotals[level]);chain=0;lastMatch=0;score=Number.isFinite(p.score)?p.score:Math.max(0,Math.floor((runTotal-p.tiles.length-p.tray.length)/3)*100);tiles=p.tiles;tray=p.tray;stash=Array.isArray(p.stash)?p.stash.filter(t=>iconMap[t]).slice(0,3):[];stashUsed=!!p.stashUsed;runSeed=Number.isInteger(p.seed)?p.seed:null;runSeedRecipe=replaySeedVerified(p)?"v81":null;shuffleSerial=Number(p.shuffleSerial)||0;mission=p.mission&&Array.isArray(p.mission.targets)&&Array.isArray(p.mission.done)?{targets:p.mission.targets.filter(t=>iconMap[t]).slice(0,2),done:p.mission.done.filter(t=>p.mission.targets.includes(t)).slice(0,2),redeemed:!!p.mission.redeemed}:null;steps=p.steps||0;toolsLeft=p.toolsLeft||toolsLeft;history=Array.isArray(p.history)?p.history:[];ended=false;busy=false;hintId=null;render();return true}
  function syncTileImage(parent,type){
   const k=mapped(type),src=vividIcons[k]||iconMap[k],alt=tileName(type);let im=parent.children[0];setCardStyle(parent,type);
   if(!im){im=tilePic(type);parent.append(im);}else{if(im.dataset.art!==k)SpriteReadability.apply(im,src,k);if(im.alt!==alt)im.alt=alt;}return im;
@@ -6936,7 +6936,65 @@ for(const t of full){
  }
  el('triple-remove').onclick=()=>{if(!canAct())return;const x=TripleEngine.moveOut(tray,stash,stashUsed);if(!x.ok)return;starStop();stash=x.stash;tray=x.tray;stashUsed=true;history=[];hintId=null;enableAudio();effect('stash');render();starPulse(el('triple-stash-cards'));persist();setNotice('暂存了 '+stash.length+' 张，想好组合后点它们回来。')};
  el('triple-order-redeem').onclick=()=>{if(!canAct()||!mission||mission.redeemed||mission.done.length<2)return;const k=orderReward();if(!k)return;toolsLeft[k]++;mission={...mission,redeemed:true};history=[];effect('hint');render();persist();setNotice('✦ 订单奖励已领取：'+({hint:'提示',undo:'撤回',shuffle:'洗牌'}[k])+' +1 次！')};
- function renderDailyMenu(){
+ function pastRun(date){
+  const p=profile.pastDaily?.[date] || (profile.dailyRun?.date===date?profile.dailyRun:null);
+  return p?.date===date&&p.dailyEntry?.date===date&&validDaily(p.dailyEntry)&&!p.ended?p:null;
+ }
+ function saveDailyRun(run){
+  const date=run.date, old=profile.dailyRun;
+  if(date===chinaDate()){
+   if(old&&old.date<date&&!old.ended&&!profile.dailyCollection[old.date]&&pastRun(old.date)===old)
+    (profile.pastDaily??={})[old.date]=old;
+   profile.dailyRun=run;
+  }else{
+   if(old?.date===date)profile.dailyRun=run;
+   else if(run.ended){if(profile.pastDaily)delete profile.pastDaily[date]}
+   else (profile.pastDaily??={})[date]=run;
+  }
+ }
+ function pastDates(){
+  const today=chinaDate();
+  return dailyFallback.filter(x=>validDaily(x)&&x.date<today).map(x=>x.date).sort().reverse();
+ }
+ function startPast(date){
+  if(busy||!pastDates().includes(date)||profile.dailyCollection[date])return;
+  const run=pastRun(date);
+  if(run&&restore(true,date)){start.hidden=result.hidden=true;setNotice('继续 '+date+' 的限定挑战');return}
+  const item=dailyEntries.find(x=>x.date===date);
+  if(!validDaily(item))return;
+  const entry=v154DailyForProfile(dailyEntryForProfile(date,item,profile),profile);
+  init(entry.level,entry);
+ }
+ function renderPast(){
+  let box=el('daily-past');
+  if(!box){
+   box=document.createElement('details');box.id='daily-past';
+   box.innerHTML='<summary></summary><div style="display:grid;gap:6px;max-height:28vh;overflow:auto;overscroll-behavior:contain;padding:4px"></div>';
+   box.style.cssText='display:block;flex:none;width:100%;background:#fff1cf;border-radius:12px;color:#78472f';
+   box.firstChild.style.cssText='cursor:pointer;text-align:center;font-size:14px;font-weight:bold;line-height:44px';
+   el('triple-daily-start').closest('.v74-shortcuts').after(box);
+  }
+  const dates=pastDates(),list=box.lastChild;
+  box.hidden=!dates.length;box.style.display=dates.length?'block':'none';
+  box.firstChild.textContent='限定补挑战 · '+dates.filter(x=>!profile.dailyCollection[x]).length+' 天待收集';
+  list.replaceChildren(...dates.map(date=>{
+   const b=document.createElement('button'),owned=profile.dailyCollection[date];
+   b.type='button';b.dataset.past=date;b.disabled=!!owned;
+   b.style.cssText='min-height:44px;width:100%;font-size:14px;border:1px solid #dfc4a2;border-radius:10px;color:#624332;background:'+(owned?'#e3efd7':'#fffaf0');
+   b.textContent=date+'　'+(owned?'✓ 已收集':pastRun(date)?'继续挑战':'通关领限定');
+   b.onclick=()=>startPast(date);return b;
+  }));
+ }
+ function checkDay(){
+  if(d.open&&!start.hidden&&el('triple-daily-start').dataset.day!==chinaDate()){renderDailyMenu();loadDaily()}
+ }
+ document.addEventListener('visibilitychange',checkDay);
+ d.addEventListener('toggle',checkDay);
+ function scheduleDay(){
+  setTimeout(()=>{checkDay();scheduleDay()},86400000-(Date.now()+28800000)%86400000+100);
+ }
+ scheduleDay();
+ function renderDailyMenu(){renderPast();el("triple-daily-start").dataset.day=chinaDate();
   const entry=todayEntry(),button=el('triple-daily-start'),collection=profile.dailyCollection||{},owned=collection[entry.date];const dateLabel=entry.date.slice(5).replace('-','月')+'日',inProgress=profile.dailyRun?.date===entry.date&&!profile.dailyRun?.ended;
   button.textContent='✦ '+dateLabel+' 每日挑战 · '+(owned?'✓ 已收集':inProgress?'继续挑战':'限定礼盒');button.title=owned?'已获得今日奖励，可重试同一牌阵':'当日固定种子牌阵，完成后永久收集每日限定朋友';if(TripleEngine.dailyAtlas[entry.layoutId]){const a=TripleEngine.dailyAtlas[entry.layoutId];button.textContent+=' · '+a.name;button.title+=' · '+a.count+'张/4层'}button.setAttribute('aria-label',button.textContent+'。'+button.title);v139JournalShortcuts();
   const list=el('triple-daily-list'),sig=JSON.stringify(Object.keys(collection).sort())+entry.date;
@@ -7112,7 +7170,7 @@ function presentGiftDaily(first,species=null){
   const button=document.createElement('button');button.type='button';button.className='v78-open-gift';button.setAttribute('aria-label','拆开神秘礼盒，揭晓新伙伴');
   const key=giftKey(),stage=document.createElement('span'),closed=pic(key),caption=document.createElement('span');
   stage.className='v78-gift-stage v148-tear-stage';closed.className='v78-gift-closed';if(wish)closed.alt='';caption.className='v78-gift-caption';caption.textContent='点击撕开包装';stage.append(closed);button.append(stage,caption);
-  symbol.classList.add('v78-reward-stage','v81-gift-show');symbol.dataset.giftTier=dailyMode?'limited':'regular';symbol.replaceChildren(button);if(wish){symbol.dataset.v135Sealed='true';delete symbol.dataset.v135Unsealed;el('triple-result-farm').hidden=true;el('triple-result-book').hidden=true;}title.textContent=dailyMode?'今日限定 · 神秘礼盒':'新伙伴 · 神秘礼物';story.textContent=wish?'礼盒轻轻晃了晃。它在等你。':'猜猜这次会是谁？';title.setAttribute('aria-live','polite');
+  symbol.classList.add('v78-reward-stage','v81-gift-show');symbol.dataset.giftTier=dailyMode?'limited':'regular';symbol.replaceChildren(button);if(wish){symbol.dataset.v135Sealed='true';delete symbol.dataset.v135Unsealed;el('triple-result-farm').hidden=true;el('triple-result-book').hidden=true;}title.textContent=dailyMode?(dailyEntry.date<chinaDate()?'补挑战 · 神秘礼盒':'今日限定 · 神秘礼盒'):'新伙伴 · 神秘礼物';story.textContent=wish?'礼盒轻轻晃了晃。它在等你。':'猜猜这次会是谁？';title.setAttribute('aria-live','polite');
   let started=false,done=false,timer=0;warmRewardAudio();const danceId=v156DanceEligible(dailyEntry)?dailyEntry.creature.id:null;if(danceId)v155Warm(danceId);
   function reveal(skip=false){
    if(done||!symbol.contains(button))return;done=true;clearTimeout(timer);cancelRewardCue();if(wish){delete result.dataset.v138GiftPending;delete symbol.dataset.v135Sealed;symbol.dataset.v135Unsealed='true';if(starWish)v135Reveal();else v138Reveal(giftLevel);el('triple-result-farm').hidden=false;el('triple-result-book').hidden=false;}
@@ -7158,7 +7216,7 @@ function presentGiftDaily(first,species=null){
  function finish(win){delete result.dataset.v138GiftPending;v152Offer(false);starRecordOutcome(win);ended=true;busy=false;hintId=null;refreshRetryControls();el('triple-result-symbol').classList.remove('v78-reward-stage','v81-gift-show');delete el('triple-result-symbol').dataset.giftTier;delete el('triple-result-symbol').dataset.v135Sealed;delete el('triple-result-symbol').dataset.v135Unsealed;el('triple-result-book').hidden=false;
   if(dailyMode&&dailyEntry){
    const first=!profile.dailyCollection[dailyEntry.date],c=dailyEntry.creature;result.dataset.outcome=win?'win':'retry';result.dataset.stars=win?'3':'0';el('triple-result-farm').hidden=!win;el('triple-next').hidden=true;
-   if(win){const best=currentBest();best[level]=Math.min(best[level]||Infinity,steps);if(first)profile.dailyCollection[dailyEntry.date]={creature:c,steps,score};effect('win');particleBurst([board,rack],true);el('triple-result-title').textContent='今日挑战通关啦！';el('triple-result-text').textContent='用了 '+steps+' 步 · '+(first?'新生物永久收入每日图鉴':'今日限定朋友已收集');el('triple-result-reward').textContent=(first?'今日限定 · ':'已收集 · ')+c.name;el('triple-result-story').textContent=c.story;let im=document.createElement('img');im.src=c.png;im.alt=c.name;el('triple-result-symbol').replaceChildren(im);presentGift(first,(c.id==='newyear-firework-peacock'||v106FutureSpecies.has(c.id))?c.id:null)}
+   if(win){const best=currentBest();best[level]=Math.min(best[level]||Infinity,steps);if(first)profile.dailyCollection[dailyEntry.date]={creature:c,steps,score};effect('win');particleBurst([board,rack],true);el('triple-result-title').textContent=dailyEntry.date<chinaDate()?dailyEntry.date+' 补挑战通关！':'今日挑战通关啦！';el('triple-result-text').textContent='用了 '+steps+' 步 · '+(first?'新生物永久收入每日图鉴':'今日限定朋友已收集');el('triple-result-reward').textContent=(first?(dailyEntry.date<chinaDate()?'补挑战限定 · ':'今日限定 · '):'已收集 · ')+c.name;el('triple-result-story').textContent=c.story;let im=document.createElement('img');im.src=c.png;im.alt=c.name;el('triple-result-symbol').replaceChildren(im);presentGift(first,(c.id==='newyear-firework-peacock'||v106FutureSpecies.has(c.id))?c.id:null)}
    else{effect('fail');el('triple-result-title').textContent='差一点就成功啦';el('triple-result-text').textContent='还有 '+(tiles.length+stash.length)+' 张牌。今天可再试一次。';el('triple-result-reward').textContent='别着急';el('triple-result-story').textContent='每日牌阵有解，休息一下再来。';v135Comfort();el('triple-result-symbol').replaceChildren(pic('heart'))}
    el('triple-result-book').textContent='查看每日图鉴';result.hidden=false;render();persist();return;
   }
